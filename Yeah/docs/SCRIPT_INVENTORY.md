@@ -1,10 +1,10 @@
 # Script and architecture audit
 
-Updated 2026-10-29. The original 35 scripts remain for historical commands; one config-driven benchmark entry was added, giving 36 script entrypoints (34 Python and 2 shell). Paths are relative to the repository root. `F` = formal or frozen protocol, `D` = diagnostic / smoke, `H` = historical or general exploratory, `S` = setup / specification. A formal label does not imply the five-model 100-person benchmark ran. Entry point is `python scripts/<name>.py` unless noted. Inputs and outputs below are the principal artifacts; use each CLI's `--help` for optional flags. No historical script was moved or deleted.
+Historical inventory from 2026-10-29, with the Development 100 entries updated on 2026-12-02. Paths are relative to the repository root. `F` = formal or frozen protocol, `D` = diagnostic / smoke, `H` = historical or general exploratory, `S` = setup / specification. A formal label does not imply the five-model 100-person benchmark ran. Entry point is `python scripts/<name>.py` unless noted. Inputs and outputs below are the principal artifacts; use each CLI's `--help` for optional flags. No historical script was moved or deleted.
 
 | Script | Role; main input → output | Upstream caller / downstream dependency | Current formal use |
 | --- | --- | --- | --- |
-| `run_face_verification_benchmark.py` | F facade; `configs/lfw_dev_20_v3.json` or `configs/lfw_dev_100_v2.json` → frozen runner | Researchers → v3 two-phase runner or v2 fail-closed gate | Preferred named benchmark CLI; validates cohort hash and protocol settings |
+| `run_face_verification_benchmark.py` | F facade; `configs/lfw_dev_20_v3.json` or `configs/lfw_dev_100_v2.json` → frozen runner | Researchers → v3 two-phase runner or v2 preflight | Preferred named benchmark CLI; validates cohort hash and protocol settings |
 | `setup_research_assets.py` | S; upstream LFW and model archives, manifest → ignored local assets | Manual setup → environment check, all model CLIs | Required setup; author weights manual |
 | `install_research_dependencies.sh` | S; pinned requirements → isolated venv packages | Manual setup → all Python CLIs | Required setup |
 | `setup_five_model_sources.sh` | S; pinned author Git commits → ignored AdaFace/MagFace source modules | Manual setup → author victim loaders | Required for v2 smoke |
@@ -18,7 +18,8 @@ Updated 2026-10-29. The original 35 scripts remain for historical commands; one 
 | `calibrate_lfw_v2_victims.py` | F provenance; v2 calibration pairs, five-model weights → v2 thresholds/metadata | Manual → v2 eligibility/preflight | V2 authority |
 | `check_lfw_five_model_clean_eligibility.py` | D; Development 100, v2 thresholds → clean eligibility JSON | Manual → v2 preflight/smoke interpretation | Clean-only evidence |
 | `preflight_lfw_multi_victim_v1.py` | D; split, weights, thresholds, timing → preflight JSON | Manual → five-model gate | Earlier fail-closed gate |
-| `run_lfw_five_model_benchmark.py` | F gate; same inputs → READY/NOT READY | Manual → proposed full executor | Currently fail-closed; no full output |
+| `run_lfw_five_model_benchmark.py` | F preflight, execution and verification | Manual → `formal_five_model.py` | Completed Development 100 benchmark |
+| `analyze_formal_supplement.py` | F supplemental analysis of existing formal PNGs and scores | Manual → Development 100 analysis CSVs | Pixel and paired comparison evidence |
 | `smoke_lfw_five_model_pgd_mask.py` | D; ≤2 Development pairs, five models → smoke PNG/JSON | Manual → v2 engineering validation | Smoke only |
 | `run_lfw_dev_v2.py` | F; frozen 20 pairs, PGD/MI-FGSM, mask option → serialized PNG/results | Manual → v3 baseline/aggregation | Yes |
 | `run_lfw_two_phase_v4.py` | F; frozen 20 pairs → generation records, then evaluations/results | Manual; called by own subprocess → v3 aggregation | Yes; resumable method runner |

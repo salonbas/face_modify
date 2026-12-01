@@ -172,9 +172,9 @@ and `results/transfer/lfw_dev_100_five_model_v1/formal/` to private storage.
 Keep the full directory structure and verify a restored copy with the same
 manifest hashes and `--verify`; a checksum list alone cannot restore images.
 
-The artifact helper currently records Python, PyTorch, dependency versions and
-Git commit, but the five-model formal runner has not integrated it. Its
-`--execute` remains blocked. Evaluation summaries must be recomputed when
-thresholds or victim models change; the fixed B_adv can be retained when its
-attack provenance validates. The existing v3 artifacts predate this metadata
-contract and are historical evidence, not automatically reusable formal inputs.
+The completed Development 100 runner uses the artifact helper to record and
+validate PNGs and provenance. See [formal benchmark operations](FORMAL_BENCHMARK_OPERATIONS.md)
+for restore and verification. Keep the frozen evaluation intact. If thresholds
+or victim models change in a future protocol, store the new evaluation and its
+provenance separately. Reuse a saved PNG only after validating its original
+attack provenance. Historical v3 artifacts predate this metadata contract.

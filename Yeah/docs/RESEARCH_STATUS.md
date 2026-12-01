@@ -8,10 +8,22 @@ baseline 或結論。
 
 研究 face-verification adversarial attack。目前主線是 **black-box
 transferability** 與 **imperceptibility**：在 ArcFace surrogate 上產生擾動，
-再觀察未參與梯度的 FaceNet victim。另有待延伸的 **targeted impersonation**
-分支；目前正式結果均為 untargeted verification dodging，不可混稱。
+再評估未參與梯度的 victims。現行基線為 Development 100 五模型四方法正式實驗。
+後續主線與里程碑見 [CoST-Face 研究路線圖](RESEARCH_ROADMAP.md)。目前正式結果
+均屬 untargeted verification dodging。
 
-## 正式實驗 Protocol
+## 目前狀態｜Development 100 與 CoST-Face
+
+Development 100 五模型 benchmark 已完成。四方法共 400 筆紀錄，含 372 張正式
+PNG 與 28 筆 ArcFace clean detection skip。FaceNet、AdaFace、MobileFaceNet、
+MagFace 為 black-box victims。2026-11-14 的正式分析保留模型別 ASR、conditional ASR
+與五模型共同 clean-eligible 83 人的成對比較。詳見下方 Authority Table。
+
+CoST-Face 為暫定研究方向，現已建立路線圖與驗收規範，方法設計及效果驗證待研究。
+Development 100 用於開發，OOS 228 尚未啟用。下方五人與 20 人資料為各自版本的
+歷史正式基線。
+
+## 歷史五人正式實驗 Protocol
 
 - **Dataset / scope：** LFW；目前是固定的 5 個 development identities（每種
   attack `n=5`，PGD + MI-FGSM 合計 5+5 個 attack observations），不是 general
@@ -40,6 +52,8 @@ transferability** 與 **imperceptibility**：在 ArcFace surrogate 上產生擾�
 
 | 正式項目 | 唯一權威來源 | 用途 / 邊界 |
 | --- | --- | --- |
+| Development 100 五模型四方法 | [run.json](../results/transfer/lfw_dev_100_five_model_v1/formal/run.json) 與同目錄正式 JSON/PNG | Frozen Development 100 與 Calibration v2。原始 PNG 需獨立備份。 |
+| Development 100 驗證與補充分析 | [正式報告](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md) 與同目錄 CSV、audit、SHA-256 清單 | 分母、逐筆分數、成對比較、感知品質及遮罩面積。 |
 | ArcFace calibration | `results/calibration/arcface_lfw_v1/{thresholds.json,summary.json}` | ArcFace threshold 與 calibration protocol。 |
 | FaceNet calibration | `results/calibration/facenet_lfw_v1/{thresholds.json,summary.json}` | FaceNet threshold 與 calibration protocol。 |
 | PGD source metrics | `results/robustness/lfw_verification_pgd_v1/{results.csv,summary.json,config.json}` | PGD 的 ArcFace source / white-box metrics；此 run 未持久化 B_adv。 |
@@ -58,7 +72,7 @@ transferability** 與 **imperceptibility**：在 ArcFace surrogate 上產生擾�
 但 perceptual 評估的 `B_adv` 是 transfer run 以相同 configuration 後續重生的
 artifact。不得敘述為「perceptual 的 B_adv 原本由 robustness run 持久化」。
 
-## 目前正式結果（LFW fixed 5+5）
+## 歷史正式結果（LFW fixed 5+5）
 
 所有數字是各 attack 的五個 identity 平均；ASR 是該固定 development sample
 上的 boundary-crossing proportion，非可泛化成功率。兩法均為 ε=0.04、200
@@ -128,7 +142,7 @@ index overlay、initial polygon、SLIC、final mask、perturbation、B_adv。
   `archive/legacy_results_notes/`：legacy single-image / old-pipeline 說明；可讀但
   不能放入正式 LFW 或 perceptual 統計。
 
-## 目前研究分支：從哪裡接續
+## 歷史研究分支（五模型正式實驗前）
 
 - **Targeted impersonation：** 建立獨立 target-identity A/B/target protocol 與
   success definition；不可沿用目前 untargeted ASR 的語義。
@@ -152,7 +166,8 @@ index overlay、initial polygon、SLIC、final mask、perturbation、B_adv。
 2. 新實驗一律沿用正式 LFW protocol，除非研究問題明確要求更改；更改時要另存
    protocol、threshold 與 artifact provenance。
 3. branch 實驗成功並 merge 回主線後，必須同步更新本文件的 Authority Table、
-   正式結果與已完成研究。
+   正式結果與已完成研究。完成重要研究、變更方向或形成新結論時，同步更新
+   [研究路線圖](RESEARCH_ROADMAP.md) 與 [研究日誌](RESEARCH_LOG.md)。
 4. smoke / exploratory / historical result 不得直接升格成正式結論；須有正式
    protocol、可追溯輸出與明確 authority 後才可納入。
 
@@ -300,7 +315,7 @@ keeps historical v1 thresholds to compare to formal v3; new v2 evaluations
 must use v2 thresholds and label that protocol explicitly. Historical v3
 results must not be silently relabeled with v2 thresholds.
 
-## Five-model Development 100 readiness (2026-10-29)
+## Historical five-model Development 100 readiness (2026-10-29)
 
 The five specified model files now load, and their independent Calibration v2
 thresholds exist. Development 100 clean A/B scoring retained all 100 identities
@@ -321,7 +336,7 @@ exits 2; `--execute` also exits 2 without creating formal artifacts. Details,
 per-model calibration and clean eligibility, hardware, timing, and the two
 smoke records are in `docs/LFW_FIVE_MODEL_PREFLIGHT.md`.
 
-## 2026-10-29 Research hardening audit
+## 2026-10-29 Research hardening audit (historical)
 
 **Five-model Development 100: NOT READY.** The formal entry point remains
 `python scripts/run_lfw_five_model_benchmark.py --preflight`; `--execute` is

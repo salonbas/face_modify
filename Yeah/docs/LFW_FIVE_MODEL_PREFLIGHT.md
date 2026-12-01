@@ -1,6 +1,9 @@
 # LFW v2 Development 100: five-model benchmark readiness (2026-10-29)
 
-## Final decision: NOT READY / HARD STOP
+This is the historical 2026-10-29 preflight decision. Current benchmark status
+and formal evidence are in [Research Status](RESEARCH_STATUS.md).
+
+## 2026-10-29 decision: NOT READY / HARD STOP
 
 All five checkpoint files now load and all five Calibration v2 thresholds exist.
 Development 100 clean eligibility and a two-person PGD+Mask end-to-end smoke

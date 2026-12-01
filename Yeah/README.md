@@ -1,9 +1,9 @@
 # Adversarial Face Research Platform
 
-本專案目前的正式研究主線是 LFW face-verification adversarial attack：以
-ArcFace / InsightFace `buffalo_l` 作為 white-box surrogate，FaceNet VGGFace2
-作為不參與梯度的 black-box victim，比較 PGD Full 與 MI-FGSM 的 verification
-dodging、transfer 與 perceptual quality。
+本專案以 LFW 研究 face-verification adversarial attacks。ArcFace / InsightFace
+`buffalo_l` 作為 white-box surrogate。FaceNet、AdaFace、MobileFaceNet、MagFace
+為不參與梯度的 black-box victims。正式基線比較 PGD、MI-FGSM 及兩者搭配 Landmark-SLIC Mask 的
+verification dodging、transfer 與感知品質。後續方向見 [CoST-Face 研究路線圖](docs/RESEARCH_ROADMAP.md)。
 
 ## 新組員先讀
 
@@ -25,8 +25,8 @@ dodging、transfer 與 perceptual quality。
 
 Frozen 20-person v3 four-method baseline 的主要 summary 位於
 `results/transfer/lfw_attack_dev_20_four_method_v3/`。五模型 Development 100
-已完成一人四方法 executor 驗收，尚未執行正式 100 人 benchmark；Momentum
-ablation 與其結果分開。
+已完成四方法正式 benchmark 與補充分析。見 [正式驗證報告](results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md)。
+Momentum ablation 屬獨立機制對照，OOS 228 保留供未來獨立驗證。
 `archive/` 與 `results/archive/` 的內容只供歷史追溯，**不得作為正式分析依據**。
 
 ## 開發與驗證

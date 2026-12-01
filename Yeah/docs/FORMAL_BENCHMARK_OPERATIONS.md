@@ -1,6 +1,9 @@
 # Five-model formal benchmark operations
 
-Run on WSL2 Ubuntu with CPU PyTorch. `configs/lfw_dev_100_v2.json` freezes the
+The formal Development 100 run completed on macOS CPU. See the
+[verification and supplemental analysis](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md)
+for the run provenance and checksum list. Validate any execution environment,
+including WSL2 Ubuntu with CPU PyTorch, through preflight. `configs/lfw_dev_100_v2.json` freezes the
 Development 100 split and 200-step epsilon 0.04 attack. The formal entry is
 `scripts/run_lfw_five_model_benchmark.py`. Run `--preflight` first; `--execute`
 refuses to start unless every preflight gate passes, including dependency

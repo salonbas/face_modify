@@ -19,3 +19,9 @@ formal execute because attack-only runtime exceeds 60 minutes and the safe
 full executor is unfinished. Status: NOT READY; no 100-person attack started.
 
 - 2026-10-29: Hardening audit: split isolation passed; Mac preflight crash fixed; atomic/checksummed artifact component and regression tests added. Formal five-model executor remains blocked pending WSL assets, integration, profile and end-to-end validation.
+
+
+## 2026-11 至 2026-12
+
+- 2026-11-13 至 2026-11-14 — 完成 Development 100 五模型四方法 benchmark，並驗證既有成果、補充像素與成對分析。[正式分析](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md)
+- 2026-12-02 — 建立暫定 CoST-Face 研究主線與維護規範。CoST 實作及效果驗證待研究，OOS 保留未啟用。[研究路線圖](RESEARCH_ROADMAP.md)

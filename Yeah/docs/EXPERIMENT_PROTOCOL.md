@@ -3,6 +3,15 @@
 本文件定義目前可引用的 LFW 研究 protocol。研究狀態、結果與 artifact authority
 以 [RESEARCH_STATUS.md](RESEARCH_STATUS.md) 為準；本文件不取代該 authority table。
 
+## Development 100 五模型正式 protocol
+
+使用 frozen Development 100、ArcFace surrogate、四個 black-box victims 與
+Calibration v2 的模型別 FAR=1e-2 門檻。正式四方法為 PGD、MI-FGSM 及兩者的
+Landmark-SLIC Mask 版本。沿用同身份 A/B 的 untargeted verification dodging。
+模型、設定及分割見 [實驗設定](EXPERIMENT_CONFIG.md)，分母及失敗處理見
+[正式驗證報告](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md)。
+OOS 228 仍保留供獨立驗證。下列兩模型規格適用於歷史 v1／20 人相關基線。
+
 ## Scope and unit of analysis
 
 - 任務為 **untargeted verification dodging**，不是 targeted impersonation。
