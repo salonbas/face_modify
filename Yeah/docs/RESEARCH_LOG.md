@@ -32,3 +32,7 @@ full executor is unfinished. Status: NOT READY; no 100-person attack started.
 - 依[補充研究](../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md)稽核既有 400 筆評估與 372 張 PNG，以單張首步梯度診斷確認零擾動 self-cosine 駐點。原始結果保留作固定影像實證，未重跑正式攻擊。
 - 固定 JPEG Q75、半尺寸重取樣、Gaussian σ=1，使用既有 PNG 衡量轉移效應、共同樣本變化與正常同身份接受退化。
 - 以 frozen Development 20 配對完成 seeded SLIC 全圖面積配平。因生成起點問題，暫停新控制攻擊與效果比較。OOS 維持未啟用。
+
+## 2026-12-02 Baseline V2 工程接手
+
+接續 Red Test，固定非零起點、雙線性補零與對稱量化。保留既定 A/B_adv 驗證、固定門檻與資料切分。以獨立目錄保存 V2，V1 仍保留原始產物與報告。[規格、驗收及夜間 CLI](BASELINE_V2.md)。

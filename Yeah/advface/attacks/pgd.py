@@ -26,11 +26,16 @@ import cv2
 import numpy as np
 
 from advface.attacks.common import (
+    VALID_PADDING_MODES,
+    VALID_QUANTIZATIONS,
     _paste_aligned_patch,
     clip_pixel_range,
+    initialize_full_image_delta,
     parse_eps_list,
+    prepare_mask_tensor,
     project_delta_linf,
     project_linf_around_x0,
+    quantize_rgb_tensor_to_bgr,
 )
 from advface.config import (
     ALIGNED_FACE_SIZE,
@@ -153,6 +158,11 @@ def run_pgd_full(
     tv_weight: float = 0.0,
     diagnostics: bool = False,
     precomputed_mask: np.ndarray | None = None,
+    random_start: bool = False,
+    init_eps: float | None = None,
+    seed: int = DEFAULT_ATTACK_SEED,
+    padding_mode: str = "border",
+    quantization: str = "trunc",
 ) -> List[PgdResult]:
     """
     全圖 PGD：delta 維度 = 原圖大小，透過可微分仿射裁切讓梯度流回整張圖。
@@ -163,6 +173,11 @@ def run_pgd_full(
         import torch.nn.functional as F
     except ModuleNotFoundError as e:
         raise RuntimeError("需要 PyTorch。請安裝 torch。") from e
+
+    if padding_mode not in VALID_PADDING_MODES:
+        raise ValueError(f"unsupported padding_mode: {padding_mode!r}")
+    if quantization not in VALID_QUANTIZATIONS:
+        raise ValueError(f"unsupported quantization mode: {quantization!r}")
 
     if device is None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -189,7 +204,7 @@ def run_pgd_full(
 
     def _emb_full(x: "torch.Tensor") -> "torch.Tensor":
         crop = F.grid_sample(
-            x, grid, mode="bilinear", align_corners=True, padding_mode="border"
+            x, grid, mode="bilinear", align_corners=True, padding_mode=padding_mode
         )
         return F.normalize(
             model((crop - ARCFACE_INPUT_MEAN) / ARCFACE_INPUT_SCALE), dim=1
@@ -201,14 +216,13 @@ def run_pgd_full(
     # iterative optimization.  It lives in original image coordinates, like
     # full-image delta; only the gradient, not the objective, is spatially
     # constrained.
-    mask_t = None
-    final_mask = None
-    if constraint is not None or precomputed_mask is not None:
-        mask = precomputed_mask if precomputed_mask is not None else constraint.build(img_bgr)[0]
-        if mask.shape != img_bgr.shape[:2]:
-            raise ValueError("precomputed mask shape must match the input image")
-        final_mask = mask.copy()
-        mask_t = torch.from_numpy(mask).to(device=device, dtype=x_full.dtype)[None, None]
+    final_mask, mask_t = prepare_mask_tensor(
+        img_bgr,
+        constraint=constraint,
+        precomputed_mask=precomputed_mask,
+        dtype=x_full.dtype,
+        device=device,
+    )
 
     def _total_variation(delta: "torch.Tensor") -> "torch.Tensor":
         return (delta[:, :, 1:, :] - delta[:, :, :-1, :]).abs().mean() + (delta[:, :, :, 1:] - delta[:, :, :, :-1]).abs().mean()
@@ -220,7 +234,14 @@ def run_pgd_full(
     for eps in eps_values:
         eps_px = eps * PIXEL_MAX
         step_size = eps_px / steps
-        delta = torch.zeros_like(x_full)
+        delta = initialize_full_image_delta(
+            x_full,
+            eps_px,
+            random_start=random_start,
+            init_eps=init_eps,
+            seed=seed,
+            mask_t=mask_t,
+        )
         trace: list[dict[str, float | int | bool | None]] = []
         # These are detached uint8 snapshots only.  Keeping them in the
         # diagnostic result lets an external evaluator score FaceNet after the
@@ -304,10 +325,8 @@ def run_pgd_full(
                     trace.append(record)
                     pending_record = record
                     if (step + 1) % 10 == 0:
-                        checkpoint_bgr = cv2.cvtColor(
-                            clip_pixel_range(x_full + delta).squeeze(0).permute(1, 2, 0)
-                            .cpu().numpy().clip(0, 255).astype(np.uint8),
-                            cv2.COLOR_RGB2BGR,
+                        checkpoint_bgr = quantize_rgb_tensor_to_bgr(
+                            clip_pixel_range(x_full + delta), quantization=quantization
                         )
                         checkpoints.append((step + 1, checkpoint_bgr))
                     previous_raw = raw_gradient.detach().clone()
@@ -323,10 +342,7 @@ def run_pgd_full(
 
         with torch.no_grad():
             adv = clip_pixel_range(x_full + delta)
-        adv_bgr = cv2.cvtColor(
-            adv.squeeze(0).permute(1, 2, 0).cpu().numpy().clip(0, 255).astype(np.uint8),
-            cv2.COLOR_RGB2BGR,
-        )
+        adv_bgr = quantize_rgb_tensor_to_bgr(adv, quantization=quantization)
         results.append(PgdResult(
             eps=eps, eps_255=eps_px, steps=steps, cosine=float("nan"),
             attacked_bgr=adv_bgr,

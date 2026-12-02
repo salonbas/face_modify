@@ -35,7 +35,7 @@ def summarize(rows: list[dict], thresholds: dict[str, float]) -> dict:
             clean = value["clean_cosine"]
             if clean is None:
                 eligible = False
-                if not value.get("error"):
+                if not (value.get("error") or value.get("a_error") or value.get("b_error")):
                     raise ValueError(f"missing clean cosine without an error for {name}")
             else:
                 clean = float(clean)
@@ -44,27 +44,55 @@ def summarize(rows: list[dict], thresholds: dict[str, float]) -> dict:
                 eligible = clean >= thresholds[name]
             if value.get("eligible") != eligible:
                 raise ValueError(f"incorrect clean eligibility for {name}")
-            if "adv_cosine" in value:
+            if "adv_cosine" in value and value["adv_cosine"] is not None:
                 adv = float(value["adv_cosine"])
                 if not math.isfinite(adv):
                     raise ValueError(f"nonfinite adversarial cosine for {name}")
                 if value.get("success") != (eligible and adv < thresholds[name]):
                     raise ValueError(f"incorrect attack success for {name}")
     paired = [r for r in rows if all(r["models"][m]["eligible"] for m in MODELS)]
-    result = {"original_denominator": len(rows), "joint_eligible": len(paired), "models": {}}
+    paired_evaluable = [
+        r for r in paired
+        if all(r["models"][m].get("adv_cosine") is not None for m in MODELS)
+    ]
+    result = {
+        "original_denominator": len(rows),
+        "joint_eligible": len(paired),
+        "joint_evaluable": len(paired_evaluable),
+        "models": {},
+    }
     for name in MODELS:
         valid_clean = [r for r in rows if r["models"][name]["clean_cosine"] is not None]
         eligible = [r for r in rows if r["models"][name]["eligible"]]
-        attacked = [r for r in eligible if "adv_cosine" in r["models"][name]]
-        paired_attacked = [r for r in paired if "adv_cosine" in r["models"][name]]
+        scoreable = [r for r in rows if r.get("status") != "skipped" and r["models"][name].get("adv_cosine") is not None and r["models"][name]["clean_cosine"] is not None]
+        attacked = [r for r in eligible if r["models"][name].get("adv_cosine") is not None]
+        paired_attacked = [r for r in paired if r["models"][name].get("adv_cosine") is not None]
+        clean_a_errors = sum(1 for r in rows if r["models"][name].get("a_error") or (r["models"][name]["clean_cosine"] is None and ":A" in str(r["models"][name].get("error", ""))))
+        clean_b_errors = sum(1 for r in rows if r["models"][name].get("b_error") or (r["models"][name]["clean_cosine"] is None and ":B" in str(r["models"][name].get("error", ""))))
+        adv_errors = sum(
+            1 for r in rows
+            if r.get("status") != "skipped"
+            and (
+                r["models"][name].get("adv_error")
+                or r["models"][name].get("error_stage") == "adversarial"
+                or str(r["models"][name].get("error", "")).startswith("adversarial detection")
+            )
+        )
         result["models"][name] = {
             "clean_valid": len(valid_clean),
             "clean_errors": len(rows) - len(valid_clean),
+            "clean_a_errors": clean_a_errors,
+            "clean_b_errors": clean_b_errors,
+            "adv_errors": adv_errors,
             "clean_eligible": len(eligible),
             "clean_tar": len(eligible) / len(rows) if rows else None,
-            "conditional_asr": sum(r["models"][name]["success"] for r in attacked) / len(attacked) if attacked else None,
+            "evaluable_asr": sum(bool(r["models"][name]["success"]) for r in scoreable) / len(scoreable) if scoreable else None,
+            "evaluable_denominator": len(scoreable),
+            "conditional_asr": sum(bool(r["models"][name]["success"]) for r in attacked) / len(attacked) if attacked else None,
             "conditional_denominator": len(attacked),
-            "paired_asr": sum(r["models"][name]["success"] for r in paired_attacked) / len(paired_attacked) if paired_attacked else None,
+            "paired_asr": sum(bool(r["models"][name]["success"]) for r in paired_attacked) / len(paired_attacked) if paired_attacked else None,
             "paired_denominator": len(paired_attacked),
+            "joint_evaluable_asr": sum(bool(r["models"][name]["success"]) for r in paired_evaluable) / len(paired_evaluable) if paired_evaluable else None,
+            "joint_evaluable_denominator": len(paired_evaluable),
         }
     return result

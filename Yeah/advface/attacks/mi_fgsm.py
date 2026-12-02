@@ -10,9 +10,23 @@ from typing import Any, Optional
 import cv2
 import numpy as np
 
-from advface.attacks.common import clip_pixel_range, project_delta_linf
+from advface.attacks.common import (
+    VALID_PADDING_MODES,
+    VALID_QUANTIZATIONS,
+    clip_pixel_range,
+    initialize_full_image_delta,
+    prepare_mask_tensor,
+    project_delta_linf,
+    quantize_rgb_tensor_to_bgr,
+)
 from advface.attacks.pgd import _cv2M_to_torch_theta
-from advface.config import ALIGNED_FACE_SIZE, ARCFACE_INPUT_MEAN, ARCFACE_INPUT_SCALE, PIXEL_MAX
+from advface.config import (
+    ALIGNED_FACE_SIZE,
+    ARCFACE_INPUT_MEAN,
+    ARCFACE_INPUT_SCALE,
+    DEFAULT_ATTACK_SEED,
+    PIXEL_MAX,
+)
 from advface.models.arcface_torch import load_arcface_torch
 from advface.models.insightface_app import pick_best_face
 
@@ -42,6 +56,11 @@ def run_mi_fgsm(
     tv_weight: float = 0.0,
     diagnostics: bool = False,
     precomputed_mask: np.ndarray | None = None,
+    random_start: bool = False,
+    init_eps: float | None = None,
+    seed: int = DEFAULT_ATTACK_SEED,
+    padding_mode: str = "border",
+    quantization: str = "trunc",
 ) -> np.ndarray | tuple[np.ndarray, dict[str, float | str]]:
     """Generate an untargeted full-image L∞-bounded MI-FGSM example.
 
@@ -57,6 +76,10 @@ def run_mi_fgsm(
         raise ValueError("MI-FGSM steps 必須大於 0")
     if eps < 0 or momentum < 0 or tv_weight < 0:
         raise ValueError("MI-FGSM eps / momentum 不可為負數")
+    if padding_mode not in VALID_PADDING_MODES:
+        raise ValueError(f"unsupported padding_mode: {padding_mode!r}")
+    if quantization not in VALID_QUANTIZATIONS:
+        raise ValueError(f"unsupported quantization mode: {quantization!r}")
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
 
     face = pick_best_face(app.get(img_bgr), "input")
@@ -70,23 +93,29 @@ def run_mi_fgsm(
     model = load_arcface_torch(device)
 
     def embedding(x):
-        crop = F.grid_sample(x, grid, mode="bilinear", align_corners=True, padding_mode="border")
+        crop = F.grid_sample(x, grid, mode="bilinear", align_corners=True, padding_mode=padding_mode)
         return F.normalize(model((crop - ARCFACE_INPUT_MEAN) / ARCFACE_INPUT_SCALE), dim=1)
 
     with torch.no_grad():
         reference = embedding(x0).detach()
     eps_px = float(eps) * PIXEL_MAX
     alpha_px = float(alpha if alpha is not None else eps / steps) * PIXEL_MAX
-    delta = torch.zeros_like(x0)
+    final_mask, mask_t = prepare_mask_tensor(
+        img_bgr,
+        constraint=constraint,
+        precomputed_mask=precomputed_mask,
+        dtype=x0.dtype,
+        device=device,
+    )
+    delta = initialize_full_image_delta(
+        x0,
+        eps_px,
+        random_start=random_start,
+        init_eps=init_eps,
+        seed=seed,
+        mask_t=mask_t,
+    )
     accumulated = torch.zeros_like(x0)
-    mask_t = None
-    final_mask = None
-    if constraint is not None or precomputed_mask is not None:
-        mask = precomputed_mask if precomputed_mask is not None else constraint.build(img_bgr)[0]
-        if mask.shape != img_bgr.shape[:2]:
-            raise ValueError("precomputed mask shape must match the input image")
-        final_mask = mask.copy()
-        mask_t = torch.from_numpy(mask).to(device=device, dtype=x0.dtype)[None, None]
 
     def total_variation(value):
         return (value[:, :, 1:, :] - value[:, :, :-1, :]).abs().mean() + (value[:, :, :, 1:] - value[:, :, :, :-1]).abs().mean()
@@ -136,10 +165,8 @@ def run_mi_fgsm(
                 trace.append(record)
                 pending_record = record
                 if (step + 1) % 10 == 0:
-                    checkpoint_bgr = cv2.cvtColor(
-                        clip_pixel_range(x0 + delta).squeeze(0).permute(1, 2, 0)
-                        .cpu().numpy().clip(0, 255).astype(np.uint8),
-                        cv2.COLOR_RGB2BGR,
+                    checkpoint_bgr = quantize_rgb_tensor_to_bgr(
+                        clip_pixel_range(x0 + delta), quantization=quantization
                     )
                     checkpoints.append((step + 1, checkpoint_bgr))
                 previous_raw, previous_momentum, previous_update = raw_gradient.detach().clone(), accumulated.detach().clone(), update.detach().clone()
@@ -153,11 +180,7 @@ def run_mi_fgsm(
     with torch.no_grad():
         adversarial = clip_pixel_range(x0 + delta)
         linf_tensor = float((adversarial - x0).abs().max().item() / PIXEL_MAX)
-    adversarial_u8_rgb = adversarial.squeeze(0).permute(1, 2, 0).cpu().numpy().clip(0, 255).astype(np.uint8)
-    adversarial_bgr = cv2.cvtColor(
-        adversarial_u8_rgb,
-        cv2.COLOR_RGB2BGR,
-    )
+    adversarial_bgr = quantize_rgb_tensor_to_bgr(adversarial, quantization=quantization)
     linf_serialized = float(np.max(np.abs(adversarial_bgr.astype(np.int16) - img_bgr.astype(np.int16))) / PIXEL_MAX)
     if not return_metadata:
         return adversarial_bgr
@@ -165,5 +188,9 @@ def run_mi_fgsm(
         "linf_tensor": linf_tensor,
         "linf_serialized": linf_serialized,
         "linf_serialization_note": "serialized uint8 value may differ due to 8-bit quantization",
+        "random_start": bool(random_start),
+        "init_eps": float(init_eps) if init_eps is not None else (min(float(eps), 0.001) if random_start else 0.0),
+        "padding_mode": padding_mode,
+        "quantization": quantization,
         **({"diagnostics": {"trajectory": trace, "checkpoints": checkpoints, "operation_order": "raw gradient → optional mask → L1 normalize masked gradient → momentum accumulation → sign → update → L∞ projection → pixel clipping"}, "final_mask": final_mask} if diagnostics else {}),
     }

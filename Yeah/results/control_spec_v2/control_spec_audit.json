@@ -1,0 +1,188 @@
+{
+  "blocking_gate_status": "INDEPENDENT_PENDING_STAGE",
+  "blocking_reasons": [
+    "Baseline V2 Development 100 landmark-mask benchmark must finish and pass acceptance before paired control-vs-landmark attack comparisons.",
+    "Existing C1 (full-image equal-area) 60-mask pilot matches total image pixels (mean 7,789.9) but averages only 29.3% (min 0.6%) inside ArcFace's differentiable crop support vs 97.2% for Landmark-SLIC, confounding spatial selection with actionable face-region area.",
+    "C1 has only K=3 draws per identity; C2 (face-effective equal-area, K=5) matches the binary crop-support pixel count and is staged as an independent follow-up experiment."
+  ],
+  "c1_full_image_summary": {
+    "connected_components": {
+      "max": 13.0,
+      "mean": 8.133333333333333,
+      "min": 4.0
+    },
+    "effective_arc_pixels": {
+      "max": 5114.0,
+      "mean": 2285.95,
+      "min": 28.0
+    },
+    "effective_arc_ratio": {
+      "max": 0.648984771573604,
+      "mean": 0.2929045495075708,
+      "min": 0.005619104956853301
+    },
+    "effective_hull_pixels": {
+      "max": 2360.0,
+      "mean": 822.1,
+      "min": 0.0
+    },
+    "effective_hull_ratio": {
+      "max": 0.38089504314669875,
+      "mean": 0.10955993843614999,
+      "min": 0.0
+    },
+    "landmark_iou": {
+      "max": 0.1899794661190965,
+      "mean": 0.05581261318771498,
+      "min": 0.0
+    },
+    "landmark_overlap_ratio": {
+      "max": 0.31929872998343456,
+      "mean": 0.10067166439417664,
+      "min": 0.0
+    },
+    "mask_coverage": {
+      "max": 0.18808,
+      "mean": 0.12463919999999999,
+      "min": 0.079728
+    },
+    "mask_pixels": {
+      "max": 11755.0,
+      "mean": 7789.95,
+      "min": 4983.0
+    },
+    "max_abs_effective_arc_error_px": 8961,
+    "n_rows": 60,
+    "spatial_rms_dispersion_px": {
+      "max": 122.1158812510769,
+      "mean": 98.48386792468575,
+      "min": 74.95902948729278
+    }
+  },
+  "c1_source_csv": "results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/dev20_slic_control.csv",
+  "c1_source_sha256": "42a19ab71dcb5e5a006fe9a0eefe9187cbe7da4fe998fb03059f3428b39911bf",
+  "c2_all_5_draws_distinct_per_identity": true,
+  "c2_face_effective_summary": {
+    "connected_components": {
+      "max": 8.0,
+      "mean": 3.35,
+      "min": 1.0
+    },
+    "effective_arc_pixels": {
+      "max": 11560.0,
+      "mean": 7563.9,
+      "min": 4853.0
+    },
+    "effective_arc_ratio": {
+      "max": 0.9992012779552716,
+      "mean": 0.8957461536735352,
+      "min": 0.808294470353098
+    },
+    "effective_hull_pixels": {
+      "max": 5663.0,
+      "mean": 3323.57,
+      "min": 300.0
+    },
+    "effective_hull_ratio": {
+      "max": 0.6381774063089781,
+      "mean": 0.3956235293237668,
+      "min": 0.049966688874083946
+    },
+    "landmark_iou": {
+      "max": 0.60646813960935,
+      "mean": 0.2627247672440632,
+      "min": 0.0
+    },
+    "landmark_overlap_ratio": {
+      "max": 0.7658714112414072,
+      "mean": 0.38890945932534443,
+      "min": 0.0
+    },
+    "mask_coverage": {
+      "max": 0.214896,
+      "mean": 0.13541311999999997,
+      "min": 0.086496
+    },
+    "mask_pixels": {
+      "max": 13431.0,
+      "mean": 8463.32,
+      "min": 5406.0
+    },
+    "max_abs_effective_arc_error_px": 0,
+    "n_rows": 100,
+    "spatial_rms_dispersion_px": {
+      "max": 66.4091054977609,
+      "mean": 55.19167993199591,
+      "min": 43.99940167749613
+    }
+  },
+  "cohort_manifest": "data/datasets/lfw/evaluation_splits/attack_dev.csv",
+  "cohort_sha256": "7f32cb497abc1969b09710b8d482cdee3065c8f1881eb723bfca134704690d10",
+  "generated_attacks": 0,
+  "landmark_summary": {
+    "connected_components": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0
+    },
+    "effective_arc_pixels": {
+      "max": 11560.0,
+      "mean": 7563.9,
+      "min": 4853.0
+    },
+    "effective_arc_ratio": {
+      "max": 1.0,
+      "mean": 0.9723804458372023,
+      "min": 0.9106806564433683
+    },
+    "effective_hull_pixels": {
+      "max": 7471.0,
+      "mean": 5720.55,
+      "min": 4489.0
+    },
+    "effective_hull_ratio": {
+      "max": 0.9305639173188842,
+      "mean": 0.7516800152638294,
+      "min": 0.5630911188004614
+    },
+    "landmark_iou": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0
+    },
+    "landmark_overlap_ratio": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0
+    },
+    "mask_coverage": {
+      "max": 0.18808,
+      "mean": 0.12463919999999998,
+      "min": 0.079728
+    },
+    "mask_pixels": {
+      "max": 11755.0,
+      "mean": 7789.95,
+      "min": 4983.0
+    },
+    "n_rows": 20,
+    "spatial_rms_dispersion_px": {
+      "max": 45.48055825769403,
+      "mean": 39.24965895586289,
+      "min": 31.675313100993883
+    }
+  },
+  "protocol": "slic_area_control_spec_v2",
+  "ready_for_attack_experiment": false,
+  "root_seed": 20261202,
+  "statistical_specification": {
+    "inference": "Resample identities with replacement (20,000 draws; seed 20261202) for a percentile 95% CI of mean D_i. Two-sided Wilcoxon uses SciPy auto handling of ties and zeros, with p=1 if every D_i is zero.",
+    "primary_unit": "identity (paired contrast D_i = Y_i^landmark - mean_k(Y_{i,k}^control))",
+    "two_control_questions": {
+      "C1_full_image_equal_area": "Compares Landmark-SLIC with full-image seeded SLIC at equal image area, allowing crop-support area to differ.",
+      "C2_face_effective_equal_area": "Compares Landmark-SLIC with seeded SLIC at equal binary ArcFace crop-support area. Total area, hull overlap and interpolation weights may differ."
+    },
+    "within_identity_repeated_measures": "Use the mean of the K draws for each paired identity contrast. Report pooled within-identity SD and ICC(1) for balanced complete draws."
+  },
+  "wall_seconds": 43.685779707999245
+}

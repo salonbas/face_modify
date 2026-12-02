@@ -31,6 +31,8 @@ Development 100 的正式結果顯示，Landmark-SLIC Mask 在 PGD 與 MI-FGSM �
 
 [2026-12-02 補充研究](../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md) 驗證既有 PNG、固定門檻與評估，並實測影像處理。Red Test 確認零起點 self-cosine 的解析梯度為零，FP32 計算殘差可觸發首步。正式 Development 100 用於描述保存影像的效應。M2 生成可行性與 M3 方法比較仍需先驗證可重現的起點。Development 20 等面積隨機 SLIC 完成幾何控制，攻擊效果比較暫停。
 
+[Baseline V2 規格與操作手冊](BASELINE_V2.md) 凍結新版 Development 100 比較協定。V1 保留為歷史證據。CoST 的生成與成對比較採正式驗收後的 V2；Development 20 控制組另行管理。
+
 ## 待研究問題
 
 - 一致性應如何定義與度量？哪些可比較變換、對應座標與有效區域能支持可檢驗的定義？評估時如何區分設計中使用的變換與另外保留的測試條件？

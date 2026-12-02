@@ -82,9 +82,31 @@ def _apply_pgd_full(img_bgr, *, app, config: AttackConfig, device=None) -> Attac
     steps = int(config.steps if config.steps is not None else 100)
     constraint_name = config.extra.get("constraint")
     constraint = build_constraint(constraint_name, **dict(config.extra.get("constraint_options", {})))
+    precomputed_mask = config.extra.get("precomputed_mask")
     tv_weight = float(config.extra.get("tv_weight", 0.0))
     diagnostics = bool(config.extra.get("diagnostics", False))
-    results = run_pgd_full(img_bgr, [float(config.eps)], app, steps=steps, device=device, constraint=constraint, tv_weight=tv_weight, diagnostics=diagnostics)
+    random_start = bool(config.extra.get("random_start", False))
+    init_eps = config.extra.get("init_eps")
+    padding_mode = str(config.extra.get("padding_mode", "border"))
+    quantization = str(config.extra.get("quantization", "trunc"))
+    kwargs: dict[str, Any] = dict(
+        steps=steps,
+        device=device,
+        constraint=constraint,
+        tv_weight=tv_weight,
+        diagnostics=diagnostics,
+    )
+    if precomputed_mask is not None:
+        kwargs["precomputed_mask"] = precomputed_mask
+    if random_start or init_eps is not None or padding_mode != "border" or quantization != "trunc" or config.seed != 0:
+        kwargs.update(
+            random_start=random_start,
+            init_eps=init_eps,
+            seed=int(config.seed),
+            padding_mode=padding_mode,
+            quantization=quantization,
+        )
+    results = run_pgd_full(img_bgr, [float(config.eps)], app, **kwargs)
     r = results[0]
     return AttackOutput(
         adversarial_bgr=r.attacked_bgr,
@@ -94,7 +116,11 @@ def _apply_pgd_full(img_bgr, *, app, config: AttackConfig, device=None) -> Attac
             "steps": steps,
             "eps_255": float(r.eps_255),
             "alpha_px": (float(config.eps) * PIXEL_MAX) / max(steps, 1),
-            "random_start": False,
+            "random_start": random_start,
+            "init_eps": float(init_eps) if init_eps is not None else (min(float(config.eps), 0.001) if random_start else 0.0),
+            "seed": int(config.seed),
+            "padding_mode": padding_mode,
+            "quantization": quantization,
             "linf_tensor": r.linf_tensor,
             "constraint": constraint_name or None,
             "tv_weight": tv_weight,
@@ -111,14 +137,34 @@ def _apply_mi_fgsm(img_bgr, *, app, config: AttackConfig, device=None) -> Attack
     alpha = float(config.alpha) if config.alpha is not None else float(config.eps) / max(steps, 1)
     constraint_name = config.extra.get("constraint")
     constraint = build_constraint(constraint_name, **dict(config.extra.get("constraint_options", {})))
+    precomputed_mask = config.extra.get("precomputed_mask")
     tv_weight = float(config.extra.get("tv_weight", 0.0))
     diagnostics = bool(config.extra.get("diagnostics", False))
-    run_result = run_mi_fgsm(
-        img_bgr, float(config.eps), app, steps=steps, alpha=alpha,
-        momentum=float(config.momentum), device=device, return_metadata=True,
-        constraint=constraint, tv_weight=tv_weight,
+    random_start = bool(config.extra.get("random_start", False))
+    init_eps = config.extra.get("init_eps")
+    padding_mode = str(config.extra.get("padding_mode", "border"))
+    quantization = str(config.extra.get("quantization", "trunc"))
+    kwargs: dict[str, Any] = dict(
+        steps=steps,
+        alpha=alpha,
+        momentum=float(config.momentum),
+        device=device,
+        return_metadata=True,
+        constraint=constraint,
+        tv_weight=tv_weight,
         diagnostics=diagnostics,
     )
+    if precomputed_mask is not None:
+        kwargs["precomputed_mask"] = precomputed_mask
+    if random_start or init_eps is not None or padding_mode != "border" or quantization != "trunc" or config.seed != 0:
+        kwargs.update(
+            random_start=random_start,
+            init_eps=init_eps,
+            seed=int(config.seed),
+            padding_mode=padding_mode,
+            quantization=quantization,
+        )
+    run_result = run_mi_fgsm(img_bgr, float(config.eps), app, **kwargs)
     if isinstance(run_result, tuple):
         adversarial, metrics = run_result
     else:  # compatibility with callers/tests replacing the attack function
@@ -131,7 +177,11 @@ def _apply_mi_fgsm(img_bgr, *, app, config: AttackConfig, device=None) -> Attack
             "alpha": alpha, "alpha_px": alpha * PIXEL_MAX,
             "eps_255": float(config.eps) * PIXEL_MAX,
             "momentum": float(config.momentum), "decay": float(config.momentum),
-            "random_start": False, "gradient_normalization": "per-image L1 norm",
+            "random_start": random_start,
+            "init_eps": float(init_eps) if init_eps is not None else (min(float(config.eps), 0.001) if random_start else 0.0),
+            "padding_mode": padding_mode,
+            "quantization": quantization,
+            "gradient_normalization": "per-image L1 norm",
             "seed": int(config.seed),
             "constraint": constraint_name or None, "tv_weight": tv_weight,
             **metrics,

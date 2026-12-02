@@ -45,23 +45,26 @@ class LandmarkSuperpixelMask:
     sigma: float = 0.0
     name: str = "landmark_superpixel_mask"
 
-    def _landmarks(self, image_bgr: np.ndarray) -> np.ndarray:
+    def _landmarks(self, image_bgr: np.ndarray, *, app: Any | None = None) -> np.ndarray:
         # buffalo_l ships 1k3d68 locally.  FaceAnalysis calls the landmark
         # model after detection and attaches landmark_3d_68 to the best face.
-        from insightface.app import FaceAnalysis
+        if app is None:
+            from insightface.app import FaceAnalysis
 
-        app = FaceAnalysis(
-            name="buffalo_l", root=str(insightface_model_root()), providers=insightface_providers(),
-            allowed_modules=["detection", "landmark_3d_68"],
-        )
-        app.prepare(ctx_id=0, det_size=DEFAULT_DET_SIZE)
+            app = FaceAnalysis(
+                name="buffalo_l", root=str(insightface_model_root()), providers=insightface_providers(),
+                allowed_modules=["detection", "landmark_3d_68"],
+            )
+            app.prepare(ctx_id=0, det_size=DEFAULT_DET_SIZE)
         face = pick_best_face(app.get(image_bgr), "landmark mask input")
+        if getattr(face, "landmark_3d_68", None) is None:
+            raise RuntimeError("FaceAnalysis app must include landmark_3d_68 module")
         points = np.asarray(face.landmark_3d_68, dtype=np.float32)
         if points.shape != (68, 3):
             raise RuntimeError(f"expected InsightFace 68x3 landmarks, got {points.shape}")
         return points[:, :2]
 
-    def build(self, image_bgr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def build(self, image_bgr: np.ndarray, *, app: Any | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Return ``(final_mask, initial_landmark_mask, landmarks_xy)``.
 
         A superpixel is selected iff it has at least one pixel in the initial
@@ -69,7 +72,7 @@ class LandmarkSuperpixelMask:
         """
         if image_bgr.ndim != 3 or image_bgr.shape[2] != 3:
             raise ValueError("landmark superpixel mask expects HxWx3 BGR image")
-        landmarks = self._landmarks(image_bgr)
+        landmarks = self._landmarks(image_bgr) if app is None else self._landmarks(image_bgr, app=app)
         height, width = image_bgr.shape[:2]
         initial = np.zeros((height, width), dtype=np.uint8)
         for indices in LANDMARK_REGIONS.values():

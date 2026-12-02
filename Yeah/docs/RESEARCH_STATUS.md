@@ -8,7 +8,7 @@ baseline 或結論。
 
 研究 face-verification adversarial attack。目前主線是 **black-box
 transferability** 與 **imperceptibility**：在 ArcFace surrogate 上產生擾動，
-再評估未參與梯度的 victims。現行基線為 Development 100 五模型四方法正式實驗。
+再評估未參與梯度的 victims。歷史基線為 Development 100 五模型四方法 Baseline V1。
 後續主線與里程碑見 [CoST-Face 研究路線圖](RESEARCH_ROADMAP.md)。目前正式結果
 均屬 untargeted verification dodging。
 
@@ -24,6 +24,8 @@ Development 100 用於開發，OOS 228 尚未啟用。下方五人與 20 人資�
 歷史正式基線。
 
 2026-12-02 Red Test 確認現有兩種零起點 self-cosine 生成流程可由浮點殘差觸發首步。正式結果仍可描述既有 PNG 在固定驗證管線的觀測；生成機制與 CoST 因果比較受限。固定 PNG 的影像處理測試與 Development 20 等面積幾何控制另見[補充研究](../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md)。
+
+V2 的研究契約、等面積控制組及離線運算入口見 [Baseline V2 規格](BASELINE_V2.md)。正式 V2 分數須等 Development 100 全流程產出並通過 checksum 後再引用。
 
 ## 歷史五人正式實驗 Protocol
 
