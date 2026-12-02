@@ -41,6 +41,7 @@ h3{font-size:1.24rem;line-height:1.3}
 .visual svg text{font-family:system-ui,-apple-system,sans-serif;fill:#172e37;font-size:23px;font-variant-numeric:tabular-nums}
 .visual svg .minor{font-size:20px;fill:#45616a}
 .visual svg .emphasis{font-weight:750}
+.figure-key,.visual svg .figure-key{color:var(--jade);fill:var(--jade);font-weight:750}
 .visual svg .gridline{stroke:#c6d4d0;stroke-width:1}
 .visual svg .link-line{stroke:#76958f;stroke-width:3}
 .visual svg .boundary{stroke:#647c81;stroke-width:1.5;stroke-dasharray:6 5}
@@ -180,9 +181,9 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <h3>MI-FGSM 在四個黑箱均高於 PGD</h3>
 <div class="visual split">
         <div class="plot-wrap" id="asr-chart" tabindex="0" role="region" aria-label="五模型 ASR 圖"></div>
-        <div class="side-note"><small>四黑箱等權平均 ASR</small><strong>32.8% → 47.9%</strong><p>PGD → MI-FGSM<br>+15.1 個百分點</p></div>
+        <div class="side-note"><small>四黑箱等權平均 ASR</small><strong>32.8% → 47.9%</strong><p>PGD → MI-FGSM<br><b class="figure-key">+15.1 pp</b></p></div>
       </div>
-<p class="caption">共同 83 人適用於每個模型與方法。同身份獨立照片 A/B 的乾淨分數達固定門檻，且 A/B<sub>adv</sub> 跌破門檻，才計為成功。</p>
+<p class="caption">標註為各模型的最高 ASR。共同 83 人適用於每個模型與方法。同身份獨立照片 A/B 的乾淨分數達固定門檻，且 A/B<sub>adv</sub> 跌破門檻，才計為成功。</p>
 </div>
 <div class="evidence-figure">
 <h3>PGD 在 ArcFace 的分數位移最大</h3>
@@ -233,7 +234,8 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <div class="evidence-figure">
 <h3>遮罩使影像更接近原圖，平均轉移率也下降</h3>
 <div class="visual plot-wrap" id="quality-chart" tabindex="0" role="region" aria-label="感知品質與黑箱 ASR 圖"></div>
-<p class="caption">三項感知指標均朝理想值移動，四黑箱平均轉移率下降。品質比較每方法 93 張 PNG，ASR 為四黑箱等權、共同 83 人。肉眼可察覺性仍待人因驗證。</p>
+<p class="caption"><strong class="figure-key">PGD+Mask 的三項品質指標最接近理想值</strong>，相對無遮罩 PGD，SSIM +0.0176、LPIPS −0.0270、DISTS −0.0304。品質比較每方法 93 張 PNG，ASR 為四黑箱等權、共同 83 人。肉眼可察覺性仍待人因驗證。</p>
+<p class="caption">兩方法實際修改像素比例皆約由 <strong class="figure-key">30.2% 降至 12.2%</strong>（相對減少約 60%）。<strong class="figure-key">186 張</strong>加遮罩的 PNG 均無遮罩外修改。</p>
 </div>
 <div class="evidence-figure">
 <h3>09/30 封存示例｜遮罩與擾動位置</h3>
@@ -290,16 +292,17 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <p class="kicker">03 / 06　12/02 · Baseline V1 既有 PNG 重評</p>
 <h2 id="robustness-title">影像處理穩健性</h2>
 <p class="lede">為確認 Original 的轉移結果能否延續到常見影像處理，本階段將 JPEG Q75、縮放 50% 與 Gaussian Blur 分別套用到 A、B 與 B<sub>adv</sub>，沿用各模型固定門檻重評。</p>
+<p class="caption">重用 <strong class="figure-key">372 張 PNG</strong>，五模型 × 四方法 × 四條件共 <strong class="figure-key">80 格結果</strong>。</p>
 <div class="evidence-figure">
-<h3>縮放與模糊後，16 個黑箱比較格全數下降</h3>
+<h3>48 格黑箱配對比較中，47 格 ASR 下降</h3>
 <div class="visual split">
         <div class="plot-wrap" id="processing-chart" tabindex="0" role="region" aria-label="整體配對 ASR 圖"></div>
         <div class="side-note"><small>四黑箱 × 四方法 · 等權平均</small><strong>−15.4 pp</strong><p>縮放的平均降幅最大<br>其後為模糊與 JPEG</p></div>
       </div>
-<p class="caption">每個處理各自使用同身份、同分母的 Original 端點。跨處理的配對 cohort 可不同。正常驗證亦會改變，處理後 FAR 尚待估計。</p>
+<p class="caption">每個處理各自使用同身份、同分母的 Original 端點。跨處理的配對 cohort 可不同。47 格為觀察到的下降方向，顯著性須逐格判讀。正常驗證亦會改變，處理後 FAR 尚待估計。</p>
 </div>
 <div class="evidence-figure">
-<h3>代表案例｜MagFace 的 PGD 轉移對縮放最敏感</h3>
+<h3>代表案例｜MagFace 的 PGD 在縮放後下降 34.4 pp</h3>
 <div class="visual example-layout">
         <div class="image-strip">
           <figure><img src="assets/processing-original.png" alt="Michelle Collins 的 V1 PGD 原始 PNG"><figcaption>Original</figcaption></figure>
@@ -309,7 +312,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
         </div>
         <div class="plot-wrap" id="example-chart" tabindex="0" role="region" aria-label="MagFace 配對 ASR 圖"></div>
       </div>
-<p class="caption">影像為既有 V1 PGD PNG 的單張處理示例。圖表為 MagFace／PGD 的三組配對（各 n＝93）。FaceNet／PGD 的 JPEG 小幅上升是 16 格中唯一例外。</p>
+<p class="caption">影像為既有 V1 PGD PNG 的單張處理示例。圖表為 MagFace／PGD 的三組配對（各 n＝93）。縮放 50% 的單格最大降幅為 <strong class="figure-key">−51.6 pp（白箱 ArcFace／PGD+Mask）</strong>及 <strong class="figure-key">−36.5 pp（黑箱 AdaFace／PGD）</strong>。黑箱唯一上升為 <strong class="figure-key">FaceNet／PGD 的 JPEG +3.4 pp</strong>（95% CI −2.3 至 +9.2 pp）。</p>
 </div>
 <details class="evidence"><summary>完整配對結果、正常驗證與資料來源</summary>
 <div class="evidence-content">
@@ -475,7 +478,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
           </svg>
           <p class="equation">J<sub>normalize</sub>(z)<sup>⊤</sup>u = 0 &nbsp;⇒&nbsp; ∇<sub>δ</sub>L(0) = 0</p>
         </div>
-        <div class="side-note"><small>同一 logits 的歸一化梯度最大殘差</small><div class="precision"><b>FP32</b><strong>4.66 × 10<sup>−10</sup></strong><b>FP64</b><strong>3.47 × 10<sup>−18</sup></strong></div><p>首步 sign 更新仍會響應非零浮點殘差。</p></div>
+        <div class="side-note"><small>同一 logits 的歸一化梯度最大殘差</small><div class="precision"><b>FP32</b><strong>4.66 × 10<sup>−10</sup></strong><b>FP64</b><strong>3.47 × 10<sup>−18</sup></strong></div><p>首步 loss 為 <b>1.00000000</b>，FP32 像素梯度最大絕對值為 <b>7.25 × 10<sup>−12</sup></b>（一位 Development 身份）。sign 更新仍會響應非零浮點殘差。</p></div>
       </div>
 <p class="caption">數值診斷只檢查首步。V1 已保存的 PNG 仍可用來描述歷史驗證、品質與穩健性。</p>
 </div>
@@ -483,13 +486,13 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <h3>V2 改用非零起點，正式基準仍待驗收</h3>
 <div class="visual v2-layout">
         <div class="version-flow">
-          <div><span>V1 · 歷史基準</span><h4>零起點</h4><p>B 同時作為輸入與目標</p><p>歷史對齊規格與截尾量化</p></div>
+          <div><span>V1 · 歷史基準</span><h4>零起點</h4><p>B 同時作為輸入與目標</p><p>歷史對齊規格與截尾量化</p><p>序列化最大擾動 <b>11/255</b>（歷史實測）</p></div>
           <b aria-hidden="true">→</b>
-          <div><span>V2 · 工程 READY</span><h4>固定 seed 的非零起點</h4><p>同身份四方法共用抽樣</p><p>固定 B 對齊矩陣 · 最近整數量化</p></div>
+          <div><span>V2 · 工程 READY</span><h4>固定 seed 的非零起點</h4><p>同身份四方法共用抽樣</p><p>固定 B 對齊矩陣 · 最近整數量化</p><p>序列化最大擾動 <b class="figure-key">10/255</b>（工程驗收）</p></div>
         </div>
         <div class="evidence-line"><strong>2.1 萬–69.7 萬倍</strong><span>遮罩內起始梯度 L2／零起點殘差<br>前八位 Development 身份加 Phil Gramm</span></div>
       </div>
-<p class="caption">兩人驗收支持工程契約，正式 Development 100 尚待完成與驗收。未來 V1/V2 的差異須依整套規格變更解讀。</p>
+<p class="caption">工程驗收涵蓋 <strong class="figure-key">1,150 個 V1 歷史檔案</strong>的 SHA-256 完整性校驗、<strong class="figure-key">91 項測試通過、1 項跳過</strong>，以及兩人、八張 PNG 的 <strong class="figure-key">160 筆離線評分</strong>。正式 Development 100 尚待完成與驗收。未來 V1/V2 的差異須依整套規格變更解讀。</p>
 </div>
 <details class="evidence"><summary>首步推導、工程驗收紀錄與資料來源</summary>
 <div class="evidence-content">
@@ -520,7 +523,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
         <div class="plot-wrap" id="area-chart" tabindex="0" role="region" aria-label="有效面積堆疊圖"></div>
         <figure><img src="assets/landmark-slic.png" alt="既有 Development 驗收樣本的 Landmark-SLIC 二值遮罩"><figcaption>真實 Landmark-SLIC 遮罩示例<br>白色為允許區</figcaption></figure>
       </div>
-<p class="caption">有效面積為遮罩與 ArcFace 雙線性取樣支撐的交集。C2 配平了支撐內面積，控制組的 ASR 與品質仍待驗證。</p>
+<p class="caption">有效面積為遮罩與 ArcFace 雙線性取樣支撐的交集。C1 只配平全圖面積。C2 在支撐內 <strong class="figure-key">100/100 個遮罩誤差 0 px</strong>，與 Landmark-SLIC 同為平均 <strong class="figure-key">7,563.90 px</strong>。控制組的 ASR 與品質仍待驗證。</p>
 </div>
 <details class="evidence"><summary>幾何定義、完整稽核與資料來源</summary>
 <div class="evidence-content">
@@ -546,7 +549,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <p class="lede">本階段完成五模型 V1 正式實驗、品質與影像處理重評，也找出 V1 首步的數值問題並完成 V2 工程驗收。下一步將檢驗這個問題。固定 ArcFace 有效面積與擾動預算後，Landmark 選區是否仍會改變黑箱轉移率與感知品質？</p>
 <ol class="roadmap-flow">
   <li><h3>驗收正式 V2</h3><p>核對產物、像素契約、失敗分類與共同身份，確認 V1 的主要趨勢能否在新版基準重現。</p></li>
-  <li><h3>執行 Dev20 同身份 C2 對照</h3><p>先定義主要指標、缺值與多重比較規則。每身份彙整 C2 抽樣，再與 Landmark-SLIC 配對評估 ASR 與品質。</p></li>
+  <li><h3>執行 Dev20 同身份 C2 對照</h3><p>先定義<strong>主要指標、缺值與多重比較規則</strong>。每身份彙整 C2 抽樣，再與 Landmark-SLIC 配對評估 ASR 與品質。</p></li>
   <li><h3>評估 CoST 的可行性</h3><p>暫定探索變換間的一致性能否補充 landmark 幾何資訊，先完成文獻與評估規格。</p></li>
 </ol>
 <details class="evidence"><summary>研究設計、分析規格與路線圖</summary>
@@ -593,8 +596,8 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
   const baseline = 353;
   const barY = value => baseline - value * 2.55;
   let grouped = rect(82, 65, 138, 289, '#e6eeeb') + line(225, 70, 225, 385, 'boundary');
-  grouped += text(42, 70, 'ASR', 'minor', 'middle') + text(150, 88, '白箱來源', 'minor emphasis', 'middle') +
-    text(533, 88, '黑箱轉移', 'minor emphasis', 'middle');
+  grouped += text(42, 70, 'ASR', 'minor', 'middle') + text(150, 67, '白箱來源', 'minor emphasis', 'middle') +
+    text(533, 67, '黑箱轉移', 'minor emphasis', 'middle');
   grouped += methods.map(([name,color,x]) => swatch(x, 34, color, name)).join('');
   grouped += [0,25,50,75,100].map(v => line(79, barY(v), 868, barY(v)) +
     text(64, barY(v) + 6, v + '%', 'minor', 'end')).join('');
@@ -602,10 +605,13 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
     const center = 150 + index * 154;
     return group.map((count, method) => {
       const y = barY(count / 83 * 100);
-      return rect(center - 51 + method * 26, y, 23, baseline - y, methods[method][1]);
+      const x = center - 51 + method * 26;
+      const peak = count === Math.max(...group);
+      return rect(x, y, 23, baseline - y, methods[method][1]) +
+        (peak ? text(x + 11.5, y - 7, (count / 83 * 100).toFixed(1) + '%', 'minor figure-key', 'middle') : '');
     }).join('') + text(center, 385, models[index], 'emphasis', 'middle');
   }).join('');
-  render('asr-chart', 890, 405, '四方法共同 83 人 ASR。四個黑箱的 MI-FGSM 均高於 PGD。各格成功數見附錄。', grouped);
+  render('asr-chart', 890, 405, '四方法共同 83 人 ASR。各模型最高為 ArcFace PGD 100.0%，FaceNet、AdaFace、MobileFaceNet、MagFace 的 MI-FGSM 分別為 36.1%、65.1%、37.3%、53.0%。各格成功數見附錄。', grouped);
 
   const cosine = [
     [0.685059,-0.264432,0.140721],[0.760327,0.546360,0.408859],[0.679085,0.163857,0.146976],
@@ -651,7 +657,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
         const color = j===0 ? navy : jade;
         const suffix = i === 3 ? '%' : '';
         return paired(scale(from),scale(to),y,color) +
-          text(left,y+35,from.toFixed(m.digits)+suffix+' → '+to.toFixed(m.digits)+suffix,'minor');
+          text(left,y+35,from.toFixed(m.digits)+suffix+' → '+to.toFixed(m.digits)+suffix,j === 0 && i < 3 ? 'minor figure-key' : 'minor');
       }).join('');
   }).join('');
   render('quality-chart', 1155, 355, 'PGD 與 MI-FGSM 加遮罩後，三項品質指標均朝理想值移動，四黑箱平均 ASR 分別降為 18.7% 與 19.0%。', qualityGraph);
