@@ -1,0 +1,6 @@
+model,original_records_reused,score_comparisons,max_abs_score_difference,availability_mismatches,success_changes
+arcface,368,8,0.00011141032786438944,0,0
+facenet,396,8,9.21683714905086e-08,0,0
+adaface,392,8,1.527803428214014e-08,0,0
+mobilefacenet,0,744,1.0391615090643569e-07,0,0
+magface,368,8,7.925939390781081e-05,0,0

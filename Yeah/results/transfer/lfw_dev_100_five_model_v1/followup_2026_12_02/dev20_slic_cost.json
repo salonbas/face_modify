@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "generated_attacks": 0,
+  "manifest_sha256": "7f32cb497abc1969b09710b8d482cdee3065c8f1881eb723bfca134704690d10",
+  "max_rss_native": 1314734080,
+  "root_seed": 20261202,
+  "system_cpu_seconds": 11.866121,
+  "user_cpu_seconds": 91.310725,
+  "wall_seconds": 178.6599243749988
+}

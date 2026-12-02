@@ -1,0 +1,23 @@
+{
+  "scope": "Recorded attempts that did not supply final robustness scores. The first session's temporary logs are unavailable after resuming.",
+  "red_test_preliminary": {
+    "wall_seconds": 89.19,
+    "cpu_seconds": 33.84,
+    "pixel_ssim_rows": 372,
+    "first_gradient_diagnostics": 1
+  },
+  "interrupted_robustness": [
+    {"job": "arcface_initial", "wall_seconds": 737.95, "cpu_seconds": 783.35, "reason": "canceled to test smaller ONNX thread pools"},
+    {"job": "arcface_retry", "wall_seconds": 331.94, "cpu_seconds": 270.48, "reason": "uncaught known detection-error message; parser subsequently fixed"},
+    {"job": "quality_initial", "wall_seconds": 800.63, "cpu_seconds": 91.60, "reason": "canceled to reuse Original metrics and clean DISTS features"},
+    {"job": "quality_cpu_retry", "wall_seconds": 520.12, "cpu_seconds": 185.26, "reason": "canceled after MPS passed sampled CPU parity checks"}
+  ],
+  "coreml_probe": {
+    "development_identities": 2,
+    "images_per_backend": 4,
+    "cpu_inference_wall_seconds": 6.6761,
+    "coreml_inference_wall_seconds": 6.9331,
+    "max_pairwise_cosine_difference": 0.00007331652,
+    "outcome": "kept CPU scoring for the measured benchmark"
+  }
+}

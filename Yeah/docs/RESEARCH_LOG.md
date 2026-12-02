@@ -25,3 +25,10 @@ full executor is unfinished. Status: NOT READY; no 100-person attack started.
 
 - 2026-11-13 至 2026-11-14 — 完成 Development 100 五模型四方法 benchmark，並驗證既有成果、補充像素與成對分析。[正式分析](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md)
 - 2026-12-02 — 建立暫定 CoST-Face 研究主線與維護規範。CoST 實作及效果驗證待研究，OOS 保留未啟用。[研究路線圖](RESEARCH_ROADMAP.md)
+
+
+## 2026-12-02 — Development 基礎與控制實驗複核
+
+- 依[補充研究](../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md)稽核既有 400 筆評估與 372 張 PNG，以單張首步梯度診斷確認零擾動 self-cosine 駐點。原始結果保留作固定影像實證，未重跑正式攻擊。
+- 固定 JPEG Q75、半尺寸重取樣、Gaussian σ=1，使用既有 PNG 衡量轉移效應、共同樣本變化與正常同身份接受退化。
+- 以 frozen Development 20 配對完成 seeded SLIC 全圖面積配平。因生成起點問題，暫停新控制攻擊與效果比較。OOS 維持未啟用。

@@ -1,0 +1,231 @@
+{
+  "auxiliary_hashes": {
+    "models/insightface/buffalo_l/1k3d68.onnx": "df5c06b8a0c12e422b2ed8947b8869faa4105387f199c477af038aa01f9a45cc",
+    "models/insightface/buffalo_l/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "models/insightface/buffalo_sc/det_500m.onnx": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+    "models/third_party/adaface/net.py": "b4db4eb0174a385fd29e5f616391b50d443f455990c8b88dcab1f8021af8ba4c",
+    "models/third_party/magface/iresnet.py": "9b9670b2190f78782be119a21375e78a81b5444a193ff67d09ca2d48a6b0bc4b"
+  },
+  "checksummed": 1150,
+  "common": 83,
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "manual_ssim_error": 4.9960036108132044e-15,
+  "masked_area_pixels": {
+    "MI-FGSM+Mask": 734439,
+    "PGD+Mask": 734439
+  },
+  "max_rss_native": 1788231680,
+  "max_ssim_error": 3.6644332501722943e-07,
+  "png_linf_uint8": {
+    "11": 372
+  },
+  "pngs": 372,
+  "rebuilt_masks": 93,
+  "recognizer_hashes": {
+    "adaface": "234da6ce931f821e0a8e920063dc2091d8122ea46285c159d2f25d3f762fecb3",
+    "arcface": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "facenet": "281cebca8662831adb987a874bdcb36e73f5b1c6dc5ee5878f305e985625d99b",
+    "magface": "cfeba792dada6f1f30d1e118aff077d493dd95dd76c77c30f57f90fd0164ad58",
+    "mobilefacenet": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f"
+  },
+  "records": 400,
+  "score_counts": {
+    "MI-FGSM": {
+      "adaface": {
+        "conditional_denominator": 86,
+        "eligible": 93,
+        "scoreable": 92,
+        "success": 56
+      },
+      "arcface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 91
+      },
+      "facenet": {
+        "conditional_denominator": 89,
+        "eligible": 96,
+        "scoreable": 93,
+        "success": 31
+      },
+      "magface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 48
+      },
+      "mobilefacenet": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 33
+      }
+    },
+    "MI-FGSM+Mask": {
+      "adaface": {
+        "conditional_denominator": 86,
+        "eligible": 93,
+        "scoreable": 92,
+        "success": 16
+      },
+      "arcface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 45
+      },
+      "facenet": {
+        "conditional_denominator": 89,
+        "eligible": 96,
+        "scoreable": 93,
+        "success": 24
+      },
+      "magface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 17
+      },
+      "mobilefacenet": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 10
+      }
+    },
+    "PGD": {
+      "adaface": {
+        "conditional_denominator": 86,
+        "eligible": 93,
+        "scoreable": 92,
+        "success": 41
+      },
+      "arcface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 93
+      },
+      "facenet": {
+        "conditional_denominator": 89,
+        "eligible": 96,
+        "scoreable": 93,
+        "success": 15
+      },
+      "magface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 36
+      },
+      "mobilefacenet": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 22
+      }
+    },
+    "PGD+Mask": {
+      "adaface": {
+        "conditional_denominator": 86,
+        "eligible": 93,
+        "scoreable": 92,
+        "success": 19
+      },
+      "arcface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 76
+      },
+      "facenet": {
+        "conditional_denominator": 89,
+        "eligible": 96,
+        "scoreable": 93,
+        "success": 18
+      },
+      "magface": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 18
+      },
+      "mobilefacenet": {
+        "conditional_denominator": 93,
+        "eligible": 93,
+        "scoreable": 93,
+        "success": 11
+      }
+    }
+  },
+  "stationarity": {
+    "clean_a_b_onnx_cosine": 0.6521693802898684,
+    "embedding_gradient_max": {
+      "torch.float32": 4.656612873077393e-10,
+      "torch.float64": 3.469446951953614e-18
+    },
+    "first_gradient_nonzero_elements": 83859,
+    "identity": "Adrian_McPherson",
+    "loss": 1.0,
+    "max_first_pixel_gradient": 7.248198569120845e-12,
+    "same_probe_onnx_cosine": 1.0,
+    "torch_onnx_same_crop_cosine": 0.999999999998057,
+    "torch_onnx_same_crop_max_abs": 5.647540092468262e-06
+  },
+  "system_cpu_seconds": 57.863363,
+  "thresholds": {
+    "adaface": {
+      "test_fp": 5,
+      "test_n": 497,
+      "threshold": 0.14697599411010745,
+      "train_fp": 10,
+      "train_n": 1092
+    },
+    "arcface": {
+      "test_fp": 7,
+      "test_n": 497,
+      "threshold": 0.14072093367576602,
+      "train_fp": 10,
+      "train_n": 1093
+    },
+    "facenet": {
+      "test_fp": 8,
+      "test_n": 500,
+      "threshold": 0.4088586568832398,
+      "train_fp": 10,
+      "train_n": 1099
+    },
+    "magface": {
+      "test_fp": 11,
+      "test_n": 497,
+      "threshold": 0.18449912965297702,
+      "train_fp": 10,
+      "train_n": 1093
+    },
+    "mobilefacenet": {
+      "test_fp": 12,
+      "test_n": 497,
+      "threshold": 0.1633139401674271,
+      "train_fp": 10,
+      "train_n": 1093
+    }
+  },
+  "user_cpu_seconds": 404.829219,
+  "wall_seconds": 671.273980291
+}

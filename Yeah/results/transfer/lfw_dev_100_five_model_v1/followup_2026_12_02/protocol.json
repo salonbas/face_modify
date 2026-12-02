@@ -1,0 +1,9 @@
+{
+  "original": "unchanged decoded BGR",
+  "jpeg75": "OpenCV encode JPEG quality 75 then decode BGR",
+  "resize50": "OpenCV INTER_AREA to half width and height, INTER_LINEAR back to original shape",
+  "blur1": "OpenCV Gaussian 7x7, sigmaX=sigmaY=1, BORDER_REFLECT_101",
+  "scope": "One fixed moderate condition per transform; apply independently and symmetrically to reference A, clean probe B and adversarial probe X. Frozen v2 thresholds.",
+  "pilot": "Frozen attack_dev.csv identity and A/B subset of Development v2; root seed 20261202, three draws per available clean PNG pair. Full-image SLIC; random subset with minimum absolute area error, ties by seeded traversal, independent of scores.",
+  "paired_robustness": "Compare Original and each transform on identities clean-eligible and scoreable in both conditions; fixed 10000 identity bootstrap draws, seed 20261202. Also track clean acceptance loss on all 100."
+}

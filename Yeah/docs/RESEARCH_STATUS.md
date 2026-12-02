@@ -23,6 +23,8 @@ CoST-Face 為暫定研究方向，現已建立路線圖與驗收規範，方法�
 Development 100 用於開發，OOS 228 尚未啟用。下方五人與 20 人資料為各自版本的
 歷史正式基線。
 
+2026-12-02 Red Test 確認現有兩種零起點 self-cosine 生成流程可由浮點殘差觸發首步。正式結果仍可描述既有 PNG 在固定驗證管線的觀測；生成機制與 CoST 因果比較受限。固定 PNG 的影像處理測試與 Development 20 等面積幾何控制另見[補充研究](../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md)。
+
 ## 歷史五人正式實驗 Protocol
 
 - **Dataset / scope：** LFW；目前是固定的 5 個 development identities（每種
