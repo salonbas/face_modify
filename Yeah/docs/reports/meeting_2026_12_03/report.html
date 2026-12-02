@@ -14,8 +14,260 @@ header,section{background:var(--paper);border:1px solid var(--line);border-radiu
 @media(max-width:790px){.shell{display:block;padding:12px}aside{position:static;margin-bottom:12px}aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}aside a{padding:3px 0}}
 @media(max-width:510px){.stats,.control-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.control-layout{grid-template-columns:1fr}.measure,.axis{grid-template-columns:4.8rem minmax(0,1fr) 5.35rem;gap:4px;font-size:.72rem}.cosine .measure,.cosine .axis{grid-template-columns:5.4rem minmax(0,1fr) 6.6rem}.measure small{font-size:.68rem}.axis div{font-size:.57rem}.cosine .axis div span:nth-child(even){visibility:hidden}th,td{padding:5px 7px}}
 @media print{body{background:white}.shell{display:block;padding:0}aside{display:none}header,section{border:0;margin:0;padding:12px 0}section,header{break-before:page}header{break-before:auto}.chart,.card,tr,figure{break-inside:avoid}*{print-color-adjust:exact}}
+[hidden]{display:none!important}
+body{background:#102a32}
+#presentation{
+  --ink:#172e37;--muted:#45616a;--jade:#08776b;--warm:#ae472b;--slide-paper:#f7f6ef;
+  position:fixed;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--deck-scale,1));
+  color:var(--ink);background:var(--slide-paper);font:22px/1.4 system-ui,-apple-system,sans-serif;
+}
+#stage,.slide{width:100%;height:100%}
+.slide{
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;
+  padding:35px 64px 70px;margin:0;border:0;border-radius:0;background:none;
+}
+.deck-label{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding-bottom:11px;border-bottom:1px solid #b7c8c4;
+  font-size:19px;font-weight:750;letter-spacing:.045em;color:var(--jade);
+}
+.deck-label span{font-weight:550;color:var(--muted)}
+.slide h2{font-size:48px;line-height:1.16;letter-spacing:-.034em;margin:4px 0 0}
+.slide h3{font-size:30px;line-height:1.25;margin:0}
+.slide-body{min-width:0;min-height:0;align-self:stretch}
+.slide-foot{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
+  border-top:1px solid #b7c8c4;padding-top:9px;margin:0;
+  font-size:16px;color:var(--muted);line-height:1.45;
+}
+.slide-foot a{flex-shrink:0;color:inherit;text-underline-offset:3px}
+.slide-foot .foot-text a{flex-shrink:initial}
+.split{display:grid;grid-template-columns:minmax(0,3.15fr) minmax(0,1fr);gap:30px;align-items:center}
+.split.wide-chart{grid-template-columns:minmax(0,3.7fr) minmax(0,1fr)}
+.side-note{border-left:2px solid #9abdb5;padding-left:20px}
+.side-note small{display:block;color:var(--muted);font-size:17px}
+.side-note strong{display:block;color:var(--jade);font-size:32px;letter-spacing:-.055em;margin:8px 0}
+.side-note p{font-size:20px;margin:0}
+.slide svg{display:block;width:100%;height:auto;overflow:visible}
+.slide-body>div>svg,.slide-body>svg{max-height:420px}
+.slide svg text{font-family:system-ui,-apple-system,sans-serif;fill:#172e37;font-size:23px;font-variant-numeric:tabular-nums}
+.slide svg .minor{font-size:20px;fill:#45616a}
+.slide svg .emphasis{font-weight:750}
+.slide svg .gridline{stroke:#c6d4d0;stroke-width:1}
+.slide svg .link-line{stroke:#76958f;stroke-width:3}
+.slide svg .boundary{stroke:#647c81;stroke-width:1.5;stroke-dasharray:6 5}
+.slide svg .white-text{fill:white}
+#quality-chart{display:grid;align-items:center}
+.image-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;align-content:center}
+.slide figure{margin:0}
+.slide figure img{width:100%;display:block;aspect-ratio:1;object-fit:contain;background:#e7eeea}
+.slide figcaption{margin-top:8px;color:var(--ink);font-size:20px;text-align:center}
+.example-layout{display:grid;grid-template-columns: .96fr 1.04fr;align-items:center;gap:32px}
+.example-layout svg text{font-size:25px}
+.example-layout svg .minor{font-size:22px}
+.example-layout .image-strip{grid-template-columns:repeat(2,165px);gap:11px 16px;justify-content:center}
+.example-layout figcaption{font-size:17px;margin-top:3px}
+.math-layout{grid-template-columns:1.25fr 1fr;gap:65px}
+.math-panel svg{height:305px}
+.equation{text-align:center;font-size:28px;font-weight:680;margin-top:9px}
+.precision{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:15px;margin:7px 0 15px}
+.precision b{font-size:18px}
+.precision strong{font-size:42px}
+.v2-layout{display:grid;align-content:center;gap:30px}
+.version-flow{display:grid;grid-template-columns:1fr auto 1.2fr;gap:30px;align-items:center}
+.version-flow>div{border-top:3px solid #8ca3a5;background:#eaf0ed;padding:20px 24px 23px}
+.version-flow>div:last-child{border-color:var(--jade);background:#e4f1ea}
+.version-flow>div span{font-size:18px;color:var(--muted)}
+.version-flow>div h3{margin:8px 0 13px}
+.version-flow>div p{margin:4px 0;font-size:21px}
+.version-flow>b{font-size:42px;color:var(--jade)}
+.evidence-line{display:flex;align-items:center;gap:23px;border-top:1px solid #b7c8c4;padding-top:18px}
+.evidence-line strong{font-size:40px;color:var(--jade);white-space:nowrap}
+.evidence-line span{font-size:20px;color:var(--muted)}
+.area-layout{grid-template-columns:minmax(0,1fr) 245px;gap:35px}
+.area-layout img{border:1px solid #395d60}
+.cover,.roadmap{background:#14323b;color:#fffdf4;--ink:#fffdf4;--jade:#90e0c5;--muted:#c4dcd8}
+.cover{grid-template-rows:auto minmax(0,1fr) auto}
+.cover .deck-label,.roadmap .deck-label,.roadmap .slide-foot{border-color:#52777a}
+.cover-grid{display:grid;grid-template-columns:1fr 455px;gap:32px;align-items:center}
+.cover h1{font-size:72px;line-height:1.12;letter-spacing:-.06em;margin:0 0 20px}
+.cover p{font-size:34px;color:#a0e8cd}
+.cover figure{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cover figure img{background:#21434a}
+.cover figcaption{grid-column:1/-1;font-size:16px;color:#c4dcd8;text-align:left}
+.cover-index{display:flex;justify-content:space-between;gap:18px;margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #52777a;font-size:20px;color:#d4eeea}
+.roadmap-body{display:grid;align-content:center;gap:43px}
+.roadmap-summary{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;color:var(--muted);font-size:20px}
+.roadmap-summary span+span{border-left:1px solid #80bbaf;padding-left:24px}
+.roadmap-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-content:center;list-style:none;margin:0;padding:0}
+.roadmap-flow li{position:relative;border-top:2px solid #80bbaf;padding:28px 0 0}
+.roadmap-flow .step{position:absolute;top:-19px;left:0;background:#90e0c5;color:#16333b;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-weight:800}
+.roadmap-flow h3{margin:7px 0 14px}
+.roadmap-flow p{font-size:21px;color:var(--muted)}
+.deck-nav{position:absolute;bottom:10px;right:64px;display:flex;gap:7px;align-items:center;color:#16323b;font-size:16px;background:#e7eeea;padding:3px 6px;border-radius:5px}
+.deck-nav button,.deck-nav a,.appendix-nav a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;padding:5px 10px;cursor:pointer;border-radius:3px}
+.deck-nav button:hover:not(:disabled),.deck-nav a:hover,.appendix-nav a:hover{background:#cbe1da}
+.deck-nav button:disabled{opacity:.35;cursor:default}
+#page-number{text-align:center;min-width:4.5ch;font-variant-numeric:tabular-nums}
+body:has(#appendix:not([hidden])){background:#f0f4f8}
+.appendix-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#14323b;color:white;padding:10px 24px;position:sticky;top:0;z-index:2}
+.appendix-nav a:hover{color:#16323b}
+#appendix section{scroll-margin-top:75px}
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  html,body{background:white}
+  #presentation:not([hidden]){position:static;transform:none;width:1280px;height:auto}
+  #presentation:not([hidden]) #stage{height:auto}
+  #presentation:not([hidden]) .slide{display:grid!important;width:1280px;height:720px;break-before:auto;break-after:page}
+  .deck-nav,.appendix-nav{display:none}
+}
 </style></head>
-<body><div class="shell"><aside><strong>教授 Meeting<br><small>2026 年 12 月 3 日</small></strong><nav aria-label="報告導覽"><a href="#benchmark">1. 五模型正式實驗</a><a href="#mask">2. 空間遮罩與品質</a><a href="#robustness">3. 影像處理穩健性</a><a href="#red-test">4. Red Test 與 V2</a><a href="#controls">5. 等面積控制</a><a href="#conclusion">6. 總結與研究順序</a></nav></aside>
+<body>
+<div id="presentation" aria-label="研究簡報">
+  <main id="stage">
+    <section class="slide cover" id="overview">
+      <div class="deck-label">研究進度報告 <span>2026.12.03</span></div>
+      <div class="cover-grid">
+        <div><h1>人臉辨識對抗研究</h1><p>跨模型轉移與基線複核</p></div>
+        <figure><img src="assets/development-b.jpg" alt="Development 原圖 B"><img src="assets/landmark-slic.png" alt="同一張原圖的 Landmark-SLIC 遮罩"><figcaption>Development 原圖 B 與對應 Landmark-SLIC 遮罩</figcaption></figure>
+      </div>
+      <ol class="cover-index"><li>五模型歷史實證</li><li>遮罩與影像處理</li><li>V2 與等面積控制</li></ol>
+    </section>
+
+    <section class="slide" id="transfer-slide">
+      <div class="deck-label">01 五模型正式實驗 <span>Baseline V1</span></div>
+      <h2>MI-FGSM 在四個黑箱均高於 PGD</h2>
+      <div class="slide-body split wide-chart">
+        <div id="asr-chart"></div>
+        <div class="side-note"><small>四黑箱等權平均 ASR</small><strong>32.8% → 47.9%</strong><p>PGD → MI-FGSM<br>+15.1 個百分點</p></div>
+      </div>
+      <p class="slide-foot"><span class="foot-text">共同 83 人／每模型每方法。乾淨 A/B 達固定門檻、A/B<sub>adv</sub> 跌破門檻才計成功。</span><a href="#benchmark">11/14 正式報告與分母 ↗</a></p>
+    </section>
+
+    <section class="slide" id="cosine-slide">
+      <div class="deck-label">01 五模型正式實驗 <span>Baseline V1 · PGD</span></div>
+      <h2>PGD 在 ArcFace 的分數位移最大</h2>
+      <div class="slide-body split">
+        <div id="cosine-chart"></div>
+        <div class="side-note"><small>ArcFace 平均 Cosine Similarity</small><strong>0.685 → −0.264</strong><p>固定門檻 τ = 0.141<br>ASR 依逐人跨門檻計算。</p></div>
+      </div>
+      <p class="slide-foot"><span class="foot-text">每點平均同一批 83 人。固定門檻沿用 Calibration v2 名義 FAR 1% 操作點。</span><a href="#benchmark">11/14 逐身份分數與門檻 ↗</a></p>
+    </section>
+
+    <section class="slide" id="mask-image-slide">
+      <div class="deck-label">02 空間遮罩與感知品質 <span>歷史視覺示例</span></div>
+      <h2>Landmark-SLIC 將擾動限制於選定區域</h2>
+      <div class="slide-body image-strip">
+        <figure><img src="../meeting_2026_09_30/assets/original.png" alt="歷史樣本原圖"><figcaption>原圖 B</figcaption></figure>
+        <figure><img src="../meeting_2026_09_30/assets/final_mask.png" alt="白色為允許修改的區域"><figcaption>二值遮罩</figcaption></figure>
+        <figure><img src="../meeting_2026_09_30/assets/B_adv.png" alt="該樣本的歷史加遮罩對抗圖"><figcaption>對抗圖 B<sub>adv</sub></figcaption></figure>
+        <figure><img src="../meeting_2026_09_30/assets/perturbation.png" alt="封存的擾動差異視覺化"><figcaption>擾動差異圖</figcaption></figure>
+      </div>
+      <p class="slide-foot"><span class="foot-text">白色遮罩為允許區。差異圖為封存視覺化。圖片沿用 <a href="../meeting_2026_09_30/report.html#mask">09/30 報告 ↗</a>。</span><a href="#mask">12/02 品質與像素稽核 ↗</a></p>
+    </section>
+
+    <section class="slide" id="quality-slide">
+      <div class="deck-label">02 空間遮罩與感知品質 <span>Baseline V1 · 成對比較</span></div>
+      <h2>遮罩使影像更接近原圖，平均轉移率也下降</h2>
+      <div class="slide-body" id="quality-chart"></div>
+      <p class="slide-foot"><span class="foot-text">品質比較為同一批 B，每方法 93 張 PNG。ASR 為四黑箱等權、共同 83 人。肉眼可察覺性待人因驗證。</span><a href="#mask">12/02 品質摘要與成對檢定 ↗</a></p>
+    </section>
+
+    <section class="slide" id="processing-slide">
+      <div class="deck-label">03 影像處理穩健性 <span>Baseline V1 · 既有 PNG 重評</span></div>
+      <h2>縮放與模糊後，16 個黑箱比較格全數下降</h2>
+      <div class="slide-body split processing">
+        <div id="processing-chart"></div>
+        <div class="side-note"><small>四黑箱 × 四方法 · 等權平均</small><strong>−15.4 pp</strong><p>縮放的平均降幅最大<br>其後為模糊與 JPEG</p></div>
+      </div>
+      <p class="slide-foot"><span class="foot-text">每列 Original 與處理後依格使用同身份、同分母，跨處理的 cohort 可不同。正常驗證亦會改變，處理後 FAR 待估。</span><a href="#robustness">12/02 重評與正常驗證 ↗</a></p>
+    </section>
+
+    <section class="slide" id="processing-example-slide">
+      <div class="deck-label">03 影像處理穩健性 <span>Baseline V1 · 代表案例</span></div>
+      <h2>MagFace 的 PGD 轉移對縮放最敏感</h2>
+      <div class="slide-body example-layout">
+        <div class="image-strip">
+          <figure><img src="assets/processing-original.png" alt="Michelle Collins 的 V1 PGD 原始 PNG"><figcaption>Original</figcaption></figure>
+          <figure><img src="assets/processing-jpeg75.png" alt="同一 PGD PNG 經 JPEG Q75 處理"><figcaption>JPEG Q75</figcaption></figure>
+          <figure><img src="assets/processing-resize50.png" alt="同一 PGD PNG 縮半後放回原尺寸"><figcaption>Resize 50%</figcaption></figure>
+          <figure><img src="assets/processing-blur1.png" alt="同一 PGD PNG 經高斯模糊"><figcaption>Gaussian Blur</figcaption></figure>
+        </div>
+        <div id="example-chart"></div>
+      </div>
+      <p class="slide-foot"><span class="foot-text">圖像為 Michelle Collins 的既有 V1 PGD PNG 之處理示例。圖表為 MagFace／PGD 的三組配對（各 n＝93）。</span><a href="#robustness">12/02 配對結果與 FaceNet 例外 ↗</a></p>
+    </section>
+
+    <section class="slide" id="zero-start-slide">
+      <div class="deck-label">04 Red Test 與 V2 <span>首步數學複核</span></div>
+      <h2>零起點的 self-cosine 解析梯度為零</h2>
+      <div class="slide-body split math-layout">
+        <div class="math-panel">
+          <svg viewBox="0 0 530 350" role="img" aria-label="概念示意。單位向量 u 垂直於單位圓在該點的切線，沿切線的變動對 u 的內積一階為零。">
+            <circle cx="212" cy="204" r="112" fill="#eef7f4" stroke="#76958f" stroke-width="2"/>
+            <path d="M 199 33 L 394 228" fill="none" stroke="#bd5035" stroke-width="3" stroke-dasharray="8 6"/>
+            <path d="M 212 204 L 291 125 L 280 128 M 291 125 L 288 136" fill="none" stroke="#08776b" stroke-width="5"/>
+            <path d="M 281 115 L 271 125 L 281 135" fill="none" stroke="#203c45" stroke-width="2"/>
+            <circle cx="291" cy="125" r="6" fill="#08776b"/>
+            <text x="226" y="146">u</text><text x="343" y="181">切線</text>
+            <text x="212" y="344" text-anchor="middle">單位圓截面 · 概念示意</text>
+          </svg>
+          <p class="equation">J<sub>normalize</sub>(z)<sup>⊤</sup>u = 0 &nbsp;⇒&nbsp; ∇<sub>δ</sub>L(0) = 0</p>
+        </div>
+        <div class="side-note"><small>同一 logits 的歸一化梯度最大殘差</small><div class="precision"><b>FP32</b><strong>4.66 × 10<sup>−10</sup></strong><b>FP64</b><strong>3.47 × 10<sup>−18</sup></strong></div><p>首步 sign 更新仍會響應非零浮點殘差。</p></div>
+      </div>
+      <p class="slide-foot"><span class="foot-text">Red Test 檢查首步。V1 PNG 仍可用於描述歷史驗證、品質與穩健性。</span><a href="#red-test">12/02 Red Test 數值與推導 ↗</a></p>
+    </section>
+
+    <section class="slide" id="v2-slide">
+      <div class="deck-label">04 Red Test 與 V2 <span>生成規格與工程驗收</span></div>
+      <h2>V2 改用非零起點，正式基準仍待驗收</h2>
+      <div class="slide-body v2-layout">
+        <div class="version-flow">
+          <div><span>V1 · 歷史基準</span><h3>零起點</h3><p>B 同時作為輸入與目標</p><p>歷史對齊規格與截尾量化</p></div>
+          <b aria-hidden="true">→</b>
+          <div><span>V2 · 工程 READY</span><h3>固定 seed 的非零起點</h3><p>同身份四方法共用抽樣</p><p>固定 B 對齊矩陣 · 最近整數量化</p></div>
+        </div>
+        <div class="evidence-line"><strong>2.1 萬–69.7 萬倍</strong><span>遮罩內起始梯度 L2／零起點殘差<br>前八位 Development 身份加 Phil Gramm</span></div>
+      </div>
+      <p class="slide-foot"><span class="foot-text">兩人驗收支持工程契約。未來 V1/V2 差異須依整套規格解讀。</span><a href="#red-test">Baseline V2 規格與驗收紀錄 ↗</a></p>
+    </section>
+
+    <section class="slide" id="area-slide">
+      <div class="deck-label">05 等面積控制 <span>Development 20 · 幾何實測</span></div>
+      <h2>全圖配平後，C1 的有效面積仍少 69.8%</h2>
+      <div class="slide-body split area-layout">
+        <div id="area-chart"></div>
+        <figure><img src="assets/landmark-slic.png" alt="既有 Development 驗收樣本的 Landmark-SLIC 二值遮罩"><figcaption>真實 Landmark-SLIC 遮罩示例<br>白色為允許區</figcaption></figure>
+      </div>
+      <p class="slide-foot"><span class="foot-text">有效面積為遮罩與 ArcFace 雙線性取樣支撐的交集。C2 已配平支撐內面積，控制組 ASR 與品質仍待驗證。</span><a href="#controls">Dev20 幾何稽核 ↗</a></p>
+    </section>
+
+    <section class="slide roadmap" id="roadmap-slide">
+      <div class="deck-label">06 研究總結 <span>後續研究順序</span></div>
+      <h2>先驗收基準，再隔離選區效果</h2>
+      <div class="slide-body roadmap-body">
+      <p class="roadmap-summary"><span>遮罩改善感知指標，轉移率下降</span><span>縮放與模糊削弱轉移</span><span>有效面積須依模型取樣計算</span></p>
+      <ol class="roadmap-flow">
+        <li><span class="step">1</span><p>V2 工程已驗收</p><h3>驗收正式 V2</h3><p>核對共同身份、像素契約與效應區間。</p></li>
+        <li><span class="step">2</span><p>C2 有效面積已配平</p><h3>評估 C2 選區對照</h3><p>同身份、等有效面積，並列 ASR 與品質。</p></li>
+        <li><span class="step">3</span><p>CoST · 暫定方向</p><h3>檢驗變換一致性</h3><p>先完成文獻與評估規格，再檢驗選區假設。</p></li>
+      </ol>
+      </div>
+      <p class="slide-foot"><span class="foot-text">CoST 暫指 Consistency-guided Spatial Transfer Mask，選區假設待驗證。</span><a href="#conclusion">研究路線圖與待驗證假設 ↗</a></p>
+    </section>
+  </main>
+  <nav class="deck-nav" aria-label="簡報控制">
+    <button type="button" id="previous" aria-label="上一頁（左方向鍵）">←</button>
+    <output id="page-number" aria-live="polite"></output>
+    <button type="button" id="next" aria-label="下一頁（右方向鍵）">→</button>
+    <a href="#appendix" title="A">附錄</a>
+    <button type="button" id="fullscreen" title="F">全螢幕</button>
+  </nav>
+</div>
+
+<div id="appendix" hidden><nav class="appendix-nav" aria-label="附錄控制"><a id="return-to-slide" href="#overview">← 回簡報</a><strong>研究證據附錄</strong></nav><div class="shell"><aside><strong>教授 Meeting<br><small>2026 年 12 月 3 日</small></strong><nav aria-label="報告導覽"><a href="#benchmark">1. 五模型正式實驗</a><a href="#mask">2. 空間遮罩與品質</a><a href="#robustness">3. 影像處理穩健性</a><a href="#red-test">4. Red Test 與 V2</a><a href="#controls">5. 等面積控制</a><a href="#conclusion">6. 總結與研究順序</a></nav></aside>
 <main><header><p class="kicker">Development 100 研究進度</p><h1>人臉辨識對抗研究<br>跨模型轉移與基線複核</h1><p>從五模型的歷史實證出發，檢視空間遮罩與影像處理的代價，並建立下一階段可比較的生成基準和面積控制。</p></header>
 <section id="benchmark" aria-labelledby="benchmark-title"><p class="kicker">01 / 06　Baseline V1 歷史正式實證</p><h2 id="benchmark-title">Development 100｜白箱成功如何轉移到黑箱？</h2><p class="takeaway">共同 83 人中，PGD 在白箱 ArcFace 為 100%，在四個黑箱平均為 32.8%。無遮罩 MI-FGSM 在四個黑箱均較高，平均為 47.9%（+15.1 pp）。</p>
 <p>以 ArcFace 為生成來源，四個黑箱模型評估同一批 PNG。A 與 B 為同身份的兩張獨立照片。成功是乾淨 A/B 達到模型門檻 τ，且 A/B<sub>adv</sub> 跌破 τ。</p>
@@ -260,4 +512,196 @@ header,section{background:var(--paper);border:1px solid var(--line);border-radiu
 <p class="callout">CoST 目前是待驗證的研究方向。可重現的選區規則、原創性、跨模型穩健性與效果幅度仍待建立證據。</p><p class="sources">資料來源　<a href="../../RESEARCH_ROADMAP.md">研究路線圖</a> · <a href="../../BASELINE_V2.md">Baseline V2 研究契約</a></p>
 </section>
 <footer>2026-12-03 · Development 研究進度 · 證據截至 12/02</footer>
-</main></div></body></html>
+</main></div></div>
+<script>
+(() => {
+  const jade = '#08776b', rust = '#ae472b', navy = '#35576c', violet = '#796592', silver = '#aebfca';
+  const text = (x, y, value, style = '', anchor = 'start') =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${style}">${value}</text>`;
+  const line = (x1, y1, x2, y2, style = 'gridline') =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${style}"/>`;
+  const rect = (x, y, w, h, fill) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  const dot = (x, y, color, radius = 8) =>
+    `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}"/>`;
+  const swatch = (x, y, color, label) => rect(x, y - 16, 18, 18, color) + text(x + 27, y, label, 'minor');
+  const horizontalAxis = (ticks, scale, format, top, bottom) => ticks.map(v =>
+    line(scale(v), top, scale(v), bottom) + text(scale(v), bottom + 29, format(v), 'minor', 'middle')).join('');
+  const render = (id, width, height, label, content) => {
+    document.getElementById(id).innerHTML =
+      `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">${content}</svg>`;
+  };
+
+  const models = ['ArcFace', 'FaceNet', 'AdaFace', 'MobileFaceNet', 'MagFace'];
+  // Success counts and averages use the intersection of all 20 eligible model–method pairs.
+  // Source: analysis_2026_11_14/per_identity_scores.csv, 83 unique identities.
+  const counts = [[83,81,70,42],[14,30,17,23],[41,54,19,16],[20,31,10,9],[34,44,16,15]];
+  const methods = [['PGD 基準',navy,119],['MI-FGSM',jade,299],['PGD+Mask',silver,459],['MI-FGSM+Mask',violet,628]];
+  const baseline = 353;
+  const barY = value => baseline - value * 2.55;
+  let grouped = rect(82, 65, 138, 289, '#e6eeeb') + line(225, 70, 225, 385, 'boundary');
+  grouped += text(42, 70, 'ASR', 'minor', 'middle') + text(150, 88, '白箱來源', 'minor emphasis', 'middle') +
+    text(533, 88, '黑箱轉移', 'minor emphasis', 'middle');
+  grouped += methods.map(([name,color,x]) => swatch(x, 34, color, name)).join('');
+  grouped += [0,25,50,75,100].map(v => line(79, barY(v), 868, barY(v)) +
+    text(64, barY(v) + 6, v + '%', 'minor', 'end')).join('');
+  grouped += counts.map((group, index) => {
+    const center = 150 + index * 154;
+    return group.map((count, method) => {
+      const y = barY(count / 83 * 100);
+      return rect(center - 51 + method * 26, y, 23, baseline - y, methods[method][1]);
+    }).join('') + text(center, 385, models[index], 'emphasis', 'middle');
+  }).join('');
+  render('asr-chart', 890, 405, '四方法共同 83 人 ASR。四個黑箱的 MI-FGSM 均高於 PGD。各格成功數見附錄。', grouped);
+
+  const cosine = [
+    [0.685059,-0.264432,0.140721],[0.760327,0.546360,0.408859],[0.679085,0.163857,0.146976],
+    [0.623380,0.233014,0.163314],[0.735874,0.216357,0.184499]
+  ];
+  const cosX = v => 198 + (v + 1) * 305;
+  const thresholdKey = (x,y) => `<path d="M ${x} ${y-8} l 8 8 -8 8 -8 -8 Z" fill="#f7f6ef" stroke="#172e37" stroke-width="2.7"/>`;
+  let dumbbell = dot(200,25,navy) + text(216,32,'Clean','minor') + dot(320,25,rust) +
+    text(336,32,'Adversarial','minor') + thresholdKey(501,25) + text(518,32,'Threshold','minor');
+  dumbbell += rect(0, 61, 826, 52, '#e6eeeb');
+  dumbbell += horizontalAxis([-1,-.5,0,.5,1], cosX, String, 57, 356);
+  dumbbell += cosine.map(([clean,adv,threshold],i) => {
+    const y = 87 + i * 58;
+    return text(0,y+7,models[i],i===0?'emphasis':'') + line(cosX(adv),y,cosX(clean),y,'link-line') +
+      dot(cosX(clean),y,navy) + dot(cosX(adv),y,rust) + thresholdKey(cosX(threshold),y+13) +
+      line(cosX(threshold),y+5,cosX(threshold),y-13,'boundary');
+  }).join('');
+  dumbbell += text(503, 415, '平均 Cosine Similarity', 'minor', 'middle');
+  render('cosine-chart', 830, 422, 'PGD，五模型同一批 83 人，含乾淨與對抗平均及固定門檻。' +
+    cosine.map((values,i) => models[i] + ' ' + values.map(v => v.toFixed(3)).join('、')).join('。'), dumbbell);
+
+  // Pair each masked method with its own unmasked baseline. All trajectories run baseline → Mask.
+  const quality = [
+    { name:'SSIM', ideal:'理想 1 →', min:.92, max:1, ticks:[.92,.96,1], values:[[.9683,.9859],[.9356,.9767]], digits:4 },
+    { name:'LPIPS', ideal:'← 理想 0', min:0,max:.10,ticks:[0,.05,.10],values:[[.0412,.0143],[.0839,.0249]],digits:4 },
+    { name:'DISTS', ideal:'← 理想 0', min:0,max:.08,ticks:[0,.04,.08],values:[[.0494,.0190],[.0698,.0257]],digits:4 },
+    { name:'黑箱 ASR', ideal:'轉移率 (%)', min:0,max:50,ticks:[0,25,50],values:[[32.8,18.7],[47.9,19.0]],digits:1 }
+  ];
+  const outline = (x,y,color) => `<circle cx="${x}" cy="${y}" r="9" fill="#f7f6ef" stroke="${color}" stroke-width="3"/>`;
+  const paired = (from,to,y,color) => line(from,y,to,y,'link-line') + outline(from,y,color) + dot(to,y,color,9);
+  let qualityGraph = outline(156,25,navy) + text(173,32,'無遮罩基準','minor') + dot(336,25,navy) +
+    text(354,32,'加 Mask','minor') + swatch(536,32,navy,'PGD') + swatch(655,32,jade,'MI-FGSM');
+  qualityGraph += text(0,184,'PGD','emphasis') + text(0,270,'MI-FGSM','emphasis');
+  qualityGraph += quality.map((m,i) => {
+    const left = 155+i*251;
+    const scale = v => left + (v-m.min)/(m.max-m.min)*207;
+    const format = v => v === 0 || v === 1 ? String(v) : i === 3 ? v+'%' : v.toFixed(2);
+    return (i===3 ? line(left-25,75,left-25,337,'boundary') : '') +
+      text(left,88,m.name,'emphasis') + text(left,118,m.ideal,'minor') +
+      horizontalAxis(m.ticks,scale,format,139,312) +
+      m.values.map(([from,to],j) => {
+        const y = 176 + j*86;
+        const color = j===0 ? navy : jade;
+        const suffix = i === 3 ? '%' : '';
+        return paired(scale(from),scale(to),y,color) +
+          text(left,y+35,from.toFixed(m.digits)+suffix+' → '+to.toFixed(m.digits)+suffix,'minor');
+      }).join('');
+  }).join('');
+  render('quality-chart', 1155, 355, 'PGD 與 MI-FGSM 加遮罩後，三項品質指標均朝理想值移動，四黑箱平均 ASR 分別降為 18.7% 與 19.0%。', qualityGraph);
+
+  function processingGraph(rows, detailed) {
+    const x = value => 200 + value * (detailed ? 7.3 : 12);
+    let graph = outline(202,33,navy) + text(222,40,'Original','minor') +
+      dot(354,33,rust,9) + text(373,40,'處理後','minor');
+    graph += horizontalAxis([0,10,20,30,40],x,v=>v+'%',76,338);
+    graph += text(x(20),390,'ASR','minor','middle');
+    graph += rows.map(([name,original,processed,note],i) => {
+      const y = 110 + i*97;
+      return text(0,y-3,name,'emphasis') + text(0,y+24,note,'minor') +
+        line(x(original),y,x(processed),y,'link-line') + outline(x(original),y,navy) + dot(x(processed),y,rust,9) +
+        text(x(original),y-17,original.toFixed(1)+'%','minor','middle') +
+        text(x(processed),y+34,processed.toFixed(1)+'%','minor','middle');
+    }).join('');
+    return graph;
+  }
+  const overall = [['JPEG Q75',28.9,24.0,'15/16 格下降'],['Resize 50%',28.7,13.3,'16/16 格下降'],['Gaussian Blur',28.8,14.0,'16/16 格下降']];
+  const examples = [['JPEG Q75',38.7,24.7,'36/93 → 23/93'],['Resize 50%',38.7,4.3,'36/93 → 4/93'],['Gaussian Blur',38.7,5.4,'36/93 → 5/93']];
+  render('processing-chart', 705, 399, '四黑箱乘四方法的平均配對 ASR。JPEG 28.9 到 24.0%，縮放 28.7 到 13.3%，模糊 28.8 到 14.0%。', processingGraph(overall,false));
+  render('example-chart', 555, 399, 'MagFace／PGD。每組 Original 均為 36/93，JPEG 23/93、縮放 4/93、模糊 5/93。', processingGraph(examples,true));
+
+  const areas = [['Landmark-SLIC','20 × 1',7789.95,7563.90],['C1','20 × 3',7789.95,2285.95],['C2','20 × 5',8463.32,7563.90]];
+  const areaX = v => 197 + v*0.065;
+  const px = v => v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  let stacked = swatch(197,34,jade,'支撐內允許') + swatch(374,34,silver,'支撐外允許') +
+    text(197,74,'全圖允許 = 支撐內 + 支撐外','minor');
+  stacked += horizontalAxis([0,2500,5000,7500,10000],areaX,v=>v.toLocaleString('en-US'),102,354);
+  stacked += text(521,408,'平均允許面積（原圖 px）','minor','middle');
+  stacked += areas.map(([name,cohort,total,inside],i) => {
+    const y = 122+i*79;
+    return text(0,y+18,name,'emphasis') + text(0,y+44,cohort,'minor') +
+      rect(areaX(0),y,areaX(inside)-areaX(0),41,jade) + rect(areaX(inside),y,areaX(total)-areaX(inside),41,silver) +
+      text(areaX(0)+12,y+28,px(inside),'white-text emphasis') + text(areaX(total)+9,y+28,px(total),'minor');
+  }).join('');
+  render('area-chart', 880, 416, 'Dev20 平均原圖像素：Landmark-SLIC 全圖 7789.95、支撐內 7563.90。C1 7789.95、2285.95。C2 8463.32、7563.90。', stacked);
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const presentation = document.getElementById('presentation');
+  const appendix = document.getElementById('appendix');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  const fullscreen = document.getElementById('fullscreen');
+  let index = 0;
+  const go = i => { location.hash = slides[Math.max(0,Math.min(i,slides.length-1))].id; };
+  function fit() {
+    presentation.style.setProperty('--deck-scale', Math.min(innerWidth/1280,innerHeight/720));
+  }
+  function sync() {
+    const hash = location.hash.slice(1);
+    const requested = slides.findIndex(slide => slide.id === hash);
+    const target = document.getElementById(hash);
+    const showingAppendix = Boolean(target && appendix.contains(target)) || hash === appendix.id;
+    appendix.hidden = !showingAppendix;
+    presentation.hidden = showingAppendix;
+    if (showingAppendix) {
+      document.getElementById('return-to-slide').href = '#' + slides[index].id;
+      requestAnimationFrame(() => {
+        if (target === appendix) window.scrollTo(0,0);
+        else target?.scrollIntoView();
+      });
+      return;
+    }
+    index = Math.max(0,requested);
+    slides.forEach((slide,i) => { slide.hidden = i !== index; });
+    document.getElementById('page-number').value = `${index+1} / ${slides.length}`;
+    previous.disabled = index===0;
+    next.disabled = index===slides.length-1;
+    window.scrollTo(0,0);
+  }
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.textContent = '全螢幕不可用';
+    }
+  }
+  fullscreen.hidden = !document.fullscreenEnabled;
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕';
+    fit();
+  });
+  previous.addEventListener('click',() => go(index-1));
+  next.addEventListener('click',() => go(index+1));
+  fullscreen.addEventListener('click',toggleFullscreen);
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',sync);
+  document.addEventListener('keydown',event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    const key = event.key.toLowerCase();
+    if (key === 'f') { event.preventDefault(); toggleFullscreen(); return; }
+    if (key === 'a') { event.preventDefault(); location.hash = appendix.hidden ? 'appendix' : slides[index].id; return; }
+    if (key === 'escape' && !appendix.hidden && !document.fullscreenElement) { go(index); return; }
+    if (!appendix.hidden || (key === ' ' && event.target.closest('button,a,summary'))) return;
+    const navigation = {arrowright:index+1,pagedown:index+1,' ':index+1,arrowleft:index-1,pageup:index-1,home:0,end:slides.length-1};
+    if (Object.hasOwn(navigation,key)) { event.preventDefault(); go(navigation[key]); }
+  });
+  fit();
+  sync();
+})();
+</script>
+
+</body></html>
