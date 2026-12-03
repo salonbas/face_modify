@@ -152,6 +152,22 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
   .visual,table,tr,figure{break-inside:avoid}
   *{print-color-adjust:exact}
 }
+
+.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scope-grid .card{padding:15px}
+.scope-grid .card h4{margin-bottom:5px}
+.scope-grid .caption{margin-top:5px}
+.scope-focus .card,.scope-priority{border-top:3px solid var(--jade);background:#f6f9f8}
+.scope-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.scope-map li{border-left:3px solid #9abdb5;background:#eef3f2;padding:10px 13px}
+.scope-map span,.scope-map strong{display:block}
+.scope-map span{font-size:.88rem;color:var(--muted)}
+.scope-map p{font-size:.92rem;margin-top:4px}
+.scope-reference{padding:10px 0;border-top:1px solid var(--line)}
+.scope-reference h4{font-size:.96rem;overflow-wrap:anywhere;margin-bottom:5px}
+.scope-reference p{font-size:.9rem}
+#research-scope .callout{margin-top:14px}
+@media(max-width:680px){.scope-grid,.scope-map{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="shell">
@@ -163,6 +179,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <a href="#red-test">4. Red Test 與 Baseline V2</a>
 <a href="#controls">5. C1、C2 等面積控制</a>
 <a href="#conclusion">6. 下一步</a>
+<a href="#research-scope">7. 研究定位與文獻對照</a>
 </nav>
 <a class="prior" href="../meeting_2026_10_29/report.html">10/29 上次 Meeting ↗</a>
 </aside>
@@ -566,6 +583,218 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 </div>
 </details>
 </section>
+<section class="chapter" id="research-scope" aria-labelledby="research-scope-title">
+<p class="kicker">07　12/03 · 研究定位討論</p>
+<h2 id="research-scope-title">研究定位、文獻對照與後續方向討論</h2>
+<p class="lede"><strong>研究主軸是人臉辨識影響、影像感知品質與穩健性的多目標實證分析。</strong> 現有文獻已涵蓋局部遮罩、跨模型轉移、感知品質、變換穩健性、公平評估及多目標最佳化。現階段優先建立可比較、可重現的證據，再評估是否發展新方法。</p>
+<div class="evidence-figure">
+<h3>與本專題最相關的四篇論文</h3>
+<div class="scope-grid scope-focus">
+  <article class="card"><h4>Lin et al. · IEEE Access 2023</h4><p>Landmark 結合超像素與 SSIM／ASR 取捨的直接先例。本專題沿用這個概念，擴展至多模型及 SSIM、LPIPS、DISTS。</p></article>
+  <article class="card"><h4>Jia et al. · Adv-Attribute · NeurIPS 2022</h4><p>以語意屬性生成平衡隱蔽性與 impersonation 效果，並討論 Pareto-stationary 解。本專題觀察像素域、同身份 dodging 的實證取捨。</p></article>
+  <article class="card"><h4>Tong et al. · FaceSec · CVPR 2021</h4><p>已提出人臉辨識穩健性評估框架。本專題聚焦感知品質、跨模型轉移及空間控制之間的關係。</p></article>
+  <article class="card"><h4>George et al. · CVPR 2026</h4><p>已採用臉部覆蓋比例標準化及等面積、等強度的區域比較。本專題 C2 配平 ArcFace 對齊的雙線性取樣支撐內原圖像素數，所用面積定義與研究問題有別。</p></article>
+</div>
+<p class="caption">文獻核對日期為 2026-12-03。各論文結果依作者自己的實驗條件解讀，不與本專題 ASR 直接排名。</p>
+</div>
+<div class="evidence-figure">
+<h3>研究地圖｜研究面向、代表文獻與專題進度</h3>
+<ul class="scope-map">
+  <li><strong>人臉驗證模型與資料</strong><span>LFW；ArcFace、FaceNet、AdaFace、MobileFaceNets、MagFace</span><p>已採用</p></li>
+  <li><strong>基礎對抗方法</strong><span>Madry 2018；Dong 2018</span><p>已採用 PGD、MI-FGSM</p></li>
+  <li><strong>超像素與局部遮罩</strong><span>Achanta 2012；Lin 2023</span><p>已採用 SLIC 與 Landmark-SLIC 概念</p></li>
+  <li><strong>跨模型轉移</strong><span>FaceSec 2021；DPA 2025；ADIT 2026</span><p>已完成五模型評估；後兩者為相關文獻，未實作</p></li>
+  <li><strong>感知品質</strong><span>SSIM 2004；LPIPS 2018；DISTS 2022</span><p>已採用三指標；未完成人因驗證</p></li>
+  <li><strong>影像處理穩健性</strong><span>EOT 2018；Lin 2023</span><p>已重評 JPEG、Resize、Blur；未實作 EOT、未做實體測試</p></li>
+  <li><strong>公平控制與評估</strong><span>FaceSec 2021；George 2026</span><p>C1/C2 幾何控制完成；效果比較待驗證</p></li>
+  <li><strong>多目標取捨</strong><span>Adv-Attribute 2022；MOS-Attack 2025</span><p>既有四方法有初步取捨觀察；完整 Pareto 實證待研究</p></li>
+</ul>
+<p class="caption">「已採用」指專題使用了相關技術或概念。完整重現須依個別文獻的實驗設定另行驗證。</p>
+</div>
+<div class="evidence-figure">
+<h3>V1 歷史結果｜品質與轉移的初步取捨</h3>
+<p>加入遮罩後，兩組方法的 SSIM、LPIPS、DISTS 均向理想值移動，四個黑箱模型的平均 ASR 則下降。完整數值與圖表見<a href="#quality-chart">第二章感知品質與黑箱 ASR 圖</a>。</p>
+<p class="caption">ASR 採共同 83 人，品質採每方法 93 張 PNG。正式 Pareto Frontier 分析仍須統一樣本範圍。目視可察覺性有待人因驗證，V2 正式結果也尚待確認。</p>
+</div>
+<details class="evidence">
+<summary>展開代表文獻｜大綱、主要結果、專題關係與連結</summary>
+<div class="evidence-content">
+<details>
+<summary>基礎演算法與空間表示</summary>
+<article class="scope-reference">
+<h4>Madry et al. — Towards Deep Learning Models Resistant to Adversarial Attacks（ICLR 2018）</h4>
+<p><b>大綱</b>　以受限擾動下的最佳化問題研究模型穩健性，PGD 是其重要評估工具。</p>
+<p><b>主要結果</b>　論文展示以強一階對抗評估與對抗訓練建立經驗性穩健性的研究框架。</p>
+<p><b>專題關係</b>　已採用 PGD 作為比較方法，任務與原文影像分類不同，未重現原文的對抗訓練。</p>
+<p><a href="https://arxiv.org/abs/1706.06083">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Dong et al. — Boosting Adversarial Attacks with Momentum（CVPR 2018）</h4>
+<p><b>大綱</b>　研究動量式迭代方法及跨模型轉移。</p>
+<p><b>主要結果</b>　作者報告動量改善轉移表現，方法於 NIPS 2017 的 targeted 與 non-targeted 對抗競賽獲第一名。</p>
+<p><b>專題關係</b>　已採用 MI-FGSM，比較有無空間遮罩；不代表重現競賽任務或結果。</p>
+<p><a href="https://doi.org/10.1109/CVPR.2018.00957">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Achanta et al. — SLIC Superpixels Compared to State-of-the-Art Superpixel Methods（IEEE TPAMI 2012）</h4>
+<p><b>大綱</b>　提出 SLIC 超像素分割，並比較邊界貼合、速度、記憶體與分割效能。</p>
+<p><b>主要結果</b>　作者報告 SLIC 在分割品質與計算效率間有良好表現。</p>
+<p><b>專題關係</b>　已採用 SLIC 作為空間區域表示，不是本專題原創分割法。</p>
+<p><a href="https://doi.org/10.1109/TPAMI.2012.120">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Lin, Chen, Ng &amp; Lin — Invisible Adversarial Attacks on Deep Learning-Based Face Recognition Models（IEEE Access 2023, 11:51567–51577）</h4>
+<p><b>大綱</b>　利用人臉 landmark 與超像素產生空間遮罩，考量對抗圖片的視覺相似性。</p>
+<p><b>主要結果</b>　作者報告 SSIM 較高、伴隨少量 ASR 代價，並驗證列印/重新拍攝的實體情境。</p>
+<p><b>專題關係</b>　直接研究基礎；已採用 Landmark-SLIC 概念，擴展多模型、SSIM/LPIPS/DISTS、數位影像處理與控制研究。本專題不是完整重現，亦未做該實體實驗。</p>
+<p><a href="https://doi.org/10.1109/ACCESS.2023.3279488">文獻來源 ↗</a></p>
+<p><b>閱讀範圍</b>　出版摘要與可取得的公開摘錄，未完成全文逐表核對。</p>
+</article>
+</details>
+<details>
+<summary>模型與資料</summary>
+<article class="scope-reference">
+<h4>Huang et al., Labeled Faces in the Wild: A Database for Studying Face Recognition in Unconstrained Environments, UMass TR 07-49 (2007)</h4>
+<p><b>大綱與貢獻</b>　非受控環境的人臉資料與配對辨識研究</p>
+<p><b>專題關係</b>　LFW；使用自訂 Development 規格</p>
+<p><a href="https://www.tensorflow.org/datasets/catalog/lfw">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Schroff et al., FaceNet: A Unified Embedding for Face Recognition and Clustering, CVPR 2015</h4>
+<p><b>大綱與貢獻</b>　統一的人臉嵌入表示，可用於辨識、驗證與分群</p>
+<p><b>專題關係</b>　FaceNet 評估模型</p>
+<p><a href="https://openaccess.thecvf.com/content_cvpr_2015/html/Schroff_FaceNet_A_Unified_2015_CVPR_paper.html">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Deng et al., ArcFace: Additive Angular Margin Loss for Deep Face Recognition, CVPR 2019</h4>
+<p><b>大綱與貢獻</b>　角度邊際訓練目標，提升人臉特徵判別能力</p>
+<p><b>專題關係</b>　ArcFace 白箱來源與評估模型</p>
+<p><a href="https://openaccess.thecvf.com/content_CVPR_2019/html/Deng_ArcFace_Additive_Angular_Margin_Loss_for_Deep_Face_Recognition_CVPR_2019_paper.html">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Chen et al., MobileFaceNets: Efficient CNNs for Accurate Real-Time Face Verification on Mobile Devices, 2018</h4>
+<p><b>大綱與貢獻</b>　輕量人臉驗證網路，適合行動及嵌入式裝置</p>
+<p><b>專題關係</b>　MobileFaceNet 評估模型</p>
+<p><a href="https://arxiv.org/abs/1804.07573">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Meng et al., MagFace: A Universal Representation for Face Recognition and Quality Assessment, CVPR 2021</h4>
+<p><b>大綱與貢獻</b>　結合辨識表示與人臉特徵品質資訊</p>
+<p><b>專題關係</b>　MagFace 評估模型；不是 LPIPS 等感知品質的替代品</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2021/html/Meng_MagFace_A_Universal_Representation_for_Face_Recognition_and_Quality_Assessment_CVPR_2021_paper.html">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Kim et al., AdaFace: Quality Adaptive Margin for Face Recognition, CVPR 2022</h4>
+<p><b>大綱與貢獻</b>　依影像品質調整訓練邊際，改善不同品質人臉的辨識</p>
+<p><b>專題關係</b>　AdaFace 評估模型</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Kim_AdaFace_Quality_Adaptive_Margin_for_Face_Recognition_CVPR_2022_paper.html">文獻來源 ↗</a></p>
+</article>
+<p class="caption">實際 checkpoint 與前處理以專題校準規格為準，五個模型也不視為完全獨立的研究樣本。</p>
+</details>
+<details>
+<summary>感知品質與影像處理</summary>
+<article class="scope-reference">
+<h4>Wang et al. — Image Quality Assessment: From Error Visibility to Structural Similarity（IEEE TIP 2004）</h4>
+<p><b>大綱/結果</b>　以亮度、對比與結構相似性評估影像，作者以 JPEG/JPEG2000 影像及主觀評分檢驗指標。</p>
+<p><b>專題關係</b>　已使用 SSIM；相同影像理想值 1。</p>
+<p><a href="https://doi.org/10.1109/TIP.2003.819861">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Zhang et al. — The Unreasonable Effectiveness of Deep Features as a Perceptual Metric（CVPR 2018）</h4>
+<p><b>大綱/結果</b>　以人類感知判斷檢驗深度特徵距離，作者報告其相較傳統指標能捕捉更多感知差異。</p>
+<p><b>專題關係</b>　已使用 LPIPS，理想值 0；不能直接轉換為人眼辨識機率。</p>
+<p><a href="https://openaccess.thecvf.com/content_cvpr_2018/html/Zhang_The_Unreasonable_Effectiveness_CVPR_2018_paper.html">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Ding et al. — Image Quality Assessment: Unifying Structure and Texture Similarity（IEEE TPAMI 2022，2020 online）</h4>
+<p><b>大綱/結果</b>　整合深度特徵的結構與紋理相似性，提供對部分紋理變化較有容忍性的品質度量。</p>
+<p><b>專題關係</b>　已使用 DISTS，理想值 0；與 SSIM/LPIPS 互補，非直接人因測試。</p>
+<p><a href="https://doi.org/10.1109/TPAMI.2020.3045810">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Athalye et al. — Synthesizing Robust Adversarial Examples（ICML 2018）</h4>
+<p><b>大綱/結果</b>　研究多種變換下的對抗穩健性（EOT）；作者展示受變換影響的二維影像與實體物件研究結果。</p>
+<p><b>專題關係</b>　相關研究而非已採用的方法。本專題只對既有 PNG 進行固定影像處理重評，不等同 EOT 或物理實驗。</p>
+<p><a href="https://proceedings.mlr.press/v80/athalye18b.html">文獻來源 ↗</a></p>
+</article>
+</details>
+<details>
+<summary>相關研究：跨模型、公平評估與多目標</summary>
+<article class="scope-reference">
+<h4>Tong et al. — FaceSec: A Fine-Grained Robustness Evaluation Framework for Face Recognition Systems（CVPR 2021）</h4>
+<p><b>大綱</b>　依擾動形式、系統知識、研究目標及能力四個面向建立人臉穩健性評估。</p>
+<p><b>主要結果</b>　作者指出模型架構知識及擾動類型對實驗結果有重要影響，不同設定的結論不必然一致。</p>
+<p><b>專題關係</b>　我們也明確定義 dodging、白箱來源與黑箱評估、空間及擾動預算，但未使用 FaceSec 程式框架。提供「評估框架亦可構成研究貢獻」的文獻先例。</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2021/html/Tong_FaceSec_A_Fine-Grained_Robustness_Evaluation_Framework_for_Face_Recognition_Systems_CVPR_2021_paper.html">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Zhou et al. — Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation（CVPR 2025）</h4>
+<p><b>大綱/結果</b>　透過 surrogate 參數多樣性研究跨模型轉移，作者報告轉移效能改善。</p>
+<p><b>專題關係</b>　相關轉移研究，未實作 DPA；本專題目前以固定 ArcFace 來源比較歷史基準，不直接比較其 ASR。</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Zhou_Improving_the_Transferability_of_Adversarial_Attacks_on_Face_Recognition_with_CVPR_2025_paper.html">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Jia et al. — Adv-Attribute: Inconspicuous and Transferable Adversarial Attack on Face Recognition（NeurIPS 2022）</h4>
+<p><b>大綱</b>　StyleGAN 語意屬性研究，使用多目標最佳化平衡隱蔽性與辨識影響；正文 §3.3、Fig.4 討論 Pareto-stationary 解。</p>
+<p><b>主要結果</b>　作者在 FFHQ、CelebA-HQ 的 impersonation 實驗報告其方法優於表1中的比較方法，並呈現視覺品質；不是同身份 dodging 的直接可比數據。</p>
+<p><b>專題關係</b>　最直接的多目標概念先例之一。未實作；我們目前偏向實證層級的品質/轉移取捨，而非語意生成法。不可宣稱多目標或 Pareto 概念原創。</p>
+<p><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/dccbeb7a8df3065c4646928985edf435-Abstract-Conference.html">文獻來源 ↗</a></p>
+<p><a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/dccbeb7a8df3065c4646928985edf435-Paper-Conference.pdf">全文 ↗</a></p>
+<p><b>閱讀範圍</b>　摘要、方法相關段落、Fig.4、Table 1（PDF第5、7頁）。</p>
+</article>
+<article class="scope-reference">
+<h4>Guo et al. — MOS-Attack: A Scalable Multi-objective Adversarial Attack Framework（CVPR 2025）</h4>
+<p><b>大綱/結果</b>　研究多種 surrogate loss 的關係，以多目標架構尋找解集；不是專為人臉感知品質與 ASR 的雙目標評估設計。</p>
+<p><b>專題關係</b>　相關方法學先例，未實作。區分方法內的多目標最佳化與本專題的實證取捨分析。</p>
+<p><a href="https://arxiv.org/abs/2501.07251">文獻來源 ↗</a></p>
+</article>
+<article class="scope-reference">
+<h4>Transferable adversarial attacks against face recognition via region-focused distillation（ADIT）（Applied Soft Computing 2026）</h4>
+<p><b>大綱</b>　動態區域遮罩、蒸餾與影像生成相關方法，聚焦轉移效能及視覺表現。</p>
+<p><b>主要結果</b>　出版摘要報告相對 GIFT 平均 ASR 提升 6.11 個百分點（其自身驗證設定）。</p>
+<p><b>專題關係</b>　相關新方法，未實作；自適應區域與轉移效能的研究已有直接先例。摘要不足以確認其完整空間/品質比較協定。</p>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S1568494626011610">文獻來源 ↗</a></p>
+<p><b>閱讀範圍</b>　出版社摘要；不做全文層級的新穎性結論。</p>
+</article>
+<article class="scope-reference">
+<h4>George et al. — From Measurement to Mitigation: Quantifying and Reducing Identity Leakage in Image Representation Encoders with Linear Subspace Removal（CVPR 2026）</h4>
+<p><b>大綱</b>　研究一般視覺編碼器的身份資訊洩漏，建立低 FAR 驗證、臉部/背景歸因與等面積控制評估。</p>
+<p><b>主要結果</b>　作者報告人臉辨識模型偏重臉部，而非專用人臉編碼器在其壓力測試中更容易偏重背景；並研究身份子空間移除與非生物辨識用途保留。§3.2、4.4、附錄 D 明確使用臉部覆蓋比例標準化和等面積、等強度的區域比較。</p>
+<p><b>專題關係</b>　相關公平比較先例，未實作。C2 的 ArcFace 雙線性取樣支撐內原圖像素數與該文 face coverage/face-background occlusion 定義不同，尚無法據此宣稱 C2 首創。C2 目前只完成幾何匹配，仍有總面積、插值權重與凸包重疊等差異。</p>
+<p><a href="https://arxiv.org/abs/2604.05296">文獻來源 ↗</a></p>
+<p><a href="https://arxiv.org/html/2604.05296v1">全文 ↗</a> （已查閱摘要、§3.2、4.4、附錄 D 相關段落；CVPR 2026 出版紀錄另已核對）</p>
+</article>
+</details>
+</div>
+</details>
+<div class="evidence-figure">
+<h3>研究定位與後續方向</h3>
+<div class="scope-grid">
+  <article class="card scope-priority">
+    <p class="kicker">方向 A · 目前優先建議</p>
+    <h4>完整多目標實證研究</h4>
+    <p>先驗收可靠基準並完成控制組比較，再用共同樣本分析辨識影響、感知品質與穩健性之間的取捨及不確定性，並預先規劃獨立驗證。</p>
+    <p class="caption">主要貢獻著重可重現的實證與對有效面積混淆變因的檢驗。</p>
+  </article>
+  <article class="card">
+    <p class="kicker">方向 B · 可選延伸</p>
+    <h4>原創方法延伸</h4>
+    <p>以 A 的研究結果為基礎，經教授同意後，再評估新遮罩模組或其他方法是否有可驗證的實質差異，以及相關文獻比較是否充分。</p>
+    <p class="caption">CoST 仍是暫定構想，方法效果與原創性都待驗證。</p>
+  </article>
+</div>
+<p class="caption">多目標、Pareto 解與等面積控制均有文獻先例。學術新穎性仍有待更完整的文獻比較與實驗證據。本章供 Meeting 討論，正式研究方向有待確認。</p>
+</div>
+<div class="evidence-figure">
+<h3>希望教授協助確認</h3>
+<ol class="story">
+  <li>完整、可重現的多模型多目標實證研究，是否足以作為畢業專題的主要貢獻？</li>
+  <li>畢業專題是否要求提出新演算法或遮罩模組？明確的研究問題、控制變因與系統性分析，能否構成適當的專題特色？</li>
+  <li>是否同意優先完成方向 A，待研究結果、時間與資源允許時，再決定是否延伸方向 B？</li>
+</ol>
+</div>
+</section>
+
 <footer>2026-12-03 · 研究證據截至 12/02</footer>
 </main>
 </div>
