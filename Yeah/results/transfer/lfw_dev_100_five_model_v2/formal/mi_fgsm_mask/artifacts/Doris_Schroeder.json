@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Doris_Schroeder",
+  "init_eps": 0.001,
+  "init_seed": 2024077770131056523,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "9bc8ec9091bc10873353c89c5932ae5899d7aef7e6495cb85e88cf124c6d1775",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "3e895695a9492cc9c50126680842128fb16cecfa4156360b4e019bd354779203",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "92e7c11d85016c2d9579c45cd39daa726c2deefc888a8428896fdec4bcc319e2",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "d319444378ce84cc5af96c0ec70c4b897de08b04c38301d6c3eb08f2c0342fbf",
+  "runtime_seconds": 73.05860570799996,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

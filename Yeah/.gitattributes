@@ -4,3 +4,7 @@ data/datasets/lfw/pairs/dev_*.csv -text whitespace=cr-at-eol
 data/datasets/lfw/evaluation_splits/v2/**/*.csv -text whitespace=cr-at-eol
 results/calibration/*_lfw_v2/*.csv -text whitespace=cr-at-eol
 results/transfer/lfw_momentum_mask_v2/**/*.csv -text whitespace=cr-at-eol
+
+# The V2 manifests identify the original bytes on every platform.
+results/transfer/lfw_dev_100_five_model_v2/** -text
+results/transfer/lfw_dev_100_five_model_v2/**/*.csv whitespace=cr-at-eol

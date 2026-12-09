@@ -11,7 +11,7 @@ verification dodging、transfer 與感知品質。後續方向見 [CoST-Face 研
 2. [正式實驗 protocol](docs/EXPERIMENT_PROTOCOL.md)
 3. [Reproducibility 與 research asset setup](docs/REPRODUCIBILITY.md)
 4. [指標定義](docs/METRICS.md)、[校準與門檻](docs/CALIBRATION_AND_THRESHOLDS.md)、[實驗設定](docs/EXPERIMENT_CONFIG.md)
-5. [V1 成果取得與校驗](docs/V1_ARTIFACT_HANDOFF.md)、[腳本與架構索引](docs/SCRIPT_INVENTORY.md)、[artifact inventory](docs/ARTIFACT_INVENTORY.md)、[clean-clone 實測紀錄](docs/CLEAN_CLONE_AUDIT.md)
+5. [Baseline V2 正式驗收與取得方式](docs/BASELINE_V2.md#正式驗收與交付)、[V1 歷史成果取得與校驗](docs/V1_ARTIFACT_HANDOFF.md)、[腳本與架構索引](docs/SCRIPT_INVENTORY.md)、[artifact inventory](docs/ARTIFACT_INVENTORY.md)、[clean-clone 實測紀錄](docs/CLEAN_CLONE_AUDIT.md)
 
 `docs/RESEARCH_STATUS.md` 是正式研究結論與結果 provenance 的最高權威。
 若文件、HTML report 或舊輸出與它不一致，請以它為準。

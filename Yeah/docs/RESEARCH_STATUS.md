@@ -8,16 +8,17 @@ baseline 或結論。
 
 研究 face-verification adversarial attack。目前主線是 **black-box
 transferability** 與 **imperceptibility**：在 ArcFace surrogate 上產生擾動，
-再評估未參與梯度的 victims。歷史基線為 Development 100 五模型四方法 Baseline V1。
+再評估未參與梯度的 victims。目前基線為 Development 100 五模型四方法 Baseline V2。V1 供歷史比較。
 後續主線與里程碑見 [CoST-Face 研究路線圖](RESEARCH_ROADMAP.md)。目前正式結果
 均屬 untargeted verification dodging。
 
 ## 目前狀態｜Development 100 與 CoST-Face
 
-Development 100 五模型 benchmark 已完成。四方法共 400 筆紀錄，含 372 張正式
+Development 100 Baseline V2 已完成正式運算與本機驗收。四方法共 400 筆紀錄，含 372 張正式
 PNG 與 28 筆 ArcFace clean detection skip。FaceNet、AdaFace、MobileFaceNet、
-MagFace 為 black-box victims。2026-11-14 的正式分析保留模型別 ASR、conditional ASR
-與五模型共同 clean-eligible 83 人的成對比較。詳見下方 Authority Table。
+MagFace 為 black-box victims。五模型共同合格且可評估的 83 人用於方法配對。
+V2 的無遮罩 MI-FGSM 在四個 victim 的共同 ASR 均高於 PGD。兩種 masked 方法
+均改善 SSIM、LPIPS 與 DISTS，並降低各自的共同 ASR。見 [V2 正式報告](../results/transfer/lfw_dev_100_five_model_v2/analysis/REPORT.md)。
 
 CoST-Face 為暫定研究方向，現已建立路線圖與驗收規範，方法設計及效果驗證待研究。
 Development 100 用於開發，OOS 228 尚未啟用。下方五人與 20 人資料為各自版本的
@@ -25,7 +26,7 @@ Development 100 用於開發，OOS 228 尚未啟用。下方五人與 20 人資�
 
 2026-12-02 Red Test 確認現有兩種零起點 self-cosine 生成流程可由浮點殘差觸發首步。正式結果仍可描述既有 PNG 在固定驗證管線的觀測；生成機制與 CoST 因果比較受限。固定 PNG 的影像處理測試與 Development 20 等面積幾何控制另見[補充研究](../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md)。
 
-V2 的研究契約、等面積控制組及離線運算入口見 [Baseline V2 規格](BASELINE_V2.md)。正式 V2 分數須等 Development 100 全流程產出並通過 checksum 後再引用。
+V2 的研究契約、等面積控制組及離線運算入口見 [Baseline V2 規格](BASELINE_V2.md)。V2 原始產物及公開交付狀態見規格的正式驗收與交付段落。
 
 ## 歷史五人正式實驗 Protocol
 
@@ -56,8 +57,9 @@ V2 的研究契約、等面積控制組及離線運算入口見 [Baseline V2 規
 
 | 正式項目 | 唯一權威來源 | 用途 / 邊界 |
 | --- | --- | --- |
-| Development 100 五模型四方法 | [run.json](../results/transfer/lfw_dev_100_five_model_v1/formal/run.json) 與同目錄正式 JSON/PNG | Frozen Development 100 與 Calibration v2。原始 PNG 已通過 manifest 校驗，共享授權待確認。見 [V1 成果交付稽核](V1_ARTIFACT_HANDOFF.md)。 |
-| Development 100 驗證與補充分析 | [正式報告](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md) 與同目錄 CSV、audit、SHA-256 清單 | 分母、逐筆分數、成對比較、感知品質及遮罩面積。 |
+| Development 100 Baseline V2 | [run.json](../results/transfer/lfw_dev_100_five_model_v2/formal/run.json)、[正式報告](../results/transfer/lfw_dev_100_five_model_v2/analysis/REPORT.md)、[SHA-256](../results/transfer/lfw_dev_100_five_model_v2/analysis/manifest_sha256.txt) | 現行 Development 基準。固定五模型、四方法、門檻及四種影像條件。 |
+| 歷史 Baseline V1 五模型四方法 | [run.json](../results/transfer/lfw_dev_100_five_model_v1/formal/run.json) 與同目錄正式 JSON/PNG | Frozen Development 100 與 Calibration v2。原始 PNG 已通過 manifest 校驗，共享授權待確認。見 [V1 成果交付稽核](V1_ARTIFACT_HANDOFF.md)。 |
+| 歷史 Baseline V1 驗證與補充分析 | [正式報告](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md) 與同目錄 CSV、audit、SHA-256 清單 | 分母、逐筆分數、成對比較、感知品質及遮罩面積。 |
 | ArcFace calibration | `results/calibration/arcface_lfw_v1/{thresholds.json,summary.json}` | ArcFace threshold 與 calibration protocol。 |
 | FaceNet calibration | `results/calibration/facenet_lfw_v1/{thresholds.json,summary.json}` | FaceNet threshold 與 calibration protocol。 |
 | PGD source metrics | `results/robustness/lfw_verification_pgd_v1/{results.csv,summary.json,config.json}` | PGD 的 ArcFace source / white-box metrics；此 run 未持久化 B_adv。 |

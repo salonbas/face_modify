@@ -1,6 +1,6 @@
 # Development 100 Baseline V2
 
-2026-12-02 Red Test 指出，零擾動起點的 self-cosine 解析梯度為零，V1 第一個更新可由 FP32 殘差觸發。V1 保留為歷史 PNG 實證，CoST 後續方法比較採 V2 規格。正式 V2 cohort 將在本機完成驗收後產生。
+2026-12-02 Red Test 指出，零擾動起點的 self-cosine 解析梯度為零，V1 第一個更新可由 FP32 殘差觸發。V1 保留為歷史 PNG 實證，CoST 後續方法比較採 V2 規格。正式 V2 已完成運算與本機驗收。
 
 ## 研究契約
 
@@ -38,7 +38,7 @@ cd /Users/yeyilun/Documents/projects/face_modify_yeah/Yeah && /usr/bin/sandbox-e
 
 正式輸出根目錄為 `results/transfer/lfw_dev_100_five_model_v2/`。報告為 `analysis/REPORT.md`，逐身份分數、成對分析、資源用量及 checksum 同在 `analysis/`。進度及攻擊階段 ETA 見 `pipeline.log`。
 
-## 工程驗收
+## 運算前工程驗收
 
 - V1 舊清單 1,150 個檔案通過 SHA-256，含 372 張 PNG 與 400 筆正式紀錄。
 - Development 100 的 B 影像中有 98 張可偵測並核對補零對齊。Torch/OpenCV 最大平均誤差 0.277 個像素值，最大單通道差 2.83。兩張 B 保留偵測失敗。Phil Gramm 的補零與邊界延伸平均誤差分別為 0.254、0.281。
@@ -47,3 +47,30 @@ cd /Users/yeyilun/Documents/projects/face_modify_yeah/Yeah && /usr/bin/sandbox-e
 - 兩人八張的產圖 wall time 為 646 秒。以同級 CPU 與既有 372 張的規模估算，預留約 9–12 小時和 2 GiB 可用空間。正式成果約數十至百餘 MiB。估算受 CPU 負載、失敗率及重用階段影響。
 - macOS 網路封鎖下完成兩位身份、四方法、八張 PNG、五模型與四條件的 160 筆評分。最終 CLI 重用了已核對的 PNG 與可用的評分 checkpoint，產出 72 個 checksum 項目、20 筆方法配對及 20 筆 V1/V2 配對。最大通道差為 10，遮罩外零修改。DISTS 四條件抽驗與原套件一致，identity 對照的 SSIM/LPIPS/DISTS 分別為 1/0/0。完成後續跑保留原 checksum，竄改報告副本及指定 V1 輸出路徑均被拒絕。
 - 工程判定 **READY**。正式 Development 100 由操作者啟動。驗收報告在本機 `results/smoke/baseline_v2_final_acceptance/analysis/REPORT.md`。
+
+## 正式驗收與交付
+
+2026-12-09 **本機正式驗收通過**。原始執行版本為 `cd3475c698d0bf34bef9c7211336d5daa5a71000`，以 [run.json](../results/transfer/lfw_dev_100_five_model_v2/formal/run.json) 及逐張 provenance 為準。正式 verifier 校驗三份清單，並用 Development 原圖解碼檢查全部正式 PNG。最終清單涵蓋 1,283 個檔案，內含 372 張生成圖、93 張正式遮罩、372 份逐張 metadata、400 份逐筆評估（含 28 skip）及 24 份逐筆穩健性與品質紀錄。另附原始 preflight 與最終清單本身。回歸結果為 91 通過，1 項歷史 smoke 缺 fixture 跳過。
+
+正式記錄確認 Development 200 張來源照片通過 checksum，Development 100、OOS 228 及校正配對互相隔離。OOS 只核對清單；五模型、對齊與感知元件雜湊及 Calibration v2 操作點與 run provenance 一致。序列化最大差為 10/255，186 張 masked PNG 的遮罩外修改總數為零。浮點最大紀錄為 0.040000003，落在 verifier 的 1e-6 容差內。Original、JPEG、Resize、Blur 的逐筆評估共 8,000 列，與 80 個模型 × 方法 × 條件摘要的分母與成功數一致。DISTS 的原圖自比可出現四捨五入後的 −0.0000，與數值精度相符。
+
+### 結果解讀
+
+- 共同可評估的 83 人中，無遮罩 MI-FGSM 相對 PGD 在四個黑箱模型增加 8.4–14.5 個百分點。遮罩降低兩種演算法在五模型的共同 ASR，同時將平均修改面積從約 30.2–30.3% 降到 12.18–12.19%，並提升三項感知品質指標。PGD+Mask 的 SSIM／LPIPS／DISTS 為 0.9860／0.0143／0.0190。
+- V1/V2 採固定門檻與逐模型同身份共同合格配對。ArcFace PGD 皆為 93/93。較大的變化包括 AdaFace MI-FGSM −12.8 點（95% CI −23.3 至 −2.3）、FaceNet MI-FGSM+Mask −10.1 點（−19.1 至 −1.1），以及 MagFace MI-FGSM +5.4 點（−4.3 至 +15.1）。V2 的 PNG 最大差從歷史 11/255 降到 10/255，四法平均修改面積與感知品質均接近 V1。同時改動起點、補值與量化，個別因素的貢獻仍待驗證。
+- Resize 與 Gaussian Blur 在 V2 四個黑箱模型的 16 個方法格均降低共同合格配對成功率，與 V1 補充結果的方向一致。JPEG 對部分模型與方法的估計接近零，FaceNet 無遮罩 MI-FGSM 的估計提升 2.3 點，95% CI 跨零。估計比較限各條件與 Original 共同合格的個體，clean TAR 以 100 人另列。
+- 成對 ASR 差以百分點呈現，方法與版本比較使用 20,000 次身份 bootstrap，影像條件配對使用 10,000 次。精確 McNemar p 值與 cosine-drop 的成對平均差及 95% CI 見 CSV。這些是 Development 探索性比較，p 值未做多重比較校正。C2 尚待效果實驗，區域選擇的因果效果及 OOS 外推仍無獨立證據。MobileFaceNet 與 MagFace 的 held-out FAR 高於名義 1%。
+
+[正式報告](../results/transfer/lfw_dev_100_five_model_v2/analysis/REPORT.md)含四法五模型完整表格。[方法配對](../results/transfer/lfw_dev_100_five_model_v2/analysis/paired_comparisons.csv)、[版本配對](../results/transfer/lfw_dev_100_five_model_v2/analysis/v1_vs_v2_comparison.csv)與[穩健性](../results/transfer/lfw_dev_100_five_model_v2/analysis/robustness_summary.csv)提供分母、效果量與區間。[版本差異圖](baseline_v2_paired_asr.png)顯示 20 組配對與 95% 區間。後續研究在固定 Development、五模型與現行門檻下使用 V2，V1 供歷史比較。
+
+### 組員取得與校驗
+
+依專案交付指示，V2 沿用 V1 的普通 Git 方式，完整封存包含生成圖與正式遮罩。來源紀錄見 V1 交付稽核。[V1 交付稽核](V1_ARTIFACT_HANDOFF.md#影像共享-blocker-與保存流程)。
+
+組員可從 GitHub main 取得完整封存包。在 repo 根目錄執行下列指令更新並校驗原始 bytes。正式結果可直接讀取。另行執行正式 verifier 時依[重現規格](REPRODUCIBILITY.md)準備本地資產。
+
+```sh
+git pull --ff-only origin main
+cd Yeah/results/transfer/lfw_dev_100_five_model_v2
+shasum -a 256 -c analysis/manifest_sha256.txt
+```

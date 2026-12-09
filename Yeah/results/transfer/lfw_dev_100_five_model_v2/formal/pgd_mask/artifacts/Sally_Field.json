@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "60ee6aaa2862554de96c2a498298e2b93834b887e41efa2b0c16005e23f31a1c",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Sally_Field",
+  "init_eps": 0.001,
+  "init_seed": 8663016368731055728,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "2f6adce84028c7551587a1890bc5cf12d763b8501112c1cbfe5adf40aa67bf55",
+  "method": "PGD+Mask",
+  "output_png_sha256": "ae6068e636f78425567fb2ee3fbac3ca19855d1256c0c79c86067e7a074fd69c",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "1e8091ff6868e1d109c4e77d59a2e2e34ddba5f0cc63f44379a738cc129c3d66",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "b484a93c59259b3f048dc6b009e397c5848fa820362097afb25dee9edb846618",
+  "runtime_seconds": 38.506836792003014,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

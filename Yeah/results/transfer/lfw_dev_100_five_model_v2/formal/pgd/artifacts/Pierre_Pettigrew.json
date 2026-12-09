@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "2f7cdc998d547b80b0b6d4e96fecd34e218d6ebd994242d8d87693375736c5e4",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Pierre_Pettigrew",
+  "init_eps": 0.001,
+  "init_seed": 4281465638717748464,
+  "mask": "none",
+  "mask_sha256": null,
+  "method": "PGD",
+  "output_png_sha256": "08d841152d4861d3f633cc77e9e43eec8eb74c6517702a43f659a58ed64b0b0a",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "def165c6047de23a3e04cb9c401b47d971b0c283c85b81a3aacbe2a7b397498b",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "6adfa8cca4fec8eadac484793018d26ce7cf78f42ce0238d0bc8427b21e2e455",
+  "runtime_seconds": 44.320652082999004,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

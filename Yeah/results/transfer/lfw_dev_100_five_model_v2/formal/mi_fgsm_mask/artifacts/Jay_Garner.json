@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Jay_Garner",
+  "init_eps": 0.001,
+  "init_seed": 3142334736311571803,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "c59e57afff591dfdafe485df22bfae17ab1d13d3db839b58f1eb19e788170c6d",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "375205a49234e98f59cdd8601ab91154fa1c45390470a885172ead94b390d596",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "e6eeca424d580c0f9886c30a195727c7aea6a7dd3d649894f58d1c516ed92b76",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "f9c5c0bc422e0b01d852ef2fb2f0fd38d2174cee1323801415d48b9d77790bbf",
+  "runtime_seconds": 55.73190791699744,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

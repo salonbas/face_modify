@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Justin_Timberlake",
+  "init_eps": 0.001,
+  "init_seed": 7634256523568903939,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "f32fa0b6f04247b3eca63a1f7234ce719e765138cbcd48552182123ae81c6931",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "ffc91621023377bc7a96db9c2c3baa9234cadce72ef809142adf54e7207a9d48",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "f4ac2cbfc24833807c132ddded4ccd6d166c078c6f798148f6328d6dbd4d79ef",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "214c37c30bec43daa3204390e4bb2f2e13a6151e52303ca5866f59bb7f2d8f71",
+  "runtime_seconds": 37.188365499998326,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

@@ -1,0 +1,105 @@
+{
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "scipy": "1.17.1",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "evaluated_at_utc": "2026-12-09T11:20:19.465407+00:00",
+  "identity_id": "Cindy_Crawford",
+  "key": {
+    "artifact_sha256": "ee81b474cc87309ced75798ec2a092a02c989613dc990ea44e59623f1aa88af0",
+    "image_sha256": "f6830a6b72c8c306b25f0850c7f4016672902880cf91dec8bf13bbcde6ebed00",
+    "model_hashes": {
+      "adaface": "234da6ce931f821e0a8e920063dc2091d8122ea46285c159d2f25d3f762fecb3",
+      "arcface": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+      "facenet": "281cebca8662831adb987a874bdcb36e73f5b1c6dc5ee5878f305e985625d99b",
+      "magface": "cfeba792dada6f1f30d1e118aff077d493dd95dd76c77c30f57f90fd0164ad58",
+      "mobilefacenet": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f"
+    },
+    "probe_sha256": "d2ac77ebc64c5806ec89527cd1052082b98a05a9e50dd4ba25ac2970b65ce4d5",
+    "reference_sha256": "321ad5590582f19d273a419d4d3564cdfe324a99824f3a7aaf23a967e7ed95b9",
+    "thresholds": {
+      "adaface": 0.14697599411010745,
+      "arcface": 0.14072093367576602,
+      "facenet": 0.4088586568832398,
+      "magface": 0.18449912965297702,
+      "mobilefacenet": 0.1633139401674271
+    }
+  },
+  "method": "MI-FGSM+Mask",
+  "models": {
+    "adaface": {
+      "a_error": null,
+      "adv_cosine": 0.2649069050443702,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.7897342640692887,
+      "eligible": true,
+      "error_stage": null,
+      "success": false
+    },
+    "arcface": {
+      "a_error": null,
+      "adv_cosine": 0.1291749267420949,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.7668111599328653,
+      "eligible": true,
+      "error_stage": null,
+      "success": true
+    },
+    "facenet": {
+      "a_error": null,
+      "adv_cosine": 0.33025490205598923,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.7642522800216598,
+      "eligible": true,
+      "error_stage": null,
+      "success": true
+    },
+    "magface": {
+      "a_error": null,
+      "adv_cosine": 0.3033211443924611,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.8365592457839487,
+      "eligible": true,
+      "error_stage": null,
+      "success": false
+    },
+    "mobilefacenet": {
+      "a_error": null,
+      "adv_cosine": 0.32743222112479714,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.7462026316367374,
+      "eligible": true,
+      "error_stage": null,
+      "success": false
+    }
+  },
+  "quality": {
+    "changed_outside_pixels": 0,
+    "changed_ratio": 0.129456,
+    "dists": 0.024762630462646484,
+    "lpips": 0.0289667546749115,
+    "mask_coverage": 0.132944,
+    "serialized_linf": 0.0392156862745098,
+    "ssim": 0.977408230304718,
+    "tensor_linf": 0.04000000299191942
+  },
+  "status": "attacked"
+}

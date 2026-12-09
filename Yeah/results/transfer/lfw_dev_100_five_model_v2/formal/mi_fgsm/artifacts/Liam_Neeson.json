@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "0729ee1721e701ef723c561ae6b4630fb096396bef3262cc8b812f7c17417834",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Liam_Neeson",
+  "init_eps": 0.001,
+  "init_seed": 3796583441094583935,
+  "mask": "none",
+  "mask_sha256": null,
+  "method": "MI-FGSM",
+  "output_png_sha256": "1b0b0b9bfc65f1f4e4dd30f4f0bcdedb935634ab03e7e69615ae2e9b0cc9b990",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "278bac960efc6641de48bfde66f745164698ec34ae47a0f997a5fc3b569c7492",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "fa915f2efa376e0517f619072f1ba957c59631c053b1cf8123b80ccf1a810920",
+  "runtime_seconds": 29.77982108300057,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Lynn_Redgrave",
+  "init_eps": 0.001,
+  "init_seed": 6477531294280950606,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "f48dc5a1e4a134e37fa81a387dcb7887e0cd22e2d840fa923039f227a8f5d8a2",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "7c8c12ec3749619ede3edc71b856412864386cf2de2c42637a2a9127a3102fc2",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "50627b917bcef39a59523a6e961edf482d139a908542b5790220a05ecc93dcd4",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "77fe69928a1e668a28f3f57e617bf8bbff7dcb8393818423af86f55a6bd2926f",
+  "runtime_seconds": 40.796801999997115,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

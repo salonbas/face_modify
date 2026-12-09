@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Muammar_Gaddafi",
+  "init_eps": 0.001,
+  "init_seed": 7311498303602750488,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "ba4aa3c40ee63127b46a8b67fb30835806b3ffc65ddd353e234514c831ec8316",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "27dc442528555865c3d67bfdd0ea01bd371f466bd55ea044f72a156f89cd3196",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "f1c12b55d0d435384cf0cecb2715f24e4e962bd94e3aed0f500b99c705547946",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "ad48b7ba7fe6656fc3fd01be949b61ad3b9c0594f7660bbb239501959d3e3726",
+  "runtime_seconds": 45.99461679199885,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

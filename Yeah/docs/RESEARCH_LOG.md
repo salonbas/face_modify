@@ -36,3 +36,7 @@ full executor is unfinished. Status: NOT READY; no 100-person attack started.
 ## 2026-12-02 Baseline V2 工程接手
 
 接續 Red Test，固定非零起點、雙線性補零與對稱量化。保留既定 A/B_adv 驗證、固定門檻與資料切分。以獨立目錄保存 V2，V1 仍保留原始產物與報告。[規格、驗收及夜間 CLI](BASELINE_V2.md)。
+
+## 2026-12-09 — Development 100 Baseline V2 正式驗收
+
+正式 verifier 通過，91 項測試通過、1 項歷史 smoke 因缺 fixture 跳過。四法各生成 93 張 PNG，四法共 28 筆 clean detection skip。共同分析含 83 個身份。遮罩外零修改，序列化最大差為 10/255。V2 成為後續 Development 比較基準，V1 保留供歷史比較。OOS 保持未啟用。[正式驗收與成果入口](BASELINE_V2.md#正式驗收與交付)。

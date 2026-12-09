@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "60ee6aaa2862554de96c2a498298e2b93834b887e41efa2b0c16005e23f31a1c",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Christine_Baumgartner",
+  "init_eps": 0.001,
+  "init_seed": 1906805807300805288,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "326b5bc9f7ae58eb90f68c9d4a56192defa7e6e95af652c75cb7ae0f79ff25fb",
+  "method": "PGD+Mask",
+  "output_png_sha256": "2c2ebd0eecf67560afd9a896096d60c82b3b206ede73379771b834d900f3265f",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "091f147c30bedec731acdbdee4f4e266d8eea1d84453cef74bb1e69235f07801",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "e9bef7f186bf371836546ffee8b4dffaad2abafdec130533094979b84235f64b",
+  "runtime_seconds": 29.86862241599738,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

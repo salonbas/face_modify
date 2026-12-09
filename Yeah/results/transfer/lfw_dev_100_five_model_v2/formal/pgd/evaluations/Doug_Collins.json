@@ -1,0 +1,70 @@
+{
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "scipy": "1.17.1",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "evaluated_at_utc": "2026-12-09T11:20:19.137385+00:00",
+  "identity_id": "Doug_Collins",
+  "method": "PGD",
+  "models": {
+    "adaface": {
+      "a_error": null,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.5880766815720153,
+      "eligible": true,
+      "error_stage": null
+    },
+    "arcface": {
+      "a_error": null,
+      "adv_error": null,
+      "b_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aDoug_Collins:B",
+      "clean_cosine": null,
+      "eligible": false,
+      "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aDoug_Collins:B",
+      "error_stage": "clean_b"
+    },
+    "facenet": {
+      "a_error": null,
+      "adv_error": null,
+      "b_error": null,
+      "clean_cosine": 0.7391749615779425,
+      "eligible": true,
+      "error_stage": null
+    },
+    "magface": {
+      "a_error": null,
+      "adv_error": null,
+      "b_error": "ValueError: MagFace alignment failed: Doug_Collins:B",
+      "clean_cosine": null,
+      "eligible": false,
+      "error": "ValueError: MagFace alignment failed: Doug_Collins:B",
+      "error_stage": "clean_b"
+    },
+    "mobilefacenet": {
+      "a_error": null,
+      "adv_error": null,
+      "b_error": "ValueError: no face detected in Doug_Collins:B",
+      "clean_cosine": null,
+      "eligible": false,
+      "error": "ValueError: no face detected in Doug_Collins:B",
+      "error_stage": "clean_b"
+    }
+  },
+  "quality": null,
+  "reason": "arcface_clean_detection_failed",
+  "status": "skipped"
+}

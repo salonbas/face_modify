@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Thabo_Mbeki",
+  "init_eps": 0.001,
+  "init_seed": 7001362146106360579,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "810391c0ed5e890267cd3ec7dba55a852d54b23f8938c54cee757247093d134e",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "0ddcaa23e017eb7058558336b356d9ea71deca8d8aa3513a41536f1f2ee3d3d1",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "8f2cbab49ec85dbf0217baa9df98f0e05b2940c26ad0e3238e1aa948c7a2d2f5",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "989bb24788a2f06b4ad694e492089e2bb3b4ec58d6ff162c0555f0da34fee934",
+  "runtime_seconds": 44.053114082998945,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

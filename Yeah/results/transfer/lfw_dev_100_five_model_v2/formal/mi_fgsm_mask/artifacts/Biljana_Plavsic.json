@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "3e051cf6e0e7fbb19c1d3b958f569b202993ba8eeb8331c81f8bd3fdfbf1091e",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Biljana_Plavsic",
+  "init_eps": 0.001,
+  "init_seed": 9027687457664565683,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "31582e5f853799c528dedf4de7d86b8aefbdae37b1bbf574805cb60fb3550951",
+  "method": "MI-FGSM+Mask",
+  "output_png_sha256": "18c73eef861d3cdde65fd1ae479b623d60b68b964ac99fdddccfb99f08aa5091",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "f610ada0db954e64780efc93c75ee0af6c2e78374e51dc669f069da0be3a0a1f",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "fd69e5c36f7f6d818fe00e5e4bd7a97a7e8d7d2a51a8398635b09c7e1b2b61fb",
+  "runtime_seconds": 76.02425054200285,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

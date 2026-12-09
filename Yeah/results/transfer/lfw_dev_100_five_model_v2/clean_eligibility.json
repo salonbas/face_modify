@@ -1,0 +1,4357 @@
+{
+  "checkpoint_sha256": {
+    "adaface": "234da6ce931f821e0a8e920063dc2091d8122ea46285c159d2f25d3f762fecb3",
+    "arcface": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "facenet": "281cebca8662831adb987a874bdcb36e73f5b1c6dc5ee5878f305e985625d99b",
+    "magface": "cfeba792dada6f1f30d1e118aff077d493dd95dd76c77c30f57f90fd0164ad58",
+    "mobilefacenet": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f"
+  },
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "scipy": "1.17.1",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "manifest_sha256": "c3adce046fb1a8996bc048253895d906f50f40f80b89207e22551e2f08ce6e91",
+  "rows": [
+    {
+      "identity_id": "Adrian_McPherson",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6668454255865287,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6521693802898684,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8061699749074605,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6886786948180968,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5350751685577647,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Adrian_McPherson/Adrian_McPherson_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Adrian_McPherson/Adrian_McPherson_0001.jpg"
+    },
+    {
+      "identity_id": "Ahmad_Masood",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.491632312011478,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5716543163077143,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5991818077828988,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5719030010947618,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.47039696997338365,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Ahmad_Masood/Ahmad_Masood_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Ahmad_Masood/Ahmad_Masood_0001.jpg"
+    },
+    {
+      "identity_id": "Aleksander_Kwasniewski",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7779201631756596,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7877251983939624,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7822958099634487,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.834845772276775,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7516158166454152,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Aleksander_Kwasniewski/Aleksander_Kwasniewski_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Aleksander_Kwasniewski/Aleksander_Kwasniewski_0001.jpg"
+    },
+    {
+      "identity_id": "Alexander_Rumyantsev",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7021547678644633,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6995062859490233,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8871943722793336,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7555661502095475,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6946398155874348,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Alexander_Rumyantsev/Alexander_Rumyantsev_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Alexander_Rumyantsev/Alexander_Rumyantsev_0001.jpg"
+    },
+    {
+      "identity_id": "Amram_Mitzna",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": -0.014610449406943603,
+          "eligible": false,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8232818858549196,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9233378607240437,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8666707828431931,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7817692579574788,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Amram_Mitzna/Amram_Mitzna_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Amram_Mitzna/Amram_Mitzna_0001.jpg"
+    },
+    {
+      "identity_id": "Andrew_Niccol",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7483747658291373,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7475123468435275,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8179714064730653,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8155891757680428,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7021603534918062,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Andrew_Niccol/Andrew_Niccol_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Andrew_Niccol/Andrew_Niccol_0001.jpg"
+    },
+    {
+      "identity_id": "Angela_Lansbury",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6043006549594273,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6270441783094873,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7934724082825563,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7228291159713254,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5130711095226925,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Angela_Lansbury/Angela_Lansbury_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Angela_Lansbury/Angela_Lansbury_0001.jpg"
+    },
+    {
+      "identity_id": "Arnold_Schwarzenegger",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7072973851230245,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6748128760310242,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6607892084906595,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7236258246607398,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5719519587635672,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Arnold_Schwarzenegger/Arnold_Schwarzenegger_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Arnold_Schwarzenegger/Arnold_Schwarzenegger_0001.jpg"
+    },
+    {
+      "identity_id": "Augusto_Pinochet",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.844074954257816,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8327692048765438,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9046538072523557,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8666016599548403,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8371106378256667,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Augusto_Pinochet/Augusto_Pinochet_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Augusto_Pinochet/Augusto_Pinochet_0001.jpg"
+    },
+    {
+      "identity_id": "Aung_San_Suu_Kyi",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6262453517198548,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6140140142087757,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5781908244023083,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7248530845662258,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5948588200501206,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Aung_San_Suu_Kyi/Aung_San_Suu_Kyi_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Aung_San_Suu_Kyi/Aung_San_Suu_Kyi_0001.jpg"
+    },
+    {
+      "identity_id": "Biljana_Plavsic",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8067971909938602,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7769161937016918,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.877957068465671,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8595653230933799,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7267282821938776,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Biljana_Plavsic/Biljana_Plavsic_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Biljana_Plavsic/Biljana_Plavsic_0001.jpg"
+    },
+    {
+      "identity_id": "Bill_Paxton",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5348414435607824,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5871710188358347,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6502013784148217,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6528947430010081,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.49416229177365584,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Bill_Paxton/Bill_Paxton_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Bill_Paxton/Bill_Paxton_0001.jpg"
+    },
+    {
+      "identity_id": "Bo_Pelini",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8374170014037396,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8255678042005984,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9206549509891965,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8730568183815934,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7936349445307217,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Bo_Pelini/Bo_Pelini_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Bo_Pelini/Bo_Pelini_0001.jpg"
+    },
+    {
+      "identity_id": "Brian_Heidik",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6356729256017561,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6681001146318057,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6971508367298413,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6976448781111015,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6105556195676441,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Brian_Heidik/Brian_Heidik_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Brian_Heidik/Brian_Heidik_0001.jpg"
+    },
+    {
+      "identity_id": "Carl_Reiner",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.742037026529961,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7966851679282082,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7685488665390399,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.830234861713002,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7040245310336584,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Carl_Reiner/Carl_Reiner_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Carl_Reiner/Carl_Reiner_0001.jpg"
+    },
+    {
+      "identity_id": "Celso_Amorim",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.588216081094747,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6565959963856484,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7011281838057821,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6407724754908841,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5536077004500807,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Celso_Amorim/Celso_Amorim_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Celso_Amorim/Celso_Amorim_0001.jpg"
+    },
+    {
+      "identity_id": "Christine_Baumgartner",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5819863034022145,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5548705114706388,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5797066371397891,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.65418652592177,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4835158759449498,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Christine_Baumgartner/Christine_Baumgartner_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Christine_Baumgartner/Christine_Baumgartner_0001.jpg"
+    },
+    {
+      "identity_id": "Cindy_Crawford",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7897342640692887,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7668111599328653,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7642522800216598,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8365592457839487,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7462026316367374,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Cindy_Crawford/Cindy_Crawford_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Cindy_Crawford/Cindy_Crawford_0001.jpg"
+    },
+    {
+      "identity_id": "Clare_Short",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5702836623084182,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5886709188984175,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7558102332027611,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6893492811667282,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5533530884830701,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Clare_Short/Clare_Short_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Clare_Short/Clare_Short_0001.jpg"
+    },
+    {
+      "identity_id": "Cyndi_Thompson",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7216346564787846,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7405792397821849,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8153474852937783,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7760288313364528,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6503237963247172,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Cyndi_Thompson/Cyndi_Thompson_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Cyndi_Thompson/Cyndi_Thompson_0001.jpg"
+    },
+    {
+      "identity_id": "Daniel_Radcliffe",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6620277524908236,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6504360262994514,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7259896246889291,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6947617155192073,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5427990993410032,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Daniel_Radcliffe/Daniel_Radcliffe_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Daniel_Radcliffe/Daniel_Radcliffe_0001.jpg"
+    },
+    {
+      "identity_id": "Daniela_Hantuchova",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6499029112429158,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.68261921537204,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8480422654323226,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7111784144345614,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.636870920938214,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Daniela_Hantuchova/Daniela_Hantuchova_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Daniela_Hantuchova/Daniela_Hantuchova_0001.jpg"
+    },
+    {
+      "identity_id": "Dino_de_Laurentis",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7718689815015475,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7374245851516592,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8684399418566479,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7656400993983312,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7502508405421288,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Dino_de_Laurentis/Dino_de_Laurentis_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Dino_de_Laurentis/Dino_de_Laurentis_0001.jpg"
+    },
+    {
+      "identity_id": "Doris_Schroeder",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7312032773220315,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.747330872565213,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8557864819650526,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.751015416507957,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.685447987530253,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Doris_Schroeder/Doris_Schroeder_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Doris_Schroeder/Doris_Schroeder_0001.jpg"
+    },
+    {
+      "identity_id": "Doug_Collins",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5880766815720153,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aDoug_Collins:B",
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aDoug_Collins:B",
+          "error_stage": "clean_b"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7391749615779425,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": "ValueError: MagFace alignment failed: Doug_Collins:B",
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Doug_Collins:B",
+          "error_stage": "clean_b"
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": "ValueError: no face detected in Doug_Collins:B",
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Doug_Collins:B",
+          "error_stage": "clean_b"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Doug_Collins/Doug_Collins_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Doug_Collins/Doug_Collins_0001.jpg"
+    },
+    {
+      "identity_id": "Eric_Hinske",
+      "models": {
+        "adaface": {
+          "a_error": "ValueError: AdaFace alignment failed: Eric_Hinske:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: AdaFace alignment failed: Eric_Hinske:A",
+          "error_stage": "clean_a"
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.44358310643029353,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.1978313832141268,
+          "eligible": false,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7035580228666671,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.38677872529172774,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Eric_Hinske/Eric_Hinske_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Eric_Hinske/Eric_Hinske_0001.jpg"
+    },
+    {
+      "identity_id": "Franco_Dragone",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6246605395816973,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6413417181248185,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6921182964701604,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7255258155565822,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5666251339068814,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Franco_Dragone/Franco_Dragone_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Franco_Dragone/Franco_Dragone_0001.jpg"
+    },
+    {
+      "identity_id": "Geno_Auriemma",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6370538252146598,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aGeno_Auriemma:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aGeno_Auriemma:A",
+          "error_stage": "clean_a"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7428485333967285,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": "ValueError: MagFace alignment failed: Geno_Auriemma:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Geno_Auriemma:A",
+          "error_stage": "clean_a"
+        },
+        "mobilefacenet": {
+          "a_error": "ValueError: no face detected in Geno_Auriemma:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Geno_Auriemma:A",
+          "error_stage": "clean_a"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Geno_Auriemma/Geno_Auriemma_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Geno_Auriemma/Geno_Auriemma_0001.jpg"
+    },
+    {
+      "identity_id": "Heizo_Takenaka",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7157969612386282,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7202767849440809,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9186524744046919,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8125791359807917,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7221907790322303,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Heizo_Takenaka/Heizo_Takenaka_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Heizo_Takenaka/Heizo_Takenaka_0001.jpg"
+    },
+    {
+      "identity_id": "Howard_Dean",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7384392969225199,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7191108915079806,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.746256741846793,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8353152182343624,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.695637478915939,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Howard_Dean/Howard_Dean_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Howard_Dean/Howard_Dean_0001.jpg"
+    },
+    {
+      "identity_id": "Jay_Garner",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6764771844251865,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6948089088955738,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8163609737519315,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7590663015273529,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6850152004971489,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jay_Garner/Jay_Garner_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jay_Garner/Jay_Garner_0001.jpg"
+    },
+    {
+      "identity_id": "Jay_Rasulo",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7033588202652189,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.662084258219682,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7243421277197305,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7595566799239107,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6535783964191588,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jay_Rasulo/Jay_Rasulo_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jay_Rasulo/Jay_Rasulo_0001.jpg"
+    },
+    {
+      "identity_id": "Jennifer_Rodriguez",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5290367817668029,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5401299084675508,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6401137604560185,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5325794079196216,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4513220950266295,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jennifer_Rodriguez/Jennifer_Rodriguez_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jennifer_Rodriguez/Jennifer_Rodriguez_0001.jpg"
+    },
+    {
+      "identity_id": "Jerry_Springer",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6349036760325774,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6389559544603758,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.750505193817029,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6872470257505894,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5612874118882508,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jerry_Springer/Jerry_Springer_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jerry_Springer/Jerry_Springer_0001.jpg"
+    },
+    {
+      "identity_id": "John_Banko",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7003374456756246,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7659268213996818,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8572730528696425,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7523348739808909,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7396549717345134,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/John_Banko/John_Banko_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/John_Banko/John_Banko_0001.jpg"
+    },
+    {
+      "identity_id": "John_Timoney",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8153824666388247,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7983640072342634,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9279469988886908,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8294297633320672,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7413541122065815,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/John_Timoney/John_Timoney_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/John_Timoney/John_Timoney_0001.jpg"
+    },
+    {
+      "identity_id": "Johnny_Unitas",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.747692529589319,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7664785044746943,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7510421702671295,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.790252535443173,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7047630933994407,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Johnny_Unitas/Johnny_Unitas_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Johnny_Unitas/Johnny_Unitas_0001.jpg"
+    },
+    {
+      "identity_id": "Johnson_Panjaitan",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8847642758343988,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8645885134293363,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9266424920040971,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8971420136248137,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.813045787144641,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Johnson_Panjaitan/Johnson_Panjaitan_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Johnson_Panjaitan/Johnson_Panjaitan_0001.jpg"
+    },
+    {
+      "identity_id": "Jolanta_Kwasniewski",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6406863639409595,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.596838252700493,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5368827032424405,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6589953043611829,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5062409006360974,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jolanta_Kwasniewski/Jolanta_Kwasniewski_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jolanta_Kwasniewski/Jolanta_Kwasniewski_0001.jpg"
+    },
+    {
+      "identity_id": "Jon_Voight",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.672703282296348,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6521720196912354,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.820211764020301,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6643330648031927,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5917786451858593,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jon_Voight/Jon_Voight_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jon_Voight/Jon_Voight_0001.jpg"
+    },
+    {
+      "identity_id": "Jorge_Rodolfo_Canicoba_Corral",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7430319629081665,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7425308994752345,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8170632330131301,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7695564150525299,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6926524021574728,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Jorge_Rodolfo_Canicoba_Corral/Jorge_Rodolfo_Canicoba_Corral_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Jorge_Rodolfo_Canicoba_Corral/Jorge_Rodolfo_Canicoba_Corral_0001.jpg"
+    },
+    {
+      "identity_id": "Julianna_Margulies",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7974621349655715,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8019550370796178,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": -0.17064474477216318,
+          "eligible": false,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8248075655944397,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7698008998006644,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Julianna_Margulies/Julianna_Margulies_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Julianna_Margulies/Julianna_Margulies_0001.jpg"
+    },
+    {
+      "identity_id": "Junichiro_Koizumi",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7166482611349512,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.704552928819727,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8772516912446208,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7723075850469158,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6393184960859415,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Junichiro_Koizumi/Junichiro_Koizumi_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Junichiro_Koizumi/Junichiro_Koizumi_0001.jpg"
+    },
+    {
+      "identity_id": "Justin_Gatlin",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7313636036784991,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6965870578723208,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8671693464124945,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7801175769457399,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6057629018838968,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Justin_Gatlin/Justin_Gatlin_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Justin_Gatlin/Justin_Gatlin_0001.jpg"
+    },
+    {
+      "identity_id": "Justin_Timberlake",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6335640141422813,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6275995758607504,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6584892193503299,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7270641141506393,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5719683959042174,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Justin_Timberlake/Justin_Timberlake_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Justin_Timberlake/Justin_Timberlake_0001.jpg"
+    },
+    {
+      "identity_id": "Kim_Jin-sun",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6900766133383897,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7454963597959764,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9467877634553781,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8253568239037271,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6680260861528421,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Kim_Jin-sun/Kim_Jin-sun_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Kim_Jin-sun/Kim_Jin-sun_0001.jpg"
+    },
+    {
+      "identity_id": "Klaus_Zwickel",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7514870981282242,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8002066438902957,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.89303460146395,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8148984028442426,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7389809909559086,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Klaus_Zwickel/Klaus_Zwickel_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Klaus_Zwickel/Klaus_Zwickel_0001.jpg"
+    },
+    {
+      "identity_id": "Larry_Ellison",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.757557646475503,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7805163868303643,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8390083986998599,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7733855680690833,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6956285189085862,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Larry_Ellison/Larry_Ellison_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Larry_Ellison/Larry_Ellison_0001.jpg"
+    },
+    {
+      "identity_id": "Leszek_Miller",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.04246528888769067,
+          "eligible": false,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7138792474544722,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6786298785559571,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.777414558660107,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.623376578291038,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Leszek_Miller/Leszek_Miller_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Leszek_Miller/Leszek_Miller_0001.jpg"
+    },
+    {
+      "identity_id": "Liam_Neeson",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7215061824203548,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7057573780562215,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6879489484425348,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7299169217585917,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5841764390084742,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Liam_Neeson/Liam_Neeson_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Liam_Neeson/Liam_Neeson_0001.jpg"
+    },
+    {
+      "identity_id": "Lyle_Vanclief",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7150053703450335,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7229190498986139,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8537429884288542,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7357591043043431,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.649853710726773,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Lyle_Vanclief/Lyle_Vanclief_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Lyle_Vanclief/Lyle_Vanclief_0001.jpg"
+    },
+    {
+      "identity_id": "Lynn_Redgrave",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6177325904573292,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6285929887502058,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6867307251210646,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6754786594639348,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6039053717756392,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Lynn_Redgrave/Lynn_Redgrave_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Lynn_Redgrave/Lynn_Redgrave_0001.jpg"
+    },
+    {
+      "identity_id": "Maria_Shriver",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5284357069728024,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5385980549392196,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7045390634519543,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.563456126824911,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.49564301803730026,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Maria_Shriver/Maria_Shriver_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Maria_Shriver/Maria_Shriver_0001.jpg"
+    },
+    {
+      "identity_id": "Mark_Wahlberg",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.3947228215367917,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.514984190101446,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5644468851310034,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6203033101870754,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.3489591252710308,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Mark_Wahlberg/Mark_Wahlberg_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Mark_Wahlberg/Mark_Wahlberg_0001.jpg"
+    },
+    {
+      "identity_id": "Martin_Verkerk",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7178516258674398,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7675752612543177,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8009381185155043,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8110693611827451,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7263059920598497,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Martin_Verkerk/Martin_Verkerk_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Martin_Verkerk/Martin_Verkerk_0001.jpg"
+    },
+    {
+      "identity_id": "Megan_Mullally",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4398462309715136,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.49474992639196563,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4943475681777257,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5841563530581237,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.29369473356793746,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Megan_Mullally/Megan_Mullally_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Megan_Mullally/Megan_Mullally_0001.jpg"
+    },
+    {
+      "identity_id": "Meryl_Streep",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6851584166316994,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6619804514665094,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.797272307853853,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7291778363302049,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.638281406959832,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Meryl_Streep/Meryl_Streep_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Meryl_Streep/Meryl_Streep_0001.jpg"
+    },
+    {
+      "identity_id": "Michael_Kostelnik",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6072506498825012,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aMichael_Kostelnik:B",
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aMichael_Kostelnik:B",
+          "error_stage": "clean_b"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7719260594094906,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": "ValueError: MagFace alignment failed: Michael_Kostelnik:B",
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Michael_Kostelnik:B",
+          "error_stage": "clean_b"
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": "ValueError: no face detected in Michael_Kostelnik:B",
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Michael_Kostelnik:B",
+          "error_stage": "clean_b"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Michael_Kostelnik/Michael_Kostelnik_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Michael_Kostelnik/Michael_Kostelnik_0001.jpg"
+    },
+    {
+      "identity_id": "Michel_Temer",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.754770442082331,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7098530052110552,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8404981561183943,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7810452879639281,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6654858909637895,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Michel_Temer/Michel_Temer_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Michel_Temer/Michel_Temer_0001.jpg"
+    },
+    {
+      "identity_id": "Michelle_Collins",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7763297670917624,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8272518896395796,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8860029804492308,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.848927743460185,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7636584591973087,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Michelle_Collins/Michelle_Collins_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Michelle_Collins/Michelle_Collins_0001.jpg"
+    },
+    {
+      "identity_id": "Mike_Brey",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6535942380500815,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6686226174915076,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7472694222173664,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7138297433301899,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6119731211490159,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Mike_Brey/Mike_Brey_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Mike_Brey/Mike_Brey_0001.jpg"
+    },
+    {
+      "identity_id": "Muammar_Gaddafi",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5741178812922774,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6122788543532727,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6651663258024071,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6907048583266174,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5479126658658828,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Muammar_Gaddafi/Muammar_Gaddafi_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Muammar_Gaddafi/Muammar_Gaddafi_0001.jpg"
+    },
+    {
+      "identity_id": "Nadia_Petrova",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.599806746383672,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aNadia_Petrova:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aNadia_Petrova:A",
+          "error_stage": "clean_a"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7696274437464539,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": "ValueError: MagFace alignment failed: Nadia_Petrova:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Nadia_Petrova:A",
+          "error_stage": "clean_a"
+        },
+        "mobilefacenet": {
+          "a_error": "ValueError: no face detected in Nadia_Petrova:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Nadia_Petrova:A",
+          "error_stage": "clean_a"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Nadia_Petrova/Nadia_Petrova_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Nadia_Petrova/Nadia_Petrova_0001.jpg"
+    },
+    {
+      "identity_id": "Nestor_Kirchner",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7928056475505896,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7675535074820261,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7383277323211376,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8156045991033504,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7417635519034429,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Nestor_Kirchner/Nestor_Kirchner_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Nestor_Kirchner/Nestor_Kirchner_0001.jpg"
+    },
+    {
+      "identity_id": "Nikki_Reed",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7334010029568343,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.748824536399353,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.764210687887329,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7454530208298518,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6822541019680479,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Nikki_Reed/Nikki_Reed_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Nikki_Reed/Nikki_Reed_0001.jpg"
+    },
+    {
+      "identity_id": "Nora_Bendijo",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.26052895928819747,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.2526119098371323,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5059613994035539,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.39497990781113634,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.20594589648102818,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Nora_Bendijo/Nora_Bendijo_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Nora_Bendijo/Nora_Bendijo_0001.jpg"
+    },
+    {
+      "identity_id": "Olivia_Newton-John",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.07883362009007218,
+          "eligible": false,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7821911968599339,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.753599134060388,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7526127777811269,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7290008433381095,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Olivia_Newton-John/Olivia_Newton-John_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Olivia_Newton-John/Olivia_Newton-John_0001.jpg"
+    },
+    {
+      "identity_id": "Orrin_Hatch",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.628724755065178,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aOrrin_Hatch:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aOrrin_Hatch:A",
+          "error_stage": "clean_a"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.804113968366081,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": "ValueError: MagFace alignment failed: Orrin_Hatch:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Orrin_Hatch:A",
+          "error_stage": "clean_a"
+        },
+        "mobilefacenet": {
+          "a_error": "ValueError: no face detected in Orrin_Hatch:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Orrin_Hatch:A",
+          "error_stage": "clean_a"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Orrin_Hatch/Orrin_Hatch_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Orrin_Hatch/Orrin_Hatch_0001.jpg"
+    },
+    {
+      "identity_id": "Oscar_Elias_Biscet",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8039287904625856,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8355992173764084,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8279619003290394,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8700267829075611,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.784705166699174,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Oscar_Elias_Biscet/Oscar_Elias_Biscet_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Oscar_Elias_Biscet/Oscar_Elias_Biscet_0001.jpg"
+    },
+    {
+      "identity_id": "Padraig_Harrington",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5728671228390919,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.553714938500535,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6302101141632176,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6449814884394037,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4211321339121381,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Padraig_Harrington/Padraig_Harrington_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Padraig_Harrington/Padraig_Harrington_0001.jpg"
+    },
+    {
+      "identity_id": "Pascal_Quignard",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7935250330077784,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7981702592063324,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7452124888158478,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8648897593905946,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7449722793868764,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Pascal_Quignard/Pascal_Quignard_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Pascal_Quignard/Pascal_Quignard_0001.jpg"
+    },
+    {
+      "identity_id": "Patrick_McEnroe",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.609700257299249,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5621750483682376,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5260358827630551,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6025931418942257,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4804988334201477,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Patrick_McEnroe/Patrick_McEnroe_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Patrick_McEnroe/Patrick_McEnroe_0001.jpg"
+    },
+    {
+      "identity_id": "Patrick_Stewart",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6970153405245074,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aPatrick_Stewart:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aPatrick_Stewart:A",
+          "error_stage": "clean_a"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6233919497676583,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": "ValueError: MagFace alignment failed: Patrick_Stewart:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Patrick_Stewart:A",
+          "error_stage": "clean_a"
+        },
+        "mobilefacenet": {
+          "a_error": "ValueError: no face detected in Patrick_Stewart:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Patrick_Stewart:A",
+          "error_stage": "clean_a"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Patrick_Stewart/Patrick_Stewart_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Patrick_Stewart/Patrick_Stewart_0001.jpg"
+    },
+    {
+      "identity_id": "Paul_Bremer",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7155402345976246,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7115300775165645,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7105744963374636,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7415736422330911,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6291294799657229,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Paul_Bremer/Paul_Bremer_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Paul_Bremer/Paul_Bremer_0001.jpg"
+    },
+    {
+      "identity_id": "Paul_Byrd",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7198882217003496,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6638650598259709,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7571593203534535,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7870080719905843,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6384685082858721,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Paul_Byrd/Paul_Byrd_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Paul_Byrd/Paul_Byrd_0001.jpg"
+    },
+    {
+      "identity_id": "Paul_Kagame",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7743499427134674,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7741682928871267,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8033691941510439,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8088070565309651,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6435173514824525,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Paul_Kagame/Paul_Kagame_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Paul_Kagame/Paul_Kagame_0001.jpg"
+    },
+    {
+      "identity_id": "Paula_Zahn",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7503434872028136,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7165493848072262,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8285335715632011,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8040170179052184,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6740109199782127,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Paula_Zahn/Paula_Zahn_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Paula_Zahn/Paula_Zahn_0001.jpg"
+    },
+    {
+      "identity_id": "Peter_Costello",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5555879883201449,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5651381644421736,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6433519711385842,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6101289791292919,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.520937505885772,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Peter_Costello/Peter_Costello_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Peter_Costello/Peter_Costello_0001.jpg"
+    },
+    {
+      "identity_id": "Petro_Symonenko",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7374198752590398,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6852610379817896,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7824657941342646,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7819183193062422,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6576671275871755,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Petro_Symonenko/Petro_Symonenko_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Petro_Symonenko/Petro_Symonenko_0001.jpg"
+    },
+    {
+      "identity_id": "Phan_Van_Khai",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.11116948765826783,
+          "eligible": false,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8004996462290822,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9437198933969171,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8582981175921606,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7487065581469289,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Phan_Van_Khai/Phan_Van_Khai_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Phan_Van_Khai/Phan_Van_Khai_0001.jpg"
+    },
+    {
+      "identity_id": "Phil_Gramm",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4968627537406683,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6225034940989503,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": -0.19255836268577153,
+          "eligible": false,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6375157674853513,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.4816875780940555,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Phil_Gramm/Phil_Gramm_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Phil_Gramm/Phil_Gramm_0001.jpg"
+    },
+    {
+      "identity_id": "Pierre_Pettigrew",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.013417055206088914,
+          "eligible": false,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7496345987885064,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7142002922314009,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7666955707551828,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6666617967020814,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Pierre_Pettigrew/Pierre_Pettigrew_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Pierre_Pettigrew/Pierre_Pettigrew_0001.jpg"
+    },
+    {
+      "identity_id": "Rafael_Ramirez",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8387730680026944,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8460871639513621,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9036718202031992,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8950693927921411,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8106469796404212,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Rafael_Ramirez/Rafael_Ramirez_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Rafael_Ramirez/Rafael_Ramirez_0001.jpg"
+    },
+    {
+      "identity_id": "Richard_Myers",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7464959357742291,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7263560812020804,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.18642208621394868,
+          "eligible": false,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7639305056316492,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6410101563297165,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Richard_Myers/Richard_Myers_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Richard_Myers/Richard_Myers_0001.jpg"
+    },
+    {
+      "identity_id": "Rick_Carlisle",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": -0.08143637481565191,
+          "eligible": false,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6098919406330043,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7791524834516534,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6642899995941205,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5562147721582432,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Rick_Carlisle/Rick_Carlisle_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Rick_Carlisle/Rick_Carlisle_0001.jpg"
+    },
+    {
+      "identity_id": "Ricky_Barnes",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.45858995213485143,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.611862541074343,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7024442189225455,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.46781119550653627,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.48674480641305673,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Ricky_Barnes/Ricky_Barnes_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Ricky_Barnes/Ricky_Barnes_0001.jpg"
+    },
+    {
+      "identity_id": "Robert_Blake",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5493345039149566,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5479856817743027,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6219981250992765,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.660412822422429,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.49569666141418905,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Robert_Blake/Robert_Blake_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Robert_Blake/Robert_Blake_0001.jpg"
+    },
+    {
+      "identity_id": "Roberto_Marinho",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7749365137130403,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7788831693321947,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8577751309165871,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8189072652037145,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.72736806527943,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Roberto_Marinho/Roberto_Marinho_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Roberto_Marinho/Roberto_Marinho_0001.jpg"
+    },
+    {
+      "identity_id": "Sally_Field",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7971527144286459,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.740445080153558,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8277721966791167,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7757625289964369,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6956808426987334,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Sally_Field/Sally_Field_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Sally_Field/Sally_Field_0001.jpg"
+    },
+    {
+      "identity_id": "Sally_Kirkland",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.641844896332683,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5976442981882157,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7478807851279791,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.735930529271487,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5309269260985879,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Sally_Kirkland/Sally_Kirkland_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Sally_Kirkland/Sally_Kirkland_0001.jpg"
+    },
+    {
+      "identity_id": "Scott_Ritter",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7356327173707441,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.719796308169249,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7918151737242055,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8242854456140962,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6468843116306182,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Scott_Ritter/Scott_Ritter_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Scott_Ritter/Scott_Ritter_0001.jpg"
+    },
+    {
+      "identity_id": "Sophia_Loren",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7578698851961065,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7570433175667469,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8520143665827878,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8131799905806728,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7636685419629298,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Sophia_Loren/Sophia_Loren_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Sophia_Loren/Sophia_Loren_0001.jpg"
+    },
+    {
+      "identity_id": "Sourav_Ganguly",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5373851014616786,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.622077792036069,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6846315981199159,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6424196637302035,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5305393566988716,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Sourav_Ganguly/Sourav_Ganguly_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Sourav_Ganguly/Sourav_Ganguly_0001.jpg"
+    },
+    {
+      "identity_id": "Stan_Heath",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6798704405382867,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aStan_Heath:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: \u5716\u7247\u4e2d\u6c92\u6709\u5075\u6e2c\u5230\u4eba\u81c9\uff1aStan_Heath:A",
+          "error_stage": "clean_a"
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.8070576092461919,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": "ValueError: MagFace alignment failed: Stan_Heath:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: MagFace alignment failed: Stan_Heath:A",
+          "error_stage": "clean_a"
+        },
+        "mobilefacenet": {
+          "a_error": "ValueError: no face detected in Stan_Heath:A",
+          "b_error": null,
+          "clean_cosine": null,
+          "eligible": false,
+          "error": "ValueError: no face detected in Stan_Heath:A",
+          "error_stage": "clean_a"
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Stan_Heath/Stan_Heath_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Stan_Heath/Stan_Heath_0001.jpg"
+    },
+    {
+      "identity_id": "Tariq_Aziz",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9221963146616267,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9113292568639046,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9317611657834509,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9319206270318273,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.9152750660882554,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Tariq_Aziz/Tariq_Aziz_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Tariq_Aziz/Tariq_Aziz_0001.jpg"
+    },
+    {
+      "identity_id": "Thabo_Mbeki",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.44878012093445047,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5260748706149144,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6756336140388346,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.44772326041512694,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.38575405485147746,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Thabo_Mbeki/Thabo_Mbeki_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Thabo_Mbeki/Thabo_Mbeki_0001.jpg"
+    },
+    {
+      "identity_id": "Tom_Jones",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6207253670727512,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6240153934222653,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.786248845191576,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6733428871219038,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5964593883496142,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Tom_Jones/Tom_Jones_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Tom_Jones/Tom_Jones_0001.jpg"
+    },
+    {
+      "identity_id": "Tony_Parker",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6420880947269183,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6255606711313916,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6393641860522714,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6857189584392797,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5382598224415733,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Tony_Parker/Tony_Parker_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Tony_Parker/Tony_Parker_0001.jpg"
+    },
+    {
+      "identity_id": "Tony_Stewart",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7034747947395079,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7007754736477825,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.7629736551121598,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.777797672099343,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6641674732855802,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Tony_Stewart/Tony_Stewart_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Tony_Stewart/Tony_Stewart_0001.jpg"
+    },
+    {
+      "identity_id": "Woody_Allen",
+      "models": {
+        "adaface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6358898328296096,
+          "eligible": true,
+          "error_stage": null
+        },
+        "arcface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6164206590401756,
+          "eligible": true,
+          "error_stage": null
+        },
+        "facenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.662813718425795,
+          "eligible": true,
+          "error_stage": null
+        },
+        "magface": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.6670685701657849,
+          "eligible": true,
+          "error_stage": null
+        },
+        "mobilefacenet": {
+          "a_error": null,
+          "b_error": null,
+          "clean_cosine": 0.5504204759801544,
+          "eligible": true,
+          "error_stage": null
+        }
+      },
+      "probe_image": "data/datasets/lfw/images/Woody_Allen/Woody_Allen_0002.jpg",
+      "reference_image": "data/datasets/lfw/images/Woody_Allen/Woody_Allen_0001.jpg"
+    }
+  ],
+  "summary": {
+    "joint_eligible": 83,
+    "joint_evaluable": 0,
+    "models": {
+      "adaface": {
+        "adv_errors": 0,
+        "clean_a_errors": 1,
+        "clean_b_errors": 0,
+        "clean_eligible": 93,
+        "clean_errors": 1,
+        "clean_tar": 0.93,
+        "clean_valid": 99,
+        "conditional_asr": null,
+        "conditional_denominator": 0,
+        "evaluable_asr": null,
+        "evaluable_denominator": 0,
+        "joint_evaluable_asr": null,
+        "joint_evaluable_denominator": 0,
+        "paired_asr": null,
+        "paired_denominator": 0
+      },
+      "arcface": {
+        "adv_errors": 0,
+        "clean_a_errors": 5,
+        "clean_b_errors": 2,
+        "clean_eligible": 93,
+        "clean_errors": 7,
+        "clean_tar": 0.93,
+        "clean_valid": 93,
+        "conditional_asr": null,
+        "conditional_denominator": 0,
+        "evaluable_asr": null,
+        "evaluable_denominator": 0,
+        "joint_evaluable_asr": null,
+        "joint_evaluable_denominator": 0,
+        "paired_asr": null,
+        "paired_denominator": 0
+      },
+      "facenet": {
+        "adv_errors": 0,
+        "clean_a_errors": 0,
+        "clean_b_errors": 0,
+        "clean_eligible": 96,
+        "clean_errors": 0,
+        "clean_tar": 0.96,
+        "clean_valid": 100,
+        "conditional_asr": null,
+        "conditional_denominator": 0,
+        "evaluable_asr": null,
+        "evaluable_denominator": 0,
+        "joint_evaluable_asr": null,
+        "joint_evaluable_denominator": 0,
+        "paired_asr": null,
+        "paired_denominator": 0
+      },
+      "magface": {
+        "adv_errors": 0,
+        "clean_a_errors": 5,
+        "clean_b_errors": 2,
+        "clean_eligible": 93,
+        "clean_errors": 7,
+        "clean_tar": 0.93,
+        "clean_valid": 93,
+        "conditional_asr": null,
+        "conditional_denominator": 0,
+        "evaluable_asr": null,
+        "evaluable_denominator": 0,
+        "joint_evaluable_asr": null,
+        "joint_evaluable_denominator": 0,
+        "paired_asr": null,
+        "paired_denominator": 0
+      },
+      "mobilefacenet": {
+        "adv_errors": 0,
+        "clean_a_errors": 5,
+        "clean_b_errors": 2,
+        "clean_eligible": 93,
+        "clean_errors": 7,
+        "clean_tar": 0.93,
+        "clean_valid": 93,
+        "conditional_asr": null,
+        "conditional_denominator": 0,
+        "evaluable_asr": null,
+        "evaluable_denominator": 0,
+        "joint_evaluable_asr": null,
+        "joint_evaluable_denominator": 0,
+        "paired_asr": null,
+        "paired_denominator": 0
+      }
+    },
+    "original_denominator": 100
+  },
+  "thresholds": {
+    "adaface": 0.14697599411010745,
+    "arcface": 0.14072093367576602,
+    "facenet": 0.4088586568832398,
+    "magface": 0.18449912965297702,
+    "mobilefacenet": 0.1633139401674271
+  },
+  "timings_seconds": {
+    "adaface": 35.14579287500237,
+    "arcface": 137.00026533399796,
+    "facenet": 16.13327779199608,
+    "magface": 46.72209583299991,
+    "mobilefacenet": 16.582024916999217
+  }
+}

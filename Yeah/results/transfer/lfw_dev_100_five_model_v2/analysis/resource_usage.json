@@ -1,0 +1,79 @@
+{
+  "cohort_size": 100,
+  "coordinator_rusage": {
+    "max_rss_bytes": 1797292032,
+    "system_cpu_seconds": 1660.4615,
+    "user_cpu_seconds": 14670.460066
+  },
+  "disk_bytes": {
+    "analysis": 745544,
+    "formal": 37423168,
+    "masks": 133412,
+    "robustness": 3461109,
+    "total_output_dir": 41931041
+  },
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "scipy": "1.17.1",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "stage_timings": {
+    "stage_1_preflight": {
+      "coordinator_max_rss_bytes": 353288192,
+      "coordinator_sys_cpu_seconds": 0.618674,
+      "coordinator_user_cpu_seconds": 2.3705600000000002,
+      "note": "env, assets, splits, calibration, disk & RAM",
+      "wall_seconds": 3.6035915419997764
+    },
+    "stage_2a_clean_and_masks": {
+      "coordinator_max_rss_bytes": 1460404224,
+      "coordinator_sys_cpu_seconds": 53.788438,
+      "coordinator_user_cpu_seconds": 1034.9281039999998,
+      "note": "100 clean pairs, 93 masks",
+      "wall_seconds": 291.0649330000015
+    },
+    "stage_2b_attack_generation": {
+      "coordinator_max_rss_bytes": 1460404224,
+      "coordinator_sys_cpu_seconds": 2.7457449999999994,
+      "coordinator_user_cpu_seconds": 3.2363869999999224,
+      "note": "372 newly generated, 28 reused/skipped",
+      "wall_seconds": 17149.695054124997
+    },
+    "stage_3_original_eval_and_quality": {
+      "coordinator_max_rss_bytes": 1797292032,
+      "coordinator_sys_cpu_seconds": 390.91230099999996,
+      "coordinator_user_cpu_seconds": 3384.997934,
+      "note": "5-model original scores, SSIM/LPIPS/DISTS, pixel & mask verification",
+      "wall_seconds": 1015.3696807919914
+    },
+    "stage_4_robustness": {
+      "coordinator_max_rss_bytes": 1797292032,
+      "coordinator_sys_cpu_seconds": 1211.5001940000002,
+      "coordinator_user_cpu_seconds": 10237.380739,
+      "note": "conditions=['original', 'jpeg75', 'resize50', 'blur1']",
+      "wall_seconds": 3075.848894541996
+    },
+    "stage_5_to_7_analysis": {
+      "coordinator_sys_cpu_seconds": 0.4089729999998326,
+      "coordinator_user_cpu_seconds": 2.9499459999988176,
+      "note": "paired statistics and CSV materialization before report serialization",
+      "wall_seconds": 3.0772916249989066
+    }
+  },
+  "worker_rusage_this_invocation": {
+    "system_cpu_seconds": 7639.729625,
+    "user_cpu_seconds": 45796.13604
+  }
+}

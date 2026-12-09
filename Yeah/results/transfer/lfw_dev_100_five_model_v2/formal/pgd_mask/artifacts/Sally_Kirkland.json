@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "60ee6aaa2862554de96c2a498298e2b93834b887e41efa2b0c16005e23f31a1c",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Sally_Kirkland",
+  "init_eps": 0.001,
+  "init_seed": 6398607389767814917,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "e8052f97ba9503bfada86b122fd4c6e270ec2e92194ab9489fb2b64daf799215",
+  "method": "PGD+Mask",
+  "output_png_sha256": "2a22d50aad1496b07bd99cb105da68966e4880f081da7ac201e45c81ae97641e",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "197a0bc8706a94101a6ceb971fecadc0e14bfe763eff205a2a5b5df36a278748",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "7262a4d8a167adabc187841a77bf3484c93acc165b5204a5514e5dedbeeacf15",
+  "runtime_seconds": 81.18049733299995,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

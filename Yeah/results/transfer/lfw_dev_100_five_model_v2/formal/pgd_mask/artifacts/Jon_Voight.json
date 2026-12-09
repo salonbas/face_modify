@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "60ee6aaa2862554de96c2a498298e2b93834b887e41efa2b0c16005e23f31a1c",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Jon_Voight",
+  "init_eps": 0.001,
+  "init_seed": 3197420336547831601,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "1acfac979c95c71e6806e2c542b86737004662836fe4168c1aca3d4e866978b1",
+  "method": "PGD+Mask",
+  "output_png_sha256": "72538a6a50a8042f4ec93e577674884337a66fd42c9aada43933ec1f078a0c74",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "a7d9d53cdd8046b661840d3179df992b5665b4ac427e8790e8669ed0014a0847",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "1029e828c1ca429718a690da67387405292277fc9d1673c84f1d617d359525e5",
+  "runtime_seconds": 29.4985638750004,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

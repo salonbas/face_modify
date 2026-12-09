@@ -1,0 +1,3778 @@
+[
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Adrian_McPherson",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0676378607749939,
+    "identity_id": "Adrian_McPherson",
+    "lpips": 0.06511488556861877,
+    "method": "PGD",
+    "ssim": 0.9542885422706604
+  },
+  {
+    "condition": "original",
+    "dists": 0.10437273979187012,
+    "identity_id": "Adrian_McPherson",
+    "lpips": 0.11994689702987671,
+    "method": "MI-FGSM",
+    "ssim": 0.9143535494804382
+  },
+  {
+    "condition": "original",
+    "dists": 0.017878293991088867,
+    "identity_id": "Adrian_McPherson",
+    "lpips": 0.028341401368379593,
+    "method": "PGD+Mask",
+    "ssim": 0.9813559055328369
+  },
+  {
+    "condition": "original",
+    "dists": 0.026928424835205078,
+    "identity_id": "Adrian_McPherson",
+    "lpips": 0.04297662153840065,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9715538024902344
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Ahmad_Masood",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06534242630004883,
+    "identity_id": "Ahmad_Masood",
+    "lpips": 0.04254985600709915,
+    "method": "PGD",
+    "ssim": 0.9716110825538635
+  },
+  {
+    "condition": "original",
+    "dists": 0.07015866041183472,
+    "identity_id": "Ahmad_Masood",
+    "lpips": 0.09157980978488922,
+    "method": "MI-FGSM",
+    "ssim": 0.9366403222084045
+  },
+  {
+    "condition": "original",
+    "dists": 0.02419590950012207,
+    "identity_id": "Ahmad_Masood",
+    "lpips": 0.013667579740285873,
+    "method": "PGD+Mask",
+    "ssim": 0.9926917552947998
+  },
+  {
+    "condition": "original",
+    "dists": 0.025017380714416504,
+    "identity_id": "Ahmad_Masood",
+    "lpips": 0.020129498094320297,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9883896708488464
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Aleksander_Kwasniewski",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04882991313934326,
+    "identity_id": "Aleksander_Kwasniewski",
+    "lpips": 0.04465606436133385,
+    "method": "PGD",
+    "ssim": 0.9709042906761169
+  },
+  {
+    "condition": "original",
+    "dists": 0.0771409273147583,
+    "identity_id": "Aleksander_Kwasniewski",
+    "lpips": 0.08217545598745346,
+    "method": "MI-FGSM",
+    "ssim": 0.944386899471283
+  },
+  {
+    "condition": "original",
+    "dists": 0.018603861331939697,
+    "identity_id": "Aleksander_Kwasniewski",
+    "lpips": 0.01621495559811592,
+    "method": "PGD+Mask",
+    "ssim": 0.9886018633842468
+  },
+  {
+    "condition": "original",
+    "dists": 0.02639031410217285,
+    "identity_id": "Aleksander_Kwasniewski",
+    "lpips": 0.026606908068060875,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9820542335510254
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Alexander_Rumyantsev",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07550245523452759,
+    "identity_id": "Alexander_Rumyantsev",
+    "lpips": 0.05699220299720764,
+    "method": "PGD",
+    "ssim": 0.9659733176231384
+  },
+  {
+    "condition": "original",
+    "dists": 0.09483391046524048,
+    "identity_id": "Alexander_Rumyantsev",
+    "lpips": 0.11116693168878555,
+    "method": "MI-FGSM",
+    "ssim": 0.9260220527648926
+  },
+  {
+    "condition": "original",
+    "dists": 0.02510535717010498,
+    "identity_id": "Alexander_Rumyantsev",
+    "lpips": 0.023801667615771294,
+    "method": "PGD+Mask",
+    "ssim": 0.9846501350402832
+  },
+  {
+    "condition": "original",
+    "dists": 0.031848371028900146,
+    "identity_id": "Alexander_Rumyantsev",
+    "lpips": 0.043086275458335876,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9746801853179932
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Amram_Mitzna",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04827147722244263,
+    "identity_id": "Amram_Mitzna",
+    "lpips": 0.0301145538687706,
+    "method": "PGD",
+    "ssim": 0.9721519947052002
+  },
+  {
+    "condition": "original",
+    "dists": 0.05697798728942871,
+    "identity_id": "Amram_Mitzna",
+    "lpips": 0.058075472712516785,
+    "method": "MI-FGSM",
+    "ssim": 0.9492893218994141
+  },
+  {
+    "condition": "original",
+    "dists": 0.016585230827331543,
+    "identity_id": "Amram_Mitzna",
+    "lpips": 0.015039979480206966,
+    "method": "PGD+Mask",
+    "ssim": 0.9887287020683289
+  },
+  {
+    "condition": "original",
+    "dists": 0.020855426788330078,
+    "identity_id": "Amram_Mitzna",
+    "lpips": 0.020276803523302078,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9831345677375793
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Andrew_Niccol",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.027597129344940186,
+    "identity_id": "Andrew_Niccol",
+    "lpips": 0.04018868878483772,
+    "method": "PGD",
+    "ssim": 0.9671302437782288
+  },
+  {
+    "condition": "original",
+    "dists": 0.04334181547164917,
+    "identity_id": "Andrew_Niccol",
+    "lpips": 0.07255936414003372,
+    "method": "MI-FGSM",
+    "ssim": 0.9340434670448303
+  },
+  {
+    "condition": "original",
+    "dists": 0.01156759262084961,
+    "identity_id": "Andrew_Niccol",
+    "lpips": 0.020084142684936523,
+    "method": "PGD+Mask",
+    "ssim": 0.9779044985771179
+  },
+  {
+    "condition": "original",
+    "dists": 0.020312488079071045,
+    "identity_id": "Andrew_Niccol",
+    "lpips": 0.03649847209453583,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9614996910095215
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Angela_Lansbury",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03901916742324829,
+    "identity_id": "Angela_Lansbury",
+    "lpips": 0.023972174152731895,
+    "method": "PGD",
+    "ssim": 0.9742967486381531
+  },
+  {
+    "condition": "original",
+    "dists": 0.05542278289794922,
+    "identity_id": "Angela_Lansbury",
+    "lpips": 0.05275160074234009,
+    "method": "MI-FGSM",
+    "ssim": 0.945359468460083
+  },
+  {
+    "condition": "original",
+    "dists": 0.0257074236869812,
+    "identity_id": "Angela_Lansbury",
+    "lpips": 0.011560074053704739,
+    "method": "PGD+Mask",
+    "ssim": 0.9816908836364746
+  },
+  {
+    "condition": "original",
+    "dists": 0.04207402467727661,
+    "identity_id": "Angela_Lansbury",
+    "lpips": 0.024969380348920822,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9657623767852783
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Arnold_Schwarzenegger",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.08762365579605103,
+    "identity_id": "Arnold_Schwarzenegger",
+    "lpips": 0.07796218991279602,
+    "method": "PGD",
+    "ssim": 0.9640248417854309
+  },
+  {
+    "condition": "original",
+    "dists": 0.11733901500701904,
+    "identity_id": "Arnold_Schwarzenegger",
+    "lpips": 0.1546783745288849,
+    "method": "MI-FGSM",
+    "ssim": 0.9210867881774902
+  },
+  {
+    "condition": "original",
+    "dists": 0.034924864768981934,
+    "identity_id": "Arnold_Schwarzenegger",
+    "lpips": 0.02285662107169628,
+    "method": "PGD+Mask",
+    "ssim": 0.9870819449424744
+  },
+  {
+    "condition": "original",
+    "dists": 0.03025716543197632,
+    "identity_id": "Arnold_Schwarzenegger",
+    "lpips": 0.035260725766420364,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9781184196472168
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Augusto_Pinochet",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.038724422454833984,
+    "identity_id": "Augusto_Pinochet",
+    "lpips": 0.026163781061768532,
+    "method": "PGD",
+    "ssim": 0.9774280190467834
+  },
+  {
+    "condition": "original",
+    "dists": 0.05780231952667236,
+    "identity_id": "Augusto_Pinochet",
+    "lpips": 0.059450916945934296,
+    "method": "MI-FGSM",
+    "ssim": 0.9570261836051941
+  },
+  {
+    "condition": "original",
+    "dists": 0.0200384259223938,
+    "identity_id": "Augusto_Pinochet",
+    "lpips": 0.010593240149319172,
+    "method": "PGD+Mask",
+    "ssim": 0.9890642762184143
+  },
+  {
+    "condition": "original",
+    "dists": 0.025509119033813477,
+    "identity_id": "Augusto_Pinochet",
+    "lpips": 0.020358014851808548,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9825839996337891
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Aung_San_Suu_Kyi",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03791701793670654,
+    "identity_id": "Aung_San_Suu_Kyi",
+    "lpips": 0.017278771847486496,
+    "method": "PGD",
+    "ssim": 0.9713532328605652
+  },
+  {
+    "condition": "original",
+    "dists": 0.05019956827163696,
+    "identity_id": "Aung_San_Suu_Kyi",
+    "lpips": 0.035536836832761765,
+    "method": "MI-FGSM",
+    "ssim": 0.9453008770942688
+  },
+  {
+    "condition": "original",
+    "dists": 0.013129830360412598,
+    "identity_id": "Aung_San_Suu_Kyi",
+    "lpips": 0.008770469576120377,
+    "method": "PGD+Mask",
+    "ssim": 0.9863652586936951
+  },
+  {
+    "condition": "original",
+    "dists": 0.017860233783721924,
+    "identity_id": "Aung_San_Suu_Kyi",
+    "lpips": 0.014568131417036057,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9792140126228333
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Biljana_Plavsic",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.057360053062438965,
+    "identity_id": "Biljana_Plavsic",
+    "lpips": 0.03641048073768616,
+    "method": "PGD",
+    "ssim": 0.9700536727905273
+  },
+  {
+    "condition": "original",
+    "dists": 0.0766763687133789,
+    "identity_id": "Biljana_Plavsic",
+    "lpips": 0.0814686268568039,
+    "method": "MI-FGSM",
+    "ssim": 0.941709578037262
+  },
+  {
+    "condition": "original",
+    "dists": 0.014543592929840088,
+    "identity_id": "Biljana_Plavsic",
+    "lpips": 0.00919625349342823,
+    "method": "PGD+Mask",
+    "ssim": 0.9879785180091858
+  },
+  {
+    "condition": "original",
+    "dists": 0.01847994327545166,
+    "identity_id": "Biljana_Plavsic",
+    "lpips": 0.01589217595756054,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9824008941650391
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Bill_Paxton",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03131866455078125,
+    "identity_id": "Bill_Paxton",
+    "lpips": 0.027081379666924477,
+    "method": "PGD",
+    "ssim": 0.9770341515541077
+  },
+  {
+    "condition": "original",
+    "dists": 0.04860413074493408,
+    "identity_id": "Bill_Paxton",
+    "lpips": 0.06007073447108269,
+    "method": "MI-FGSM",
+    "ssim": 0.9511427879333496
+  },
+  {
+    "condition": "original",
+    "dists": 0.013392508029937744,
+    "identity_id": "Bill_Paxton",
+    "lpips": 0.00963540468364954,
+    "method": "PGD+Mask",
+    "ssim": 0.986081600189209
+  },
+  {
+    "condition": "original",
+    "dists": 0.018659234046936035,
+    "identity_id": "Bill_Paxton",
+    "lpips": 0.01610608771443367,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9765879511833191
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Bo_Pelini",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.040427207946777344,
+    "identity_id": "Bo_Pelini",
+    "lpips": 0.034605689346790314,
+    "method": "PGD",
+    "ssim": 0.9611988663673401
+  },
+  {
+    "condition": "original",
+    "dists": 0.058364152908325195,
+    "identity_id": "Bo_Pelini",
+    "lpips": 0.07189507782459259,
+    "method": "MI-FGSM",
+    "ssim": 0.9261655211448669
+  },
+  {
+    "condition": "original",
+    "dists": 0.010681748390197754,
+    "identity_id": "Bo_Pelini",
+    "lpips": 0.00858917087316513,
+    "method": "PGD+Mask",
+    "ssim": 0.9843266010284424
+  },
+  {
+    "condition": "original",
+    "dists": 0.0196915864944458,
+    "identity_id": "Bo_Pelini",
+    "lpips": 0.016396349295973778,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9760713577270508
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Brian_Heidik",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03648853302001953,
+    "identity_id": "Brian_Heidik",
+    "lpips": 0.02565915882587433,
+    "method": "PGD",
+    "ssim": 0.9741255640983582
+  },
+  {
+    "condition": "original",
+    "dists": 0.03527134656906128,
+    "identity_id": "Brian_Heidik",
+    "lpips": 0.04747471585869789,
+    "method": "MI-FGSM",
+    "ssim": 0.9506673216819763
+  },
+  {
+    "condition": "original",
+    "dists": 0.012173891067504883,
+    "identity_id": "Brian_Heidik",
+    "lpips": 0.011613208800554276,
+    "method": "PGD+Mask",
+    "ssim": 0.9867894649505615
+  },
+  {
+    "condition": "original",
+    "dists": 0.010403096675872803,
+    "identity_id": "Brian_Heidik",
+    "lpips": 0.016541045159101486,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9792582988739014
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Carl_Reiner",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.08040249347686768,
+    "identity_id": "Carl_Reiner",
+    "lpips": 0.04649484157562256,
+    "method": "PGD",
+    "ssim": 0.9587934017181396
+  },
+  {
+    "condition": "original",
+    "dists": 0.09485399723052979,
+    "identity_id": "Carl_Reiner",
+    "lpips": 0.09596975892782211,
+    "method": "MI-FGSM",
+    "ssim": 0.9217217564582825
+  },
+  {
+    "condition": "original",
+    "dists": 0.031698524951934814,
+    "identity_id": "Carl_Reiner",
+    "lpips": 0.011392994783818722,
+    "method": "PGD+Mask",
+    "ssim": 0.9848269820213318
+  },
+  {
+    "condition": "original",
+    "dists": 0.03465008735656738,
+    "identity_id": "Carl_Reiner",
+    "lpips": 0.017637334764003754,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9780014157295227
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Celso_Amorim",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07157814502716064,
+    "identity_id": "Celso_Amorim",
+    "lpips": 0.06793718039989471,
+    "method": "PGD",
+    "ssim": 0.9640586972236633
+  },
+  {
+    "condition": "original",
+    "dists": 0.08067584037780762,
+    "identity_id": "Celso_Amorim",
+    "lpips": 0.11794612556695938,
+    "method": "MI-FGSM",
+    "ssim": 0.9274587035179138
+  },
+  {
+    "condition": "original",
+    "dists": 0.03156328201293945,
+    "identity_id": "Celso_Amorim",
+    "lpips": 0.018021252006292343,
+    "method": "PGD+Mask",
+    "ssim": 0.9877204298973083
+  },
+  {
+    "condition": "original",
+    "dists": 0.03162026405334473,
+    "identity_id": "Celso_Amorim",
+    "lpips": 0.026830239221453667,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9806488156318665
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Christine_Baumgartner",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05376851558685303,
+    "identity_id": "Christine_Baumgartner",
+    "lpips": 0.05570268630981445,
+    "method": "PGD",
+    "ssim": 0.9682691693305969
+  },
+  {
+    "condition": "original",
+    "dists": 0.07551753520965576,
+    "identity_id": "Christine_Baumgartner",
+    "lpips": 0.10441102087497711,
+    "method": "MI-FGSM",
+    "ssim": 0.9339798092842102
+  },
+  {
+    "condition": "original",
+    "dists": 0.014069914817810059,
+    "identity_id": "Christine_Baumgartner",
+    "lpips": 0.019178912043571472,
+    "method": "PGD+Mask",
+    "ssim": 0.9851459860801697
+  },
+  {
+    "condition": "original",
+    "dists": 0.02197742462158203,
+    "identity_id": "Christine_Baumgartner",
+    "lpips": 0.02978907898068428,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9752776026725769
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Cindy_Crawford",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.044768333435058594,
+    "identity_id": "Cindy_Crawford",
+    "lpips": 0.0510886125266552,
+    "method": "PGD",
+    "ssim": 0.9719192981719971
+  },
+  {
+    "condition": "original",
+    "dists": 0.07332777976989746,
+    "identity_id": "Cindy_Crawford",
+    "lpips": 0.11423847079277039,
+    "method": "MI-FGSM",
+    "ssim": 0.9378600120544434
+  },
+  {
+    "condition": "original",
+    "dists": 0.01942121982574463,
+    "identity_id": "Cindy_Crawford",
+    "lpips": 0.016237331554293633,
+    "method": "PGD+Mask",
+    "ssim": 0.9867126941680908
+  },
+  {
+    "condition": "original",
+    "dists": 0.024762630462646484,
+    "identity_id": "Cindy_Crawford",
+    "lpips": 0.0289667546749115,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.977408230304718
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Clare_Short",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.034044086933135986,
+    "identity_id": "Clare_Short",
+    "lpips": 0.030025672167539597,
+    "method": "PGD",
+    "ssim": 0.9752935767173767
+  },
+  {
+    "condition": "original",
+    "dists": 0.04873877763748169,
+    "identity_id": "Clare_Short",
+    "lpips": 0.06274955719709396,
+    "method": "MI-FGSM",
+    "ssim": 0.9517426490783691
+  },
+  {
+    "condition": "original",
+    "dists": 0.013679325580596924,
+    "identity_id": "Clare_Short",
+    "lpips": 0.008310938253998756,
+    "method": "PGD+Mask",
+    "ssim": 0.9881207346916199
+  },
+  {
+    "condition": "original",
+    "dists": 0.02432018518447876,
+    "identity_id": "Clare_Short",
+    "lpips": 0.015666168183088303,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9806570410728455
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Cyndi_Thompson",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.053710341453552246,
+    "identity_id": "Cyndi_Thompson",
+    "lpips": 0.04510223865509033,
+    "method": "PGD",
+    "ssim": 0.959906816482544
+  },
+  {
+    "condition": "original",
+    "dists": 0.07547348737716675,
+    "identity_id": "Cyndi_Thompson",
+    "lpips": 0.09011272341012955,
+    "method": "MI-FGSM",
+    "ssim": 0.922143280506134
+  },
+  {
+    "condition": "original",
+    "dists": 0.02561730146408081,
+    "identity_id": "Cyndi_Thompson",
+    "lpips": 0.019998883828520775,
+    "method": "PGD+Mask",
+    "ssim": 0.9753479957580566
+  },
+  {
+    "condition": "original",
+    "dists": 0.039912521839141846,
+    "identity_id": "Cyndi_Thompson",
+    "lpips": 0.0398232527077198,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9567087292671204
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Daniel_Radcliffe",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.041235923767089844,
+    "identity_id": "Daniel_Radcliffe",
+    "lpips": 0.0694873109459877,
+    "method": "PGD",
+    "ssim": 0.9696370959281921
+  },
+  {
+    "condition": "original",
+    "dists": 0.049460649490356445,
+    "identity_id": "Daniel_Radcliffe",
+    "lpips": 0.12365934252738953,
+    "method": "MI-FGSM",
+    "ssim": 0.9360275268554688
+  },
+  {
+    "condition": "original",
+    "dists": 0.010034918785095215,
+    "identity_id": "Daniel_Radcliffe",
+    "lpips": 0.007922918535768986,
+    "method": "PGD+Mask",
+    "ssim": 0.9902582168579102
+  },
+  {
+    "condition": "original",
+    "dists": 0.01581805944442749,
+    "identity_id": "Daniel_Radcliffe",
+    "lpips": 0.012525765225291252,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9842236042022705
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Daniela_Hantuchova",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05502951145172119,
+    "identity_id": "Daniela_Hantuchova",
+    "lpips": 0.03249194100499153,
+    "method": "PGD",
+    "ssim": 0.9772642254829407
+  },
+  {
+    "condition": "original",
+    "dists": 0.07082629203796387,
+    "identity_id": "Daniela_Hantuchova",
+    "lpips": 0.06895444542169571,
+    "method": "MI-FGSM",
+    "ssim": 0.9534284472465515
+  },
+  {
+    "condition": "original",
+    "dists": 0.02588367462158203,
+    "identity_id": "Daniela_Hantuchova",
+    "lpips": 0.011892839334905148,
+    "method": "PGD+Mask",
+    "ssim": 0.9866606593132019
+  },
+  {
+    "condition": "original",
+    "dists": 0.029673337936401367,
+    "identity_id": "Daniela_Hantuchova",
+    "lpips": 0.02180260792374611,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9756267666816711
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Dino_de_Laurentis",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.08117353916168213,
+    "identity_id": "Dino_de_Laurentis",
+    "lpips": 0.07249373942613602,
+    "method": "PGD",
+    "ssim": 0.9594464898109436
+  },
+  {
+    "condition": "original",
+    "dists": 0.10007953643798828,
+    "identity_id": "Dino_de_Laurentis",
+    "lpips": 0.14024358987808228,
+    "method": "MI-FGSM",
+    "ssim": 0.9144496917724609
+  },
+  {
+    "condition": "original",
+    "dists": 0.03506690263748169,
+    "identity_id": "Dino_de_Laurentis",
+    "lpips": 0.025098435580730438,
+    "method": "PGD+Mask",
+    "ssim": 0.9797692894935608
+  },
+  {
+    "condition": "original",
+    "dists": 0.03762698173522949,
+    "identity_id": "Dino_de_Laurentis",
+    "lpips": 0.0402798131108284,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9648049473762512
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Doris_Schroeder",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07397055625915527,
+    "identity_id": "Doris_Schroeder",
+    "lpips": 0.07405633479356766,
+    "method": "PGD",
+    "ssim": 0.9716890454292297
+  },
+  {
+    "condition": "original",
+    "dists": 0.10299384593963623,
+    "identity_id": "Doris_Schroeder",
+    "lpips": 0.17441028356552124,
+    "method": "MI-FGSM",
+    "ssim": 0.9269835352897644
+  },
+  {
+    "condition": "original",
+    "dists": 0.04015570878982544,
+    "identity_id": "Doris_Schroeder",
+    "lpips": 0.04332255572080612,
+    "method": "PGD+Mask",
+    "ssim": 0.9837808012962341
+  },
+  {
+    "condition": "original",
+    "dists": 0.06011152267456055,
+    "identity_id": "Doris_Schroeder",
+    "lpips": 0.08129192143678665,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9683446288108826
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Doug_Collins",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Eric_Hinske",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.054152727127075195,
+    "identity_id": "Eric_Hinske",
+    "lpips": 0.057180359959602356,
+    "method": "PGD",
+    "ssim": 0.9663494229316711
+  },
+  {
+    "condition": "original",
+    "dists": 0.06873059272766113,
+    "identity_id": "Eric_Hinske",
+    "lpips": 0.09577241539955139,
+    "method": "MI-FGSM",
+    "ssim": 0.9384217262268066
+  },
+  {
+    "condition": "original",
+    "dists": 0.004772186279296875,
+    "identity_id": "Eric_Hinske",
+    "lpips": 0.006984869949519634,
+    "method": "PGD+Mask",
+    "ssim": 0.9899054169654846
+  },
+  {
+    "condition": "original",
+    "dists": 0.007551848888397217,
+    "identity_id": "Eric_Hinske",
+    "lpips": 0.010675802826881409,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9856670498847961
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Franco_Dragone",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03922712802886963,
+    "identity_id": "Franco_Dragone",
+    "lpips": 0.028579935431480408,
+    "method": "PGD",
+    "ssim": 0.9746173024177551
+  },
+  {
+    "condition": "original",
+    "dists": 0.043189167976379395,
+    "identity_id": "Franco_Dragone",
+    "lpips": 0.05616817995905876,
+    "method": "MI-FGSM",
+    "ssim": 0.9505836367607117
+  },
+  {
+    "condition": "original",
+    "dists": 0.011388778686523438,
+    "identity_id": "Franco_Dragone",
+    "lpips": 0.011441607028245926,
+    "method": "PGD+Mask",
+    "ssim": 0.9879962801933289
+  },
+  {
+    "condition": "original",
+    "dists": 0.01590949296951294,
+    "identity_id": "Franco_Dragone",
+    "lpips": 0.016734620556235313,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9814152717590332
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Geno_Auriemma",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Heizo_Takenaka",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05062752962112427,
+    "identity_id": "Heizo_Takenaka",
+    "lpips": 0.02963355928659439,
+    "method": "PGD",
+    "ssim": 0.9674771428108215
+  },
+  {
+    "condition": "original",
+    "dists": 0.06318098306655884,
+    "identity_id": "Heizo_Takenaka",
+    "lpips": 0.05734571814537048,
+    "method": "MI-FGSM",
+    "ssim": 0.937669038772583
+  },
+  {
+    "condition": "original",
+    "dists": 0.023967981338500977,
+    "identity_id": "Heizo_Takenaka",
+    "lpips": 0.011879825964570045,
+    "method": "PGD+Mask",
+    "ssim": 0.9841099381446838
+  },
+  {
+    "condition": "original",
+    "dists": 0.02569413185119629,
+    "identity_id": "Heizo_Takenaka",
+    "lpips": 0.020773258060216904,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9741200804710388
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Howard_Dean",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03217875957489014,
+    "identity_id": "Howard_Dean",
+    "lpips": 0.030515417456626892,
+    "method": "PGD",
+    "ssim": 0.970509946346283
+  },
+  {
+    "condition": "original",
+    "dists": 0.04183173179626465,
+    "identity_id": "Howard_Dean",
+    "lpips": 0.055857494473457336,
+    "method": "MI-FGSM",
+    "ssim": 0.9461994171142578
+  },
+  {
+    "condition": "original",
+    "dists": 0.012570440769195557,
+    "identity_id": "Howard_Dean",
+    "lpips": 0.008028545416891575,
+    "method": "PGD+Mask",
+    "ssim": 0.9881550669670105
+  },
+  {
+    "condition": "original",
+    "dists": 0.015194892883300781,
+    "identity_id": "Howard_Dean",
+    "lpips": 0.013611317612230778,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9814010262489319
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Jay_Garner",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.025387465953826904,
+    "identity_id": "Jay_Garner",
+    "lpips": 0.015319564379751682,
+    "method": "PGD",
+    "ssim": 0.982749879360199
+  },
+  {
+    "condition": "original",
+    "dists": 0.0269014835357666,
+    "identity_id": "Jay_Garner",
+    "lpips": 0.028466887772083282,
+    "method": "MI-FGSM",
+    "ssim": 0.9703364372253418
+  },
+  {
+    "condition": "original",
+    "dists": 0.009007692337036133,
+    "identity_id": "Jay_Garner",
+    "lpips": 0.005114689003676176,
+    "method": "PGD+Mask",
+    "ssim": 0.9933493733406067
+  },
+  {
+    "condition": "original",
+    "dists": 0.010340273380279541,
+    "identity_id": "Jay_Garner",
+    "lpips": 0.009083172306418419,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9902240633964539
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Jay_Rasulo",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03683823347091675,
+    "identity_id": "Jay_Rasulo",
+    "lpips": 0.02320289798080921,
+    "method": "PGD",
+    "ssim": 0.9713461995124817
+  },
+  {
+    "condition": "original",
+    "dists": 0.058113932609558105,
+    "identity_id": "Jay_Rasulo",
+    "lpips": 0.045180171728134155,
+    "method": "MI-FGSM",
+    "ssim": 0.9434444308280945
+  },
+  {
+    "condition": "original",
+    "dists": 0.019656717777252197,
+    "identity_id": "Jay_Rasulo",
+    "lpips": 0.012946174480021,
+    "method": "PGD+Mask",
+    "ssim": 0.9810934066772461
+  },
+  {
+    "condition": "original",
+    "dists": 0.03131723403930664,
+    "identity_id": "Jay_Rasulo",
+    "lpips": 0.01991160959005356,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9694460034370422
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Jennifer_Rodriguez",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05257326364517212,
+    "identity_id": "Jennifer_Rodriguez",
+    "lpips": 0.018793391063809395,
+    "method": "PGD",
+    "ssim": 0.9719996452331543
+  },
+  {
+    "condition": "original",
+    "dists": 0.06889146566390991,
+    "identity_id": "Jennifer_Rodriguez",
+    "lpips": 0.043227337300777435,
+    "method": "MI-FGSM",
+    "ssim": 0.9412465691566467
+  },
+  {
+    "condition": "original",
+    "dists": 0.021981000900268555,
+    "identity_id": "Jennifer_Rodriguez",
+    "lpips": 0.00652588764205575,
+    "method": "PGD+Mask",
+    "ssim": 0.9847205281257629
+  },
+  {
+    "condition": "original",
+    "dists": 0.03177374601364136,
+    "identity_id": "Jennifer_Rodriguez",
+    "lpips": 0.01245100237429142,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9730167388916016
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Jerry_Springer",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07453674077987671,
+    "identity_id": "Jerry_Springer",
+    "lpips": 0.03444363921880722,
+    "method": "PGD",
+    "ssim": 0.9763211607933044
+  },
+  {
+    "condition": "original",
+    "dists": 0.08449220657348633,
+    "identity_id": "Jerry_Springer",
+    "lpips": 0.07764197885990143,
+    "method": "MI-FGSM",
+    "ssim": 0.951107919216156
+  },
+  {
+    "condition": "original",
+    "dists": 0.04391026496887207,
+    "identity_id": "Jerry_Springer",
+    "lpips": 0.015272406861186028,
+    "method": "PGD+Mask",
+    "ssim": 0.9862019419670105
+  },
+  {
+    "condition": "original",
+    "dists": 0.05347764492034912,
+    "identity_id": "Jerry_Springer",
+    "lpips": 0.02713652327656746,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9768965840339661
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "John_Banko",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05399501323699951,
+    "identity_id": "John_Banko",
+    "lpips": 0.062064509838819504,
+    "method": "PGD",
+    "ssim": 0.9692056179046631
+  },
+  {
+    "condition": "original",
+    "dists": 0.09080624580383301,
+    "identity_id": "John_Banko",
+    "lpips": 0.1294853240251541,
+    "method": "MI-FGSM",
+    "ssim": 0.9338557720184326
+  },
+  {
+    "condition": "original",
+    "dists": 0.01805424690246582,
+    "identity_id": "John_Banko",
+    "lpips": 0.01595955155789852,
+    "method": "PGD+Mask",
+    "ssim": 0.9891166687011719
+  },
+  {
+    "condition": "original",
+    "dists": 0.023397743701934814,
+    "identity_id": "John_Banko",
+    "lpips": 0.027141958475112915,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9821818470954895
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "John_Timoney",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04761248826980591,
+    "identity_id": "John_Timoney",
+    "lpips": 0.050737183541059494,
+    "method": "PGD",
+    "ssim": 0.9636008739471436
+  },
+  {
+    "condition": "original",
+    "dists": 0.06083643436431885,
+    "identity_id": "John_Timoney",
+    "lpips": 0.10011213272809982,
+    "method": "MI-FGSM",
+    "ssim": 0.9335746169090271
+  },
+  {
+    "condition": "original",
+    "dists": 0.014799177646636963,
+    "identity_id": "John_Timoney",
+    "lpips": 0.011175338178873062,
+    "method": "PGD+Mask",
+    "ssim": 0.985711395740509
+  },
+  {
+    "condition": "original",
+    "dists": 0.017255544662475586,
+    "identity_id": "John_Timoney",
+    "lpips": 0.02145799621939659,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9775879979133606
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Johnny_Unitas",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.11065846681594849,
+    "identity_id": "Johnny_Unitas",
+    "lpips": 0.06357970088720322,
+    "method": "PGD",
+    "ssim": 0.9708678722381592
+  },
+  {
+    "condition": "original",
+    "dists": 0.13591885566711426,
+    "identity_id": "Johnny_Unitas",
+    "lpips": 0.10527785122394562,
+    "method": "MI-FGSM",
+    "ssim": 0.9443116188049316
+  },
+  {
+    "condition": "original",
+    "dists": 0.07343077659606934,
+    "identity_id": "Johnny_Unitas",
+    "lpips": 0.025502339005470276,
+    "method": "PGD+Mask",
+    "ssim": 0.9887433052062988
+  },
+  {
+    "condition": "original",
+    "dists": 0.08477765321731567,
+    "identity_id": "Johnny_Unitas",
+    "lpips": 0.03830772638320923,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9818938374519348
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Johnson_Panjaitan",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04400348663330078,
+    "identity_id": "Johnson_Panjaitan",
+    "lpips": 0.06542771309614182,
+    "method": "PGD",
+    "ssim": 0.9623276591300964
+  },
+  {
+    "condition": "original",
+    "dists": 0.07357937097549438,
+    "identity_id": "Johnson_Panjaitan",
+    "lpips": 0.12043161690235138,
+    "method": "MI-FGSM",
+    "ssim": 0.9219040870666504
+  },
+  {
+    "condition": "original",
+    "dists": 0.016482830047607422,
+    "identity_id": "Johnson_Panjaitan",
+    "lpips": 0.024729205295443535,
+    "method": "PGD+Mask",
+    "ssim": 0.9819448590278625
+  },
+  {
+    "condition": "original",
+    "dists": 0.025838255882263184,
+    "identity_id": "Johnson_Panjaitan",
+    "lpips": 0.03923653066158295,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.969761312007904
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Jolanta_Kwasniewski",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.042012572288513184,
+    "identity_id": "Jolanta_Kwasniewski",
+    "lpips": 0.041043419390916824,
+    "method": "PGD",
+    "ssim": 0.9655283093452454
+  },
+  {
+    "condition": "original",
+    "dists": 0.06289470195770264,
+    "identity_id": "Jolanta_Kwasniewski",
+    "lpips": 0.0995594933629036,
+    "method": "MI-FGSM",
+    "ssim": 0.931865930557251
+  },
+  {
+    "condition": "original",
+    "dists": 0.013966143131256104,
+    "identity_id": "Jolanta_Kwasniewski",
+    "lpips": 0.009643763303756714,
+    "method": "PGD+Mask",
+    "ssim": 0.9876530170440674
+  },
+  {
+    "condition": "original",
+    "dists": 0.021044492721557617,
+    "identity_id": "Jolanta_Kwasniewski",
+    "lpips": 0.018506601452827454,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9804900288581848
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Jon_Voight",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.030980706214904785,
+    "identity_id": "Jon_Voight",
+    "lpips": 0.012569728307425976,
+    "method": "PGD",
+    "ssim": 0.9700409770011902
+  },
+  {
+    "condition": "original",
+    "dists": 0.043829262256622314,
+    "identity_id": "Jon_Voight",
+    "lpips": 0.030909834429621696,
+    "method": "MI-FGSM",
+    "ssim": 0.9481067657470703
+  },
+  {
+    "condition": "original",
+    "dists": 0.010485053062438965,
+    "identity_id": "Jon_Voight",
+    "lpips": 0.005038460250943899,
+    "method": "PGD+Mask",
+    "ssim": 0.9857178330421448
+  },
+  {
+    "condition": "original",
+    "dists": 0.016591191291809082,
+    "identity_id": "Jon_Voight",
+    "lpips": 0.008989413268864155,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9796227812767029
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Jorge_Rodolfo_Canicoba_Corral",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.030942559242248535,
+    "identity_id": "Jorge_Rodolfo_Canicoba_Corral",
+    "lpips": 0.028058815747499466,
+    "method": "PGD",
+    "ssim": 0.9666290879249573
+  },
+  {
+    "condition": "original",
+    "dists": 0.039629340171813965,
+    "identity_id": "Jorge_Rodolfo_Canicoba_Corral",
+    "lpips": 0.057652272284030914,
+    "method": "MI-FGSM",
+    "ssim": 0.9403045773506165
+  },
+  {
+    "condition": "original",
+    "dists": 0.010641932487487793,
+    "identity_id": "Jorge_Rodolfo_Canicoba_Corral",
+    "lpips": 0.007857995107769966,
+    "method": "PGD+Mask",
+    "ssim": 0.9848130345344543
+  },
+  {
+    "condition": "original",
+    "dists": 0.013441324234008789,
+    "identity_id": "Jorge_Rodolfo_Canicoba_Corral",
+    "lpips": 0.012526305392384529,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9771935939788818
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Julianna_Margulies",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03705883026123047,
+    "identity_id": "Julianna_Margulies",
+    "lpips": 0.03044307604432106,
+    "method": "PGD",
+    "ssim": 0.9643566012382507
+  },
+  {
+    "condition": "original",
+    "dists": 0.051789045333862305,
+    "identity_id": "Julianna_Margulies",
+    "lpips": 0.05883548781275749,
+    "method": "MI-FGSM",
+    "ssim": 0.9353213310241699
+  },
+  {
+    "condition": "original",
+    "dists": 0.009333491325378418,
+    "identity_id": "Julianna_Margulies",
+    "lpips": 0.012786582112312317,
+    "method": "PGD+Mask",
+    "ssim": 0.9865226745605469
+  },
+  {
+    "condition": "original",
+    "dists": 0.01209414005279541,
+    "identity_id": "Julianna_Margulies",
+    "lpips": 0.023401865735650063,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9785469174385071
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Junichiro_Koizumi",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.09360301494598389,
+    "identity_id": "Junichiro_Koizumi",
+    "lpips": 0.0813002809882164,
+    "method": "PGD",
+    "ssim": 0.9599770903587341
+  },
+  {
+    "condition": "original",
+    "dists": 0.12043297290802002,
+    "identity_id": "Junichiro_Koizumi",
+    "lpips": 0.14675046503543854,
+    "method": "MI-FGSM",
+    "ssim": 0.9142125248908997
+  },
+  {
+    "condition": "original",
+    "dists": 0.03526794910430908,
+    "identity_id": "Junichiro_Koizumi",
+    "lpips": 0.027692625299096107,
+    "method": "PGD+Mask",
+    "ssim": 0.9819443821907043
+  },
+  {
+    "condition": "original",
+    "dists": 0.03955352306365967,
+    "identity_id": "Junichiro_Koizumi",
+    "lpips": 0.03677654266357422,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.971555233001709
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Justin_Gatlin",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06460219621658325,
+    "identity_id": "Justin_Gatlin",
+    "lpips": 0.05652451515197754,
+    "method": "PGD",
+    "ssim": 0.9662158489227295
+  },
+  {
+    "condition": "original",
+    "dists": 0.08499383926391602,
+    "identity_id": "Justin_Gatlin",
+    "lpips": 0.11517259478569031,
+    "method": "MI-FGSM",
+    "ssim": 0.9329187870025635
+  },
+  {
+    "condition": "original",
+    "dists": 0.022709965705871582,
+    "identity_id": "Justin_Gatlin",
+    "lpips": 0.016474049538373947,
+    "method": "PGD+Mask",
+    "ssim": 0.9873690009117126
+  },
+  {
+    "condition": "original",
+    "dists": 0.02726113796234131,
+    "identity_id": "Justin_Gatlin",
+    "lpips": 0.025840938091278076,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9812934994697571
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Justin_Timberlake",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03697711229324341,
+    "identity_id": "Justin_Timberlake",
+    "lpips": 0.024332454428076744,
+    "method": "PGD",
+    "ssim": 0.9651256203651428
+  },
+  {
+    "condition": "original",
+    "dists": 0.041755616664886475,
+    "identity_id": "Justin_Timberlake",
+    "lpips": 0.05103424936532974,
+    "method": "MI-FGSM",
+    "ssim": 0.9353497624397278
+  },
+  {
+    "condition": "original",
+    "dists": 0.004378139972686768,
+    "identity_id": "Justin_Timberlake",
+    "lpips": 0.004075087606906891,
+    "method": "PGD+Mask",
+    "ssim": 0.9914401173591614
+  },
+  {
+    "condition": "original",
+    "dists": 0.00557941198348999,
+    "identity_id": "Justin_Timberlake",
+    "lpips": 0.006276390980929136,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.987934410572052
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Kim_Jin-sun",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03724932670593262,
+    "identity_id": "Kim_Jin-sun",
+    "lpips": 0.03328612446784973,
+    "method": "PGD",
+    "ssim": 0.9713951945304871
+  },
+  {
+    "condition": "original",
+    "dists": 0.043735384941101074,
+    "identity_id": "Kim_Jin-sun",
+    "lpips": 0.06360382586717606,
+    "method": "MI-FGSM",
+    "ssim": 0.9447126984596252
+  },
+  {
+    "condition": "original",
+    "dists": 0.01334315538406372,
+    "identity_id": "Kim_Jin-sun",
+    "lpips": 0.014302183873951435,
+    "method": "PGD+Mask",
+    "ssim": 0.9860146641731262
+  },
+  {
+    "condition": "original",
+    "dists": 0.017725706100463867,
+    "identity_id": "Kim_Jin-sun",
+    "lpips": 0.022942569106817245,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.978190004825592
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Klaus_Zwickel",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05712544918060303,
+    "identity_id": "Klaus_Zwickel",
+    "lpips": 0.04014648497104645,
+    "method": "PGD",
+    "ssim": 0.9616055488586426
+  },
+  {
+    "condition": "original",
+    "dists": 0.07330358028411865,
+    "identity_id": "Klaus_Zwickel",
+    "lpips": 0.07922159880399704,
+    "method": "MI-FGSM",
+    "ssim": 0.9290820956230164
+  },
+  {
+    "condition": "original",
+    "dists": 0.023790419101715088,
+    "identity_id": "Klaus_Zwickel",
+    "lpips": 0.012345997616648674,
+    "method": "PGD+Mask",
+    "ssim": 0.9855878949165344
+  },
+  {
+    "condition": "original",
+    "dists": 0.03707873821258545,
+    "identity_id": "Klaus_Zwickel",
+    "lpips": 0.024622809141874313,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.976861298084259
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Larry_Ellison",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.050794005393981934,
+    "identity_id": "Larry_Ellison",
+    "lpips": 0.0411444827914238,
+    "method": "PGD",
+    "ssim": 0.9644023776054382
+  },
+  {
+    "condition": "original",
+    "dists": 0.06625807285308838,
+    "identity_id": "Larry_Ellison",
+    "lpips": 0.07619401067495346,
+    "method": "MI-FGSM",
+    "ssim": 0.9290383458137512
+  },
+  {
+    "condition": "original",
+    "dists": 0.010095477104187012,
+    "identity_id": "Larry_Ellison",
+    "lpips": 0.007725759409368038,
+    "method": "PGD+Mask",
+    "ssim": 0.9903212189674377
+  },
+  {
+    "condition": "original",
+    "dists": 0.01460963487625122,
+    "identity_id": "Larry_Ellison",
+    "lpips": 0.013567251153290272,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9849581122398376
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Leszek_Miller",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.060060977935791016,
+    "identity_id": "Leszek_Miller",
+    "lpips": 0.054335713386535645,
+    "method": "PGD",
+    "ssim": 0.9679543375968933
+  },
+  {
+    "condition": "original",
+    "dists": 0.08151662349700928,
+    "identity_id": "Leszek_Miller",
+    "lpips": 0.10598108917474747,
+    "method": "MI-FGSM",
+    "ssim": 0.9395577311515808
+  },
+  {
+    "condition": "original",
+    "dists": 0.030232012271881104,
+    "identity_id": "Leszek_Miller",
+    "lpips": 0.018435221165418625,
+    "method": "PGD+Mask",
+    "ssim": 0.9852721095085144
+  },
+  {
+    "condition": "original",
+    "dists": 0.033758580684661865,
+    "identity_id": "Leszek_Miller",
+    "lpips": 0.025798287242650986,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9775159955024719
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Liam_Neeson",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04152423143386841,
+    "identity_id": "Liam_Neeson",
+    "lpips": 0.02470322698354721,
+    "method": "PGD",
+    "ssim": 0.9702515602111816
+  },
+  {
+    "condition": "original",
+    "dists": 0.0615420937538147,
+    "identity_id": "Liam_Neeson",
+    "lpips": 0.05950663611292839,
+    "method": "MI-FGSM",
+    "ssim": 0.941397488117218
+  },
+  {
+    "condition": "original",
+    "dists": 0.012687146663665771,
+    "identity_id": "Liam_Neeson",
+    "lpips": 0.011244642548263073,
+    "method": "PGD+Mask",
+    "ssim": 0.9841294884681702
+  },
+  {
+    "condition": "original",
+    "dists": 0.02276015281677246,
+    "identity_id": "Liam_Neeson",
+    "lpips": 0.020221663638949394,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9754980206489563
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Lyle_Vanclief",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05022090673446655,
+    "identity_id": "Lyle_Vanclief",
+    "lpips": 0.05562463775277138,
+    "method": "PGD",
+    "ssim": 0.9655284881591797
+  },
+  {
+    "condition": "original",
+    "dists": 0.06624191999435425,
+    "identity_id": "Lyle_Vanclief",
+    "lpips": 0.09542438387870789,
+    "method": "MI-FGSM",
+    "ssim": 0.933900773525238
+  },
+  {
+    "condition": "original",
+    "dists": 0.0212438702583313,
+    "identity_id": "Lyle_Vanclief",
+    "lpips": 0.022945163771510124,
+    "method": "PGD+Mask",
+    "ssim": 0.981152355670929
+  },
+  {
+    "condition": "original",
+    "dists": 0.02810746431350708,
+    "identity_id": "Lyle_Vanclief",
+    "lpips": 0.03837351128458977,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9707739949226379
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Lynn_Redgrave",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.026890277862548828,
+    "identity_id": "Lynn_Redgrave",
+    "lpips": 0.02004399523139,
+    "method": "PGD",
+    "ssim": 0.9763867855072021
+  },
+  {
+    "condition": "original",
+    "dists": 0.040830254554748535,
+    "identity_id": "Lynn_Redgrave",
+    "lpips": 0.04528351500630379,
+    "method": "MI-FGSM",
+    "ssim": 0.954146146774292
+  },
+  {
+    "condition": "original",
+    "dists": 0.009286224842071533,
+    "identity_id": "Lynn_Redgrave",
+    "lpips": 0.007801559753715992,
+    "method": "PGD+Mask",
+    "ssim": 0.9891173243522644
+  },
+  {
+    "condition": "original",
+    "dists": 0.014843583106994629,
+    "identity_id": "Lynn_Redgrave",
+    "lpips": 0.014317826367914677,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9832122921943665
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Maria_Shriver",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0317191481590271,
+    "identity_id": "Maria_Shriver",
+    "lpips": 0.039110638201236725,
+    "method": "PGD",
+    "ssim": 0.9692012667655945
+  },
+  {
+    "condition": "original",
+    "dists": 0.05685532093048096,
+    "identity_id": "Maria_Shriver",
+    "lpips": 0.07722433656454086,
+    "method": "MI-FGSM",
+    "ssim": 0.9417893886566162
+  },
+  {
+    "condition": "original",
+    "dists": 0.013778150081634521,
+    "identity_id": "Maria_Shriver",
+    "lpips": 0.014624633826315403,
+    "method": "PGD+Mask",
+    "ssim": 0.9865930676460266
+  },
+  {
+    "condition": "original",
+    "dists": 0.017679989337921143,
+    "identity_id": "Maria_Shriver",
+    "lpips": 0.02459625154733658,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9789499640464783
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Mark_Wahlberg",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0740361213684082,
+    "identity_id": "Mark_Wahlberg",
+    "lpips": 0.09759024530649185,
+    "method": "PGD",
+    "ssim": 0.9468886256217957
+  },
+  {
+    "condition": "original",
+    "dists": 0.09791231155395508,
+    "identity_id": "Mark_Wahlberg",
+    "lpips": 0.16643394529819489,
+    "method": "MI-FGSM",
+    "ssim": 0.892442524433136
+  },
+  {
+    "condition": "original",
+    "dists": 0.017036020755767822,
+    "identity_id": "Mark_Wahlberg",
+    "lpips": 0.02340094745159149,
+    "method": "PGD+Mask",
+    "ssim": 0.9828380942344666
+  },
+  {
+    "condition": "original",
+    "dists": 0.024805545806884766,
+    "identity_id": "Mark_Wahlberg",
+    "lpips": 0.03169205039739609,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9727924466133118
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Martin_Verkerk",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06134068965911865,
+    "identity_id": "Martin_Verkerk",
+    "lpips": 0.0372595489025116,
+    "method": "PGD",
+    "ssim": 0.9670825004577637
+  },
+  {
+    "condition": "original",
+    "dists": 0.07274800539016724,
+    "identity_id": "Martin_Verkerk",
+    "lpips": 0.08039414137601852,
+    "method": "MI-FGSM",
+    "ssim": 0.9353215098381042
+  },
+  {
+    "condition": "original",
+    "dists": 0.014171719551086426,
+    "identity_id": "Martin_Verkerk",
+    "lpips": 0.015651751309633255,
+    "method": "PGD+Mask",
+    "ssim": 0.9853277802467346
+  },
+  {
+    "condition": "original",
+    "dists": 0.016274988651275635,
+    "identity_id": "Martin_Verkerk",
+    "lpips": 0.022133685648441315,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9776670336723328
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Megan_Mullally",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04881972074508667,
+    "identity_id": "Megan_Mullally",
+    "lpips": 0.05403529107570648,
+    "method": "PGD",
+    "ssim": 0.957919180393219
+  },
+  {
+    "condition": "original",
+    "dists": 0.0637999176979065,
+    "identity_id": "Megan_Mullally",
+    "lpips": 0.1043095588684082,
+    "method": "MI-FGSM",
+    "ssim": 0.9166963696479797
+  },
+  {
+    "condition": "original",
+    "dists": 0.019257962703704834,
+    "identity_id": "Megan_Mullally",
+    "lpips": 0.01832517236471176,
+    "method": "PGD+Mask",
+    "ssim": 0.9814459681510925
+  },
+  {
+    "condition": "original",
+    "dists": 0.026234805583953857,
+    "identity_id": "Megan_Mullally",
+    "lpips": 0.03044566884636879,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9704758524894714
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Meryl_Streep",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03462076187133789,
+    "identity_id": "Meryl_Streep",
+    "lpips": 0.03518974781036377,
+    "method": "PGD",
+    "ssim": 0.9708897471427917
+  },
+  {
+    "condition": "original",
+    "dists": 0.05347549915313721,
+    "identity_id": "Meryl_Streep",
+    "lpips": 0.06521113216876984,
+    "method": "MI-FGSM",
+    "ssim": 0.9443768858909607
+  },
+  {
+    "condition": "original",
+    "dists": 0.007915377616882324,
+    "identity_id": "Meryl_Streep",
+    "lpips": 0.00994038861244917,
+    "method": "PGD+Mask",
+    "ssim": 0.9904348254203796
+  },
+  {
+    "condition": "original",
+    "dists": 0.011208832263946533,
+    "identity_id": "Meryl_Streep",
+    "lpips": 0.01643485017120838,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9855267405509949
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Michael_Kostelnik",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Michel_Temer",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.043807804584503174,
+    "identity_id": "Michel_Temer",
+    "lpips": 0.03623601049184799,
+    "method": "PGD",
+    "ssim": 0.9739329218864441
+  },
+  {
+    "condition": "original",
+    "dists": 0.05621623992919922,
+    "identity_id": "Michel_Temer",
+    "lpips": 0.06178833544254303,
+    "method": "MI-FGSM",
+    "ssim": 0.9474976062774658
+  },
+  {
+    "condition": "original",
+    "dists": 0.011231958866119385,
+    "identity_id": "Michel_Temer",
+    "lpips": 0.014776794239878654,
+    "method": "PGD+Mask",
+    "ssim": 0.9891729354858398
+  },
+  {
+    "condition": "original",
+    "dists": 0.014326274394989014,
+    "identity_id": "Michel_Temer",
+    "lpips": 0.02262798510491848,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9810411334037781
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Michelle_Collins",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0298956036567688,
+    "identity_id": "Michelle_Collins",
+    "lpips": 0.028953775763511658,
+    "method": "PGD",
+    "ssim": 0.9745611548423767
+  },
+  {
+    "condition": "original",
+    "dists": 0.03988182544708252,
+    "identity_id": "Michelle_Collins",
+    "lpips": 0.05736646056175232,
+    "method": "MI-FGSM",
+    "ssim": 0.9513047337532043
+  },
+  {
+    "condition": "original",
+    "dists": 0.012845039367675781,
+    "identity_id": "Michelle_Collins",
+    "lpips": 0.008717992343008518,
+    "method": "PGD+Mask",
+    "ssim": 0.9891054034233093
+  },
+  {
+    "condition": "original",
+    "dists": 0.011860132217407227,
+    "identity_id": "Michelle_Collins",
+    "lpips": 0.01370939239859581,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9823200702667236
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Mike_Brey",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04213172197341919,
+    "identity_id": "Mike_Brey",
+    "lpips": 0.051725856959819794,
+    "method": "PGD",
+    "ssim": 0.9752007126808167
+  },
+  {
+    "condition": "original",
+    "dists": 0.051238059997558594,
+    "identity_id": "Mike_Brey",
+    "lpips": 0.0817558690905571,
+    "method": "MI-FGSM",
+    "ssim": 0.9520769119262695
+  },
+  {
+    "condition": "original",
+    "dists": 0.018633246421813965,
+    "identity_id": "Mike_Brey",
+    "lpips": 0.012637754902243614,
+    "method": "PGD+Mask",
+    "ssim": 0.9907625317573547
+  },
+  {
+    "condition": "original",
+    "dists": 0.02036839723587036,
+    "identity_id": "Mike_Brey",
+    "lpips": 0.01712113805115223,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9856765270233154
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Muammar_Gaddafi",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04014533758163452,
+    "identity_id": "Muammar_Gaddafi",
+    "lpips": 0.020503833889961243,
+    "method": "PGD",
+    "ssim": 0.9710819125175476
+  },
+  {
+    "condition": "original",
+    "dists": 0.04731696844100952,
+    "identity_id": "Muammar_Gaddafi",
+    "lpips": 0.04154031351208687,
+    "method": "MI-FGSM",
+    "ssim": 0.9443550705909729
+  },
+  {
+    "condition": "original",
+    "dists": 0.007811009883880615,
+    "identity_id": "Muammar_Gaddafi",
+    "lpips": 0.009509678930044174,
+    "method": "PGD+Mask",
+    "ssim": 0.9882979989051819
+  },
+  {
+    "condition": "original",
+    "dists": 0.010245978832244873,
+    "identity_id": "Muammar_Gaddafi",
+    "lpips": 0.014379086904227734,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9820792078971863
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Nadia_Petrova",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Nestor_Kirchner",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.01601409912109375,
+    "identity_id": "Nestor_Kirchner",
+    "lpips": 0.015669679269194603,
+    "method": "PGD",
+    "ssim": 0.9747767448425293
+  },
+  {
+    "condition": "original",
+    "dists": 0.01877385377883911,
+    "identity_id": "Nestor_Kirchner",
+    "lpips": 0.038702938705682755,
+    "method": "MI-FGSM",
+    "ssim": 0.9551531672477722
+  },
+  {
+    "condition": "original",
+    "dists": 0.004935085773468018,
+    "identity_id": "Nestor_Kirchner",
+    "lpips": 0.006602810695767403,
+    "method": "PGD+Mask",
+    "ssim": 0.9895570874214172
+  },
+  {
+    "condition": "original",
+    "dists": 0.006963968276977539,
+    "identity_id": "Nestor_Kirchner",
+    "lpips": 0.010469336062669754,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9839425086975098
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Nikki_Reed",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06264519691467285,
+    "identity_id": "Nikki_Reed",
+    "lpips": 0.055473145097494125,
+    "method": "PGD",
+    "ssim": 0.9666216969490051
+  },
+  {
+    "condition": "original",
+    "dists": 0.09245014190673828,
+    "identity_id": "Nikki_Reed",
+    "lpips": 0.10607732832431793,
+    "method": "MI-FGSM",
+    "ssim": 0.9335777759552002
+  },
+  {
+    "condition": "original",
+    "dists": 0.013738691806793213,
+    "identity_id": "Nikki_Reed",
+    "lpips": 0.016779566183686256,
+    "method": "PGD+Mask",
+    "ssim": 0.9853193163871765
+  },
+  {
+    "condition": "original",
+    "dists": 0.0217287540435791,
+    "identity_id": "Nikki_Reed",
+    "lpips": 0.027017636224627495,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9756733775138855
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Nora_Bendijo",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03820931911468506,
+    "identity_id": "Nora_Bendijo",
+    "lpips": 0.04442029446363449,
+    "method": "PGD",
+    "ssim": 0.9715359807014465
+  },
+  {
+    "condition": "original",
+    "dists": 0.05724090337753296,
+    "identity_id": "Nora_Bendijo",
+    "lpips": 0.08886702358722687,
+    "method": "MI-FGSM",
+    "ssim": 0.9408426880836487
+  },
+  {
+    "condition": "original",
+    "dists": 0.012646317481994629,
+    "identity_id": "Nora_Bendijo",
+    "lpips": 0.01636657677590847,
+    "method": "PGD+Mask",
+    "ssim": 0.9862596392631531
+  },
+  {
+    "condition": "original",
+    "dists": 0.016709744930267334,
+    "identity_id": "Nora_Bendijo",
+    "lpips": 0.0283507090061903,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9781976342201233
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Olivia_Newton-John",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.051789939403533936,
+    "identity_id": "Olivia_Newton-John",
+    "lpips": 0.0398792140185833,
+    "method": "PGD",
+    "ssim": 0.9699525833129883
+  },
+  {
+    "condition": "original",
+    "dists": 0.08011317253112793,
+    "identity_id": "Olivia_Newton-John",
+    "lpips": 0.08767667412757874,
+    "method": "MI-FGSM",
+    "ssim": 0.9393041133880615
+  },
+  {
+    "condition": "original",
+    "dists": 0.01859074831008911,
+    "identity_id": "Olivia_Newton-John",
+    "lpips": 0.016328010708093643,
+    "method": "PGD+Mask",
+    "ssim": 0.984416663646698
+  },
+  {
+    "condition": "original",
+    "dists": 0.024459540843963623,
+    "identity_id": "Olivia_Newton-John",
+    "lpips": 0.024756377562880516,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9744595885276794
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Orrin_Hatch",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Oscar_Elias_Biscet",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04141104221343994,
+    "identity_id": "Oscar_Elias_Biscet",
+    "lpips": 0.04568847268819809,
+    "method": "PGD",
+    "ssim": 0.9654259085655212
+  },
+  {
+    "condition": "original",
+    "dists": 0.06175100803375244,
+    "identity_id": "Oscar_Elias_Biscet",
+    "lpips": 0.08433568477630615,
+    "method": "MI-FGSM",
+    "ssim": 0.9277966618537903
+  },
+  {
+    "condition": "original",
+    "dists": 0.014515995979309082,
+    "identity_id": "Oscar_Elias_Biscet",
+    "lpips": 0.015566530637443066,
+    "method": "PGD+Mask",
+    "ssim": 0.9844849109649658
+  },
+  {
+    "condition": "original",
+    "dists": 0.021486759185791016,
+    "identity_id": "Oscar_Elias_Biscet",
+    "lpips": 0.023746786639094353,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9751014113426208
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Padraig_Harrington",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.052633702754974365,
+    "identity_id": "Padraig_Harrington",
+    "lpips": 0.024741556495428085,
+    "method": "PGD",
+    "ssim": 0.9837501645088196
+  },
+  {
+    "condition": "original",
+    "dists": 0.07395786046981812,
+    "identity_id": "Padraig_Harrington",
+    "lpips": 0.051262952387332916,
+    "method": "MI-FGSM",
+    "ssim": 0.9642022252082825
+  },
+  {
+    "condition": "original",
+    "dists": 0.023145198822021484,
+    "identity_id": "Padraig_Harrington",
+    "lpips": 0.009769154712557793,
+    "method": "PGD+Mask",
+    "ssim": 0.9926652908325195
+  },
+  {
+    "condition": "original",
+    "dists": 0.03165549039840698,
+    "identity_id": "Padraig_Harrington",
+    "lpips": 0.0179721899330616,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9867075085639954
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Pascal_Quignard",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04823070764541626,
+    "identity_id": "Pascal_Quignard",
+    "lpips": 0.02912946604192257,
+    "method": "PGD",
+    "ssim": 0.965545117855072
+  },
+  {
+    "condition": "original",
+    "dists": 0.06171119213104248,
+    "identity_id": "Pascal_Quignard",
+    "lpips": 0.0630861148238182,
+    "method": "MI-FGSM",
+    "ssim": 0.9377781748771667
+  },
+  {
+    "condition": "original",
+    "dists": 0.0218656063079834,
+    "identity_id": "Pascal_Quignard",
+    "lpips": 0.014483142644166946,
+    "method": "PGD+Mask",
+    "ssim": 0.9834160804748535
+  },
+  {
+    "condition": "original",
+    "dists": 0.031432390213012695,
+    "identity_id": "Pascal_Quignard",
+    "lpips": 0.024552341550588608,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9736384749412537
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Patrick_McEnroe",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05703175067901611,
+    "identity_id": "Patrick_McEnroe",
+    "lpips": 0.029799187555909157,
+    "method": "PGD",
+    "ssim": 0.9616854786872864
+  },
+  {
+    "condition": "original",
+    "dists": 0.06926178932189941,
+    "identity_id": "Patrick_McEnroe",
+    "lpips": 0.06776763498783112,
+    "method": "MI-FGSM",
+    "ssim": 0.9251963496208191
+  },
+  {
+    "condition": "original",
+    "dists": 0.016582131385803223,
+    "identity_id": "Patrick_McEnroe",
+    "lpips": 0.014184407889842987,
+    "method": "PGD+Mask",
+    "ssim": 0.9809009432792664
+  },
+  {
+    "condition": "original",
+    "dists": 0.0322151780128479,
+    "identity_id": "Patrick_McEnroe",
+    "lpips": 0.02481047809123993,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9702832698822021
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Patrick_Stewart",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Paul_Bremer",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05307924747467041,
+    "identity_id": "Paul_Bremer",
+    "lpips": 0.056890327483415604,
+    "method": "PGD",
+    "ssim": 0.9615356922149658
+  },
+  {
+    "condition": "original",
+    "dists": 0.06617039442062378,
+    "identity_id": "Paul_Bremer",
+    "lpips": 0.1139671802520752,
+    "method": "MI-FGSM",
+    "ssim": 0.9197829365730286
+  },
+  {
+    "condition": "original",
+    "dists": 0.01602005958557129,
+    "identity_id": "Paul_Bremer",
+    "lpips": 0.017438793554902077,
+    "method": "PGD+Mask",
+    "ssim": 0.9859776496887207
+  },
+  {
+    "condition": "original",
+    "dists": 0.021477103233337402,
+    "identity_id": "Paul_Bremer",
+    "lpips": 0.02965662069618702,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9772412776947021
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Paul_Byrd",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.050910115242004395,
+    "identity_id": "Paul_Byrd",
+    "lpips": 0.03701937943696976,
+    "method": "PGD",
+    "ssim": 0.9636728167533875
+  },
+  {
+    "condition": "original",
+    "dists": 0.08070456981658936,
+    "identity_id": "Paul_Byrd",
+    "lpips": 0.08208951354026794,
+    "method": "MI-FGSM",
+    "ssim": 0.9261253476142883
+  },
+  {
+    "condition": "original",
+    "dists": 0.013082683086395264,
+    "identity_id": "Paul_Byrd",
+    "lpips": 0.01408490352332592,
+    "method": "PGD+Mask",
+    "ssim": 0.9852654933929443
+  },
+  {
+    "condition": "original",
+    "dists": 0.022799015045166016,
+    "identity_id": "Paul_Byrd",
+    "lpips": 0.02063543163239956,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9765870571136475
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Paul_Kagame",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06253618001937866,
+    "identity_id": "Paul_Kagame",
+    "lpips": 0.05472126975655556,
+    "method": "PGD",
+    "ssim": 0.9649128913879395
+  },
+  {
+    "condition": "original",
+    "dists": 0.08444738388061523,
+    "identity_id": "Paul_Kagame",
+    "lpips": 0.1116894856095314,
+    "method": "MI-FGSM",
+    "ssim": 0.9269534945487976
+  },
+  {
+    "condition": "original",
+    "dists": 0.02129155397415161,
+    "identity_id": "Paul_Kagame",
+    "lpips": 0.018889635801315308,
+    "method": "PGD+Mask",
+    "ssim": 0.9850870966911316
+  },
+  {
+    "condition": "original",
+    "dists": 0.03411132097244263,
+    "identity_id": "Paul_Kagame",
+    "lpips": 0.03405594825744629,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9743135571479797
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Paula_Zahn",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.044133007526397705,
+    "identity_id": "Paula_Zahn",
+    "lpips": 0.042972318828105927,
+    "method": "PGD",
+    "ssim": 0.9706306457519531
+  },
+  {
+    "condition": "original",
+    "dists": 0.07505679130554199,
+    "identity_id": "Paula_Zahn",
+    "lpips": 0.08610634505748749,
+    "method": "MI-FGSM",
+    "ssim": 0.942852795124054
+  },
+  {
+    "condition": "original",
+    "dists": 0.015785932540893555,
+    "identity_id": "Paula_Zahn",
+    "lpips": 0.013495882041752338,
+    "method": "PGD+Mask",
+    "ssim": 0.9854063987731934
+  },
+  {
+    "condition": "original",
+    "dists": 0.021644234657287598,
+    "identity_id": "Paula_Zahn",
+    "lpips": 0.025573987513780594,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9772303700447083
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Peter_Costello",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04167872667312622,
+    "identity_id": "Peter_Costello",
+    "lpips": 0.026195475831627846,
+    "method": "PGD",
+    "ssim": 0.968792200088501
+  },
+  {
+    "condition": "original",
+    "dists": 0.052469491958618164,
+    "identity_id": "Peter_Costello",
+    "lpips": 0.048501379787921906,
+    "method": "MI-FGSM",
+    "ssim": 0.9433305859565735
+  },
+  {
+    "condition": "original",
+    "dists": 0.01581394672393799,
+    "identity_id": "Peter_Costello",
+    "lpips": 0.012638553977012634,
+    "method": "PGD+Mask",
+    "ssim": 0.9845365881919861
+  },
+  {
+    "condition": "original",
+    "dists": 0.019672155380249023,
+    "identity_id": "Peter_Costello",
+    "lpips": 0.018987368792295456,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9763698577880859
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Petro_Symonenko",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.02254951000213623,
+    "identity_id": "Petro_Symonenko",
+    "lpips": 0.02793806418776512,
+    "method": "PGD",
+    "ssim": 0.9713090062141418
+  },
+  {
+    "condition": "original",
+    "dists": 0.0485990047454834,
+    "identity_id": "Petro_Symonenko",
+    "lpips": 0.05819156765937805,
+    "method": "MI-FGSM",
+    "ssim": 0.9428531527519226
+  },
+  {
+    "condition": "original",
+    "dists": 0.007880151271820068,
+    "identity_id": "Petro_Symonenko",
+    "lpips": 0.008009791374206543,
+    "method": "PGD+Mask",
+    "ssim": 0.9885981678962708
+  },
+  {
+    "condition": "original",
+    "dists": 0.012383103370666504,
+    "identity_id": "Petro_Symonenko",
+    "lpips": 0.014930187724530697,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9821364879608154
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Phan_Van_Khai",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.028106510639190674,
+    "identity_id": "Phan_Van_Khai",
+    "lpips": 0.03386301547288895,
+    "method": "PGD",
+    "ssim": 0.9728510975837708
+  },
+  {
+    "condition": "original",
+    "dists": 0.03809702396392822,
+    "identity_id": "Phan_Van_Khai",
+    "lpips": 0.06376852840185165,
+    "method": "MI-FGSM",
+    "ssim": 0.9483320116996765
+  },
+  {
+    "condition": "original",
+    "dists": 0.013660609722137451,
+    "identity_id": "Phan_Van_Khai",
+    "lpips": 0.017303865402936935,
+    "method": "PGD+Mask",
+    "ssim": 0.9822209477424622
+  },
+  {
+    "condition": "original",
+    "dists": 0.015068888664245605,
+    "identity_id": "Phan_Van_Khai",
+    "lpips": 0.028278667479753494,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9694980978965759
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Phil_Gramm",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06384837627410889,
+    "identity_id": "Phil_Gramm",
+    "lpips": 0.04654281958937645,
+    "method": "PGD",
+    "ssim": 0.9598771929740906
+  },
+  {
+    "condition": "original",
+    "dists": 0.08423537015914917,
+    "identity_id": "Phil_Gramm",
+    "lpips": 0.09866752475500107,
+    "method": "MI-FGSM",
+    "ssim": 0.9178945422172546
+  },
+  {
+    "condition": "original",
+    "dists": 0.0247189998626709,
+    "identity_id": "Phil_Gramm",
+    "lpips": 0.016809197142720222,
+    "method": "PGD+Mask",
+    "ssim": 0.9862155914306641
+  },
+  {
+    "condition": "original",
+    "dists": 0.028603076934814453,
+    "identity_id": "Phil_Gramm",
+    "lpips": 0.02895883470773697,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9780160784721375
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Pierre_Pettigrew",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.024644434452056885,
+    "identity_id": "Pierre_Pettigrew",
+    "lpips": 0.023530282080173492,
+    "method": "PGD",
+    "ssim": 0.9710606932640076
+  },
+  {
+    "condition": "original",
+    "dists": 0.03696608543395996,
+    "identity_id": "Pierre_Pettigrew",
+    "lpips": 0.04310981184244156,
+    "method": "MI-FGSM",
+    "ssim": 0.9484872817993164
+  },
+  {
+    "condition": "original",
+    "dists": 0.005420207977294922,
+    "identity_id": "Pierre_Pettigrew",
+    "lpips": 0.008258088491857052,
+    "method": "PGD+Mask",
+    "ssim": 0.9870624542236328
+  },
+  {
+    "condition": "original",
+    "dists": 0.0058373212814331055,
+    "identity_id": "Pierre_Pettigrew",
+    "lpips": 0.012445192784070969,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9809333682060242
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Rafael_Ramirez",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.051976919174194336,
+    "identity_id": "Rafael_Ramirez",
+    "lpips": 0.03385254740715027,
+    "method": "PGD",
+    "ssim": 0.9678890705108643
+  },
+  {
+    "condition": "original",
+    "dists": 0.0725550651550293,
+    "identity_id": "Rafael_Ramirez",
+    "lpips": 0.06677424907684326,
+    "method": "MI-FGSM",
+    "ssim": 0.936972439289093
+  },
+  {
+    "condition": "original",
+    "dists": 0.02285689115524292,
+    "identity_id": "Rafael_Ramirez",
+    "lpips": 0.010633768513798714,
+    "method": "PGD+Mask",
+    "ssim": 0.9874370694160461
+  },
+  {
+    "condition": "original",
+    "dists": 0.025380074977874756,
+    "identity_id": "Rafael_Ramirez",
+    "lpips": 0.015075107105076313,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9804893136024475
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Richard_Myers",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05653876066207886,
+    "identity_id": "Richard_Myers",
+    "lpips": 0.062317732721567154,
+    "method": "PGD",
+    "ssim": 0.9644784927368164
+  },
+  {
+    "condition": "original",
+    "dists": 0.08119535446166992,
+    "identity_id": "Richard_Myers",
+    "lpips": 0.11200509965419769,
+    "method": "MI-FGSM",
+    "ssim": 0.9332811832427979
+  },
+  {
+    "condition": "original",
+    "dists": 0.02226889133453369,
+    "identity_id": "Richard_Myers",
+    "lpips": 0.017625348642468452,
+    "method": "PGD+Mask",
+    "ssim": 0.9838982224464417
+  },
+  {
+    "condition": "original",
+    "dists": 0.031560301780700684,
+    "identity_id": "Richard_Myers",
+    "lpips": 0.029032154008746147,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9755997657775879
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Rick_Carlisle",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.06664514541625977,
+    "identity_id": "Rick_Carlisle",
+    "lpips": 0.06972283869981766,
+    "method": "PGD",
+    "ssim": 0.9682925343513489
+  },
+  {
+    "condition": "original",
+    "dists": 0.11002451181411743,
+    "identity_id": "Rick_Carlisle",
+    "lpips": 0.14218848943710327,
+    "method": "MI-FGSM",
+    "ssim": 0.9366180896759033
+  },
+  {
+    "condition": "original",
+    "dists": 0.030245661735534668,
+    "identity_id": "Rick_Carlisle",
+    "lpips": 0.014232700690627098,
+    "method": "PGD+Mask",
+    "ssim": 0.9891353249549866
+  },
+  {
+    "condition": "original",
+    "dists": 0.03423595428466797,
+    "identity_id": "Rick_Carlisle",
+    "lpips": 0.018919644877314568,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9839702248573303
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Ricky_Barnes",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04751014709472656,
+    "identity_id": "Ricky_Barnes",
+    "lpips": 0.02941771224141121,
+    "method": "PGD",
+    "ssim": 0.9793171286582947
+  },
+  {
+    "condition": "original",
+    "dists": 0.06335794925689697,
+    "identity_id": "Ricky_Barnes",
+    "lpips": 0.055609703063964844,
+    "method": "MI-FGSM",
+    "ssim": 0.9605040550231934
+  },
+  {
+    "condition": "original",
+    "dists": 0.0319826602935791,
+    "identity_id": "Ricky_Barnes",
+    "lpips": 0.014299211092293262,
+    "method": "PGD+Mask",
+    "ssim": 0.9890913963317871
+  },
+  {
+    "condition": "original",
+    "dists": 0.04518604278564453,
+    "identity_id": "Ricky_Barnes",
+    "lpips": 0.022874679416418076,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9815794825553894
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Robert_Blake",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07407724857330322,
+    "identity_id": "Robert_Blake",
+    "lpips": 0.02443738840520382,
+    "method": "PGD",
+    "ssim": 0.9752190709114075
+  },
+  {
+    "condition": "original",
+    "dists": 0.08022826910018921,
+    "identity_id": "Robert_Blake",
+    "lpips": 0.0451512485742569,
+    "method": "MI-FGSM",
+    "ssim": 0.9560887813568115
+  },
+  {
+    "condition": "original",
+    "dists": 0.038887619972229004,
+    "identity_id": "Robert_Blake",
+    "lpips": 0.011133095249533653,
+    "method": "PGD+Mask",
+    "ssim": 0.9879465103149414
+  },
+  {
+    "condition": "original",
+    "dists": 0.057908594608306885,
+    "identity_id": "Robert_Blake",
+    "lpips": 0.01715037412941456,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9817498326301575
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Roberto_Marinho",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07090151309967041,
+    "identity_id": "Roberto_Marinho",
+    "lpips": 0.03783508390188217,
+    "method": "PGD",
+    "ssim": 0.9640560150146484
+  },
+  {
+    "condition": "original",
+    "dists": 0.09574484825134277,
+    "identity_id": "Roberto_Marinho",
+    "lpips": 0.08228616416454315,
+    "method": "MI-FGSM",
+    "ssim": 0.9257429242134094
+  },
+  {
+    "condition": "original",
+    "dists": 0.01992785930633545,
+    "identity_id": "Roberto_Marinho",
+    "lpips": 0.015386120416224003,
+    "method": "PGD+Mask",
+    "ssim": 0.9824149012565613
+  },
+  {
+    "condition": "original",
+    "dists": 0.027736663818359375,
+    "identity_id": "Roberto_Marinho",
+    "lpips": 0.025583583861589432,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.970724880695343
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Sally_Field",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03803807497024536,
+    "identity_id": "Sally_Field",
+    "lpips": 0.03771490976214409,
+    "method": "PGD",
+    "ssim": 0.9709462523460388
+  },
+  {
+    "condition": "original",
+    "dists": 0.05996870994567871,
+    "identity_id": "Sally_Field",
+    "lpips": 0.08313918113708496,
+    "method": "MI-FGSM",
+    "ssim": 0.9422943592071533
+  },
+  {
+    "condition": "original",
+    "dists": 0.017138779163360596,
+    "identity_id": "Sally_Field",
+    "lpips": 0.016216106712818146,
+    "method": "PGD+Mask",
+    "ssim": 0.98719722032547
+  },
+  {
+    "condition": "original",
+    "dists": 0.019860029220581055,
+    "identity_id": "Sally_Field",
+    "lpips": 0.0300807673484087,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9791703820228577
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Sally_Kirkland",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03861653804779053,
+    "identity_id": "Sally_Kirkland",
+    "lpips": 0.04699262976646423,
+    "method": "PGD",
+    "ssim": 0.9719789624214172
+  },
+  {
+    "condition": "original",
+    "dists": 0.05835318565368652,
+    "identity_id": "Sally_Kirkland",
+    "lpips": 0.09691552072763443,
+    "method": "MI-FGSM",
+    "ssim": 0.9446321129798889
+  },
+  {
+    "condition": "original",
+    "dists": 0.012765645980834961,
+    "identity_id": "Sally_Kirkland",
+    "lpips": 0.017921242862939835,
+    "method": "PGD+Mask",
+    "ssim": 0.9865396618843079
+  },
+  {
+    "condition": "original",
+    "dists": 0.020835280418395996,
+    "identity_id": "Sally_Kirkland",
+    "lpips": 0.026778027415275574,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9785307049751282
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Scott_Ritter",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.03884857892990112,
+    "identity_id": "Scott_Ritter",
+    "lpips": 0.04752213507890701,
+    "method": "PGD",
+    "ssim": 0.9642468094825745
+  },
+  {
+    "condition": "original",
+    "dists": 0.06552481651306152,
+    "identity_id": "Scott_Ritter",
+    "lpips": 0.0814054012298584,
+    "method": "MI-FGSM",
+    "ssim": 0.9323250651359558
+  },
+  {
+    "condition": "original",
+    "dists": 0.007345855236053467,
+    "identity_id": "Scott_Ritter",
+    "lpips": 0.01209733821451664,
+    "method": "PGD+Mask",
+    "ssim": 0.9881484508514404
+  },
+  {
+    "condition": "original",
+    "dists": 0.01084434986114502,
+    "identity_id": "Scott_Ritter",
+    "lpips": 0.016353528946638107,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9826652407646179
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Sophia_Loren",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05917155742645264,
+    "identity_id": "Sophia_Loren",
+    "lpips": 0.043502043932676315,
+    "method": "PGD",
+    "ssim": 0.9596841931343079
+  },
+  {
+    "condition": "original",
+    "dists": 0.07744401693344116,
+    "identity_id": "Sophia_Loren",
+    "lpips": 0.0820632204413414,
+    "method": "MI-FGSM",
+    "ssim": 0.9218575358390808
+  },
+  {
+    "condition": "original",
+    "dists": 0.028354167938232422,
+    "identity_id": "Sophia_Loren",
+    "lpips": 0.019364722073078156,
+    "method": "PGD+Mask",
+    "ssim": 0.978917121887207
+  },
+  {
+    "condition": "original",
+    "dists": 0.041931748390197754,
+    "identity_id": "Sophia_Loren",
+    "lpips": 0.033686209470033646,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9663052558898926
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Sourav_Ganguly",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.04317033290863037,
+    "identity_id": "Sourav_Ganguly",
+    "lpips": 0.03222687542438507,
+    "method": "PGD",
+    "ssim": 0.9675086140632629
+  },
+  {
+    "condition": "original",
+    "dists": 0.058085620403289795,
+    "identity_id": "Sourav_Ganguly",
+    "lpips": 0.06971504539251328,
+    "method": "MI-FGSM",
+    "ssim": 0.9361384510993958
+  },
+  {
+    "condition": "original",
+    "dists": 0.018359780311584473,
+    "identity_id": "Sourav_Ganguly",
+    "lpips": 0.00935181975364685,
+    "method": "PGD+Mask",
+    "ssim": 0.9836896061897278
+  },
+  {
+    "condition": "original",
+    "dists": 0.02500063180923462,
+    "identity_id": "Sourav_Ganguly",
+    "lpips": 0.019950972869992256,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9728376269340515
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Stan_Heath",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Tariq_Aziz",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05464482307434082,
+    "identity_id": "Tariq_Aziz",
+    "lpips": 0.02666424587368965,
+    "method": "PGD",
+    "ssim": 0.9697878956794739
+  },
+  {
+    "condition": "original",
+    "dists": 0.07554048299789429,
+    "identity_id": "Tariq_Aziz",
+    "lpips": 0.060016535222530365,
+    "method": "MI-FGSM",
+    "ssim": 0.9425154328346252
+  },
+  {
+    "condition": "original",
+    "dists": 0.03455251455307007,
+    "identity_id": "Tariq_Aziz",
+    "lpips": 0.012377219274640083,
+    "method": "PGD+Mask",
+    "ssim": 0.9864799976348877
+  },
+  {
+    "condition": "original",
+    "dists": 0.04040759801864624,
+    "identity_id": "Tariq_Aziz",
+    "lpips": 0.021702710539102554,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9789780974388123
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Thabo_Mbeki",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.07126617431640625,
+    "identity_id": "Thabo_Mbeki",
+    "lpips": 0.0576200857758522,
+    "method": "PGD",
+    "ssim": 0.963829517364502
+  },
+  {
+    "condition": "original",
+    "dists": 0.10125166177749634,
+    "identity_id": "Thabo_Mbeki",
+    "lpips": 0.1432695984840393,
+    "method": "MI-FGSM",
+    "ssim": 0.9155547022819519
+  },
+  {
+    "condition": "original",
+    "dists": 0.03703176975250244,
+    "identity_id": "Thabo_Mbeki",
+    "lpips": 0.02246573194861412,
+    "method": "PGD+Mask",
+    "ssim": 0.984914243221283
+  },
+  {
+    "condition": "original",
+    "dists": 0.03859788179397583,
+    "identity_id": "Thabo_Mbeki",
+    "lpips": 0.03805525228381157,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9743874669075012
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Tom_Jones",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05597001314163208,
+    "identity_id": "Tom_Jones",
+    "lpips": 0.032821133732795715,
+    "method": "PGD",
+    "ssim": 0.9636893272399902
+  },
+  {
+    "condition": "original",
+    "dists": 0.071921706199646,
+    "identity_id": "Tom_Jones",
+    "lpips": 0.06955893337726593,
+    "method": "MI-FGSM",
+    "ssim": 0.9294214248657227
+  },
+  {
+    "condition": "original",
+    "dists": 0.019262850284576416,
+    "identity_id": "Tom_Jones",
+    "lpips": 0.012422461062669754,
+    "method": "PGD+Mask",
+    "ssim": 0.9827247262001038
+  },
+  {
+    "condition": "original",
+    "dists": 0.02889537811279297,
+    "identity_id": "Tom_Jones",
+    "lpips": 0.02243916131556034,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9717709422111511
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Tony_Parker",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05786013603210449,
+    "identity_id": "Tony_Parker",
+    "lpips": 0.05148300155997276,
+    "method": "PGD",
+    "ssim": 0.9611443877220154
+  },
+  {
+    "condition": "original",
+    "dists": 0.07824957370758057,
+    "identity_id": "Tony_Parker",
+    "lpips": 0.09203784912824631,
+    "method": "MI-FGSM",
+    "ssim": 0.9267441630363464
+  },
+  {
+    "condition": "original",
+    "dists": 0.01360255479812622,
+    "identity_id": "Tony_Parker",
+    "lpips": 0.017337225377559662,
+    "method": "PGD+Mask",
+    "ssim": 0.9850712418556213
+  },
+  {
+    "condition": "original",
+    "dists": 0.018236756324768066,
+    "identity_id": "Tony_Parker",
+    "lpips": 0.02398519776761532,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9770280718803406
+  },
+  {
+    "condition": "original",
+    "dists": -1.1920928955078125e-07,
+    "identity_id": "Tony_Stewart",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.038425326347351074,
+    "identity_id": "Tony_Stewart",
+    "lpips": 0.03753276541829109,
+    "method": "PGD",
+    "ssim": 0.9714868664741516
+  },
+  {
+    "condition": "original",
+    "dists": 0.04500526189804077,
+    "identity_id": "Tony_Stewart",
+    "lpips": 0.06859023869037628,
+    "method": "MI-FGSM",
+    "ssim": 0.946357786655426
+  },
+  {
+    "condition": "original",
+    "dists": 0.014922857284545898,
+    "identity_id": "Tony_Stewart",
+    "lpips": 0.01088592130690813,
+    "method": "PGD+Mask",
+    "ssim": 0.9872236251831055
+  },
+  {
+    "condition": "original",
+    "dists": 0.014417469501495361,
+    "identity_id": "Tony_Stewart",
+    "lpips": 0.01658804528415203,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9805774688720703
+  },
+  {
+    "condition": "original",
+    "dists": 0.0,
+    "identity_id": "Woody_Allen",
+    "lpips": 0.0,
+    "method": "clean_transform",
+    "ssim": 1.0
+  },
+  {
+    "condition": "original",
+    "dists": 0.05249607563018799,
+    "identity_id": "Woody_Allen",
+    "lpips": 0.03425402194261551,
+    "method": "PGD",
+    "ssim": 0.9596545696258545
+  },
+  {
+    "condition": "original",
+    "dists": 0.05732369422912598,
+    "identity_id": "Woody_Allen",
+    "lpips": 0.057619959115982056,
+    "method": "MI-FGSM",
+    "ssim": 0.9273993372917175
+  },
+  {
+    "condition": "original",
+    "dists": 0.013345837593078613,
+    "identity_id": "Woody_Allen",
+    "lpips": 0.00713634118437767,
+    "method": "PGD+Mask",
+    "ssim": 0.9875218272209167
+  },
+  {
+    "condition": "original",
+    "dists": 0.015234053134918213,
+    "identity_id": "Woody_Allen",
+    "lpips": 0.010891510173678398,
+    "method": "MI-FGSM+Mask",
+    "ssim": 0.9816534519195557
+  }
+]

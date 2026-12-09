@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "60ee6aaa2862554de96c2a498298e2b93834b887e41efa2b0c16005e23f31a1c",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Johnson_Panjaitan",
+  "init_eps": 0.001,
+  "init_seed": 5952153774418072093,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "4e6ba0ff637145de5df4bfa00f2827763f8c9315f72af09d18c3323bf5838092",
+  "method": "PGD+Mask",
+  "output_png_sha256": "7b73508222d5ee116133a174c63f63dd2128f58b70ed7400b274330377a1af42",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "4c451e179410667ecbf4e4b99b4b83831ed3552a0e9bc7bb547695208b98130b",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "08f00f7a56cc2166464ee1f901dd4c0295f4d411d61d1f56f34f6c3740369c7e",
+  "runtime_seconds": 30.346919250005158,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}

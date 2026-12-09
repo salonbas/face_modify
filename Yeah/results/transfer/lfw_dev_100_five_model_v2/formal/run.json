@@ -1,0 +1,137 @@
+{
+  "cohort_count": 100,
+  "config": {
+    "attack": {
+      "alpha": 0.0002,
+      "epsilon": 0.04,
+      "init_distribution": "uniform",
+      "init_eps": 0.001,
+      "mask": {
+        "compactness": 10.0,
+        "n_segments": 100,
+        "name": "landmark_superpixel_mask",
+        "sigma": 0.0
+      },
+      "momentum": 1.0,
+      "padding_mode": "zeros",
+      "per_identity_seed_rule": "sha256_64bit_be(root_seed:identity_id)",
+      "quantization": "round",
+      "random_start": true,
+      "root_seed": 20261202,
+      "serialized_linf_bound": 0.04,
+      "steps": 200,
+      "tv_weight": 0.0
+    },
+    "methods": [
+      "PGD",
+      "MI-FGSM",
+      "PGD+Mask",
+      "MI-FGSM+Mask"
+    ],
+    "models": [
+      "arcface",
+      "facenet",
+      "adaface",
+      "mobilefacenet",
+      "magface"
+    ],
+    "oos_split": "data/datasets/lfw/evaluation_splits/v2/oos.csv",
+    "oos_split_sha256": "fbec8a9ee0c43be85591dff147817add3445b6795bebcb7362db73e62503e8ce",
+    "output_dir": "results/transfer/lfw_dev_100_five_model_v2",
+    "protocol": "lfw_dev_100_five_model_baseline_v2",
+    "robustness_conditions": [
+      "original",
+      "jpeg75",
+      "resize50",
+      "blur1"
+    ],
+    "runner": "run_baseline_v2_pipeline.py",
+    "split": "data/datasets/lfw/evaluation_splits/v2/development.csv",
+    "split_sha256": "c3adce046fb1a8996bc048253895d906f50f40f80b89207e22551e2f08ce6e91",
+    "statistics": {
+      "bootstrap_seed": 20261202,
+      "method_bootstrap_draws": 20000,
+      "robustness_bootstrap_draws": 10000
+    },
+    "thresholds": {
+      "adaface": "results/calibration/adaface_lfw_v2/thresholds.json",
+      "arcface": "results/calibration/arcface_lfw_v2/thresholds.json",
+      "facenet": "results/calibration/facenet_lfw_v2/thresholds.json",
+      "magface": "results/calibration/magface_lfw_v2/thresholds.json",
+      "mobilefacenet": "results/calibration/mobilefacenet_lfw_v2/thresholds.json"
+    },
+    "v1_reference_dir": "results/transfer/lfw_dev_100_five_model_v1"
+  },
+  "environment": {
+    "packages": {
+      "DISTS-pytorch": "0.1",
+      "facenet-pytorch": "2.6.0",
+      "insightface": "0.7.3",
+      "lpips": "0.1.4",
+      "numpy": "1.26.4",
+      "onnxruntime": "1.26.0",
+      "opencv-python": "4.10.0.84",
+      "scikit-image": "0.26.0",
+      "scipy": "1.17.1",
+      "torch": "2.2.2",
+      "torchvision": "0.17.2"
+    },
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.12.15"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "model_hashes": {
+    "adaface": "234da6ce931f821e0a8e920063dc2091d8122ea46285c159d2f25d3f762fecb3",
+    "arcface": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "facenet": "281cebca8662831adb987a874bdcb36e73f5b1c6dc5ee5878f305e985625d99b",
+    "magface": "cfeba792dada6f1f30d1e118aff077d493dd95dd76c77c30f57f90fd0164ad58",
+    "mobilefacenet": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f"
+  },
+  "perceptual_assets": {
+    "alexnet-owt-7be5be79.pth": {
+      "path": "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+      "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+    },
+    "vgg16-397923af.pth": {
+      "path": "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.cache/torch/hub/checkpoints/vgg16-397923af.pth",
+      "sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0"
+    }
+  },
+  "protocol": "lfw_dev_100_five_model_baseline_v2",
+  "runtime_assets": {
+    "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.venv/lib/python3.12/site-packages/facenet_pytorch/data/onet.pt": "165bfbe42940416ccfb977545cf0e976d5bf321f67083ae2aaaa5c764280118d",
+    "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.venv/lib/python3.12/site-packages/facenet_pytorch/data/pnet.pt": "a2a71925e0b9996a42f63e47efc1ca19043e69558b5c523b978d611dfae49c8f",
+    "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.venv/lib/python3.12/site-packages/facenet_pytorch/data/rnet.pt": "bbb937de72efc9ef83b186c49f5f558467a1d7e3453a8ece0d71a886633f6a86",
+    "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.venv/lib/python3.12/site-packages/lpips/weights/v0.1/alex.pth": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+    "/Users/yeyilun/Documents/projects/face_modify_yeah/Yeah/.venv/weights.pt": "f5e65c96230b7f6ca995691647d482237e4cab8a50c5c4a5784f219ef0748218",
+    "models/insightface/buffalo_l/1k3d68.onnx": "df5c06b8a0c12e422b2ed8947b8869faa4105387f199c477af038aa01f9a45cc",
+    "models/insightface/buffalo_l/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "models/insightface/buffalo_sc/det_500m.onnx": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+    "models/insightface/models/buffalo_l/1k3d68.onnx": "df5c06b8a0c12e422b2ed8947b8869faa4105387f199c477af038aa01f9a45cc",
+    "models/insightface/models/buffalo_l/2d106det.onnx": "f001b856447c413801ef5c42091ed0cd516fcd21f2d6b79635b1e733a7109dbf",
+    "models/insightface/models/buffalo_l/det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "models/insightface/models/buffalo_l/genderage.onnx": "4fde69b1c810857b88c64a335084f1c3fe8f01246c9a191b48c7bb756d6652fb",
+    "models/insightface/models/buffalo_l/w600k_r50.onnx": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+    "models/third_party/adaface/face_alignment/mtcnn.py": "fd59f67f5c2a1a04ece8d031bc5aff48553cb7e4ceb7564ffd2d995e47c68770",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/__init__.py": "4f31c685face3db8fde923ccc7c85e15454a8c5a6e43b94cc167eef043d5a387",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/align_trans.py": "30f31e4301a2409698fbbe836bd38699f86e9756b9d3bab8da9def898671505d",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/box_utils.py": "a132749ddd488927891b2a1a26b7869da7df9dee2ce3588531c5a0722a00851c",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/detector.py": "14a3bb0160d3a2318f465deef8d1ff393b29cfae250950150ac4edd2944ca468",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/first_stage.py": "937ed86f8e6128e4cf93e6579c5ee1aa0c9e5c6ce100b2c0e581c802f42df268",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/get_nets.py": "94828612204d7f99510ef9457d685340f7487475c2fd0960707c18509927a9cd",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/matlab_cp2tform.py": "688d50078fe3a0bc4a4ffd8130231274545baaf32a30b0d2e05a49f84c25e217",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/visualization_utils.py": "5cd0909ba2de4cefe525efe63972d3a0ade0567c98221bcfa8a2e433d15a0e10",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/weights/onet.npy": "313141c3646bebb73cb8350a2d5fee4c7f044fb96304b46ccc21aeea8b818f83",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/weights/pnet.npy": "03e19e5c473932ab38f5a6308fe6210624006994a687e858d1dcda53c66f18cb",
+    "models/third_party/adaface/face_alignment/mtcnn_pytorch/src/weights/rnet.npy": "5660aad67688edc9e8a3dd4e47ed120932835e06a8a711a423252a6f2c747083"
+  },
+  "split_sha256": "c3adce046fb1a8996bc048253895d906f50f40f80b89207e22551e2f08ce6e91",
+  "thresholds": {
+    "adaface": 0.14697599411010745,
+    "arcface": 0.14072093367576602,
+    "facenet": 0.4088586568832398,
+    "magface": 0.18449912965297702,
+    "mobilefacenet": 0.1633139401674271
+  },
+  "v1_scores_sha256": "d2ff15130f0c48159e0ffa0762236596c297f4261cd49e67f3d212160dd8640a"
+}

@@ -1,0 +1,569 @@
+{
+  "mask_config": {
+    "compactness": 10.0,
+    "n_segments": 100,
+    "name": "landmark_superpixel_mask",
+    "sigma": 0.0
+  },
+  "mask_config_sha256": "ccef3efc6f3f1da24720c3dcf116e35df32de8ee312f559cc2c9095f49972f63",
+  "masks": {
+    "Adrian_McPherson": {
+      "mask_coverage": 0.13793599605560303,
+      "mask_pixels": 8621,
+      "mask_sha256": "67b619b0680da2a0e650209a566e80d89ca9ac3a158ee1d525e46a2fd53a89b5",
+      "total_pixels": 62500
+    },
+    "Ahmad_Masood": {
+      "mask_coverage": 0.09895999729633331,
+      "mask_pixels": 6185,
+      "mask_sha256": "44f3d14e2e5cdcb47bfafd4114669855e0a132ca79f5f0843e7c78ad80e58432",
+      "total_pixels": 62500
+    },
+    "Aleksander_Kwasniewski": {
+      "mask_coverage": 0.132192000746727,
+      "mask_pixels": 8262,
+      "mask_sha256": "42b79495a1d550bb1345bfbd9d2ce48f776c55d68cfd05dab6edad7829f6fee0",
+      "total_pixels": 62500
+    },
+    "Alexander_Rumyantsev": {
+      "mask_coverage": 0.12247999757528305,
+      "mask_pixels": 7655,
+      "mask_sha256": "7971d6ec2b9fcc38c9243bb9327733c1923c718928bbdb0284b19ba3a94ec78e",
+      "total_pixels": 62500
+    },
+    "Amram_Mitzna": {
+      "mask_coverage": 0.10515200346708298,
+      "mask_pixels": 6572,
+      "mask_sha256": "d1c3f1d760929e423779639d75f87523c9aab91c4f77cbd83121c09eadfe24f1",
+      "total_pixels": 62500
+    },
+    "Andrew_Niccol": {
+      "mask_coverage": 0.1579039990901947,
+      "mask_pixels": 9869,
+      "mask_sha256": "d20241cdc21de41facc09d239eceadb57ca0ed90af733e6100232dde7dfdd841",
+      "total_pixels": 62500
+    },
+    "Angela_Lansbury": {
+      "mask_coverage": 0.16326400637626648,
+      "mask_pixels": 10204,
+      "mask_sha256": "02938fdaa38b93d4b4697f6874b20ef79d2d49075543aed18a93e3475ad94c28",
+      "total_pixels": 62500
+    },
+    "Arnold_Schwarzenegger": {
+      "mask_coverage": 0.11769600212574005,
+      "mask_pixels": 7356,
+      "mask_sha256": "a1cf3dc3516897183583be50622478075acf21ab3fb24c1f2bdc7f2b141a737f",
+      "total_pixels": 62500
+    },
+    "Augusto_Pinochet": {
+      "mask_coverage": 0.0868000015616417,
+      "mask_pixels": 5425,
+      "mask_sha256": "98020585c1515e53af095b9d48170bf8983f9b1e62e16c87fcf3cd728271d5b3",
+      "total_pixels": 62500
+    },
+    "Aung_San_Suu_Kyi": {
+      "mask_coverage": 0.13302400708198547,
+      "mask_pixels": 8314,
+      "mask_sha256": "0cacac58f4233f0e62322c348296a52308f7bdf47e693ac28e4ad01050ca8788",
+      "total_pixels": 62500
+    },
+    "Biljana_Plavsic": {
+      "mask_coverage": 0.1034879982471466,
+      "mask_pixels": 6468,
+      "mask_sha256": "31582e5f853799c528dedf4de7d86b8aefbdae37b1bbf574805cb60fb3550951",
+      "total_pixels": 62500
+    },
+    "Bill_Paxton": {
+      "mask_coverage": 0.15223999321460724,
+      "mask_pixels": 9515,
+      "mask_sha256": "551dc1b76195777e3a172c51093307c3bfaee18a32cb6fe2f011891c28f14456",
+      "total_pixels": 62500
+    },
+    "Bo_Pelini": {
+      "mask_coverage": 0.12699200212955475,
+      "mask_pixels": 7937,
+      "mask_sha256": "39b274d1ba150bc979b6390ff440ff5868d984b3e455c3c4f98ddb7a8eecdd18",
+      "total_pixels": 62500
+    },
+    "Brian_Heidik": {
+      "mask_coverage": 0.1223360002040863,
+      "mask_pixels": 7646,
+      "mask_sha256": "1d3c360f7f751165ccdc09eab5e22237df84fd5fee2b1324473c42fbf7b1779a",
+      "total_pixels": 62500
+    },
+    "Carl_Reiner": {
+      "mask_coverage": 0.13358399271965027,
+      "mask_pixels": 8349,
+      "mask_sha256": "344fce7b002e8b5c871c724b65fa56e4a5655c6210e301c5841b30aab3b1ac38",
+      "total_pixels": 62500
+    },
+    "Celso_Amorim": {
+      "mask_coverage": 0.09843199700117111,
+      "mask_pixels": 6152,
+      "mask_sha256": "6542a6e4288db99b65ccfdb949636b8d3d6cf6b17b191491e8748d5c5eb140b5",
+      "total_pixels": 62500
+    },
+    "Christine_Baumgartner": {
+      "mask_coverage": 0.1260800063610077,
+      "mask_pixels": 7880,
+      "mask_sha256": "326b5bc9f7ae58eb90f68c9d4a56192defa7e6e95af652c75cb7ae0f79ff25fb",
+      "total_pixels": 62500
+    },
+    "Cindy_Crawford": {
+      "mask_coverage": 0.1329440027475357,
+      "mask_pixels": 8309,
+      "mask_sha256": "75d81f5829211f189952be372c3b6f9bcaaaccd20188dc2b636ae1c824cdfefa",
+      "total_pixels": 62500
+    },
+    "Clare_Short": {
+      "mask_coverage": 0.13955199718475342,
+      "mask_pixels": 8722,
+      "mask_sha256": "12ec6a77c7c6abd408e53cb178089b54d7b32a71e6b13f283122ce9469bccee4",
+      "total_pixels": 62500
+    },
+    "Cyndi_Thompson": {
+      "mask_coverage": 0.18807999789714813,
+      "mask_pixels": 11755,
+      "mask_sha256": "b87005a1324abac87aa367f7d875f22d471d785877d77a1095b2d72d70d12686",
+      "total_pixels": 62500
+    },
+    "Daniel_Radcliffe": {
+      "mask_coverage": 0.10812799632549286,
+      "mask_pixels": 6758,
+      "mask_sha256": "6c598e0e52cc52c43e41859f916e49f5adbaa83cfd48525cf59619eed54f23d1",
+      "total_pixels": 62500
+    },
+    "Daniela_Hantuchova": {
+      "mask_coverage": 0.1327040046453476,
+      "mask_pixels": 8294,
+      "mask_sha256": "4e0734cd2b2e6c5871dbb05ed43a217a27612ae2b90e84ef58ca17855503ebe8",
+      "total_pixels": 62500
+    },
+    "Dino_de_Laurentis": {
+      "mask_coverage": 0.1502240002155304,
+      "mask_pixels": 9389,
+      "mask_sha256": "2be6762092908bcc50a5e1d0be9e2b80f449b02146d7470fded0582218d44688",
+      "total_pixels": 62500
+    },
+    "Doris_Schroeder": {
+      "mask_coverage": 0.14368000626564026,
+      "mask_pixels": 8980,
+      "mask_sha256": "9bc8ec9091bc10873353c89c5932ae5899d7aef7e6495cb85e88cf124c6d1775",
+      "total_pixels": 62500
+    },
+    "Eric_Hinske": {
+      "mask_coverage": 0.11188799887895584,
+      "mask_pixels": 6993,
+      "mask_sha256": "1d46716ff5df158639b3e9b6c002f5a34ed48ad648451b47a005d1eb0b7f9208",
+      "total_pixels": 62500
+    },
+    "Franco_Dragone": {
+      "mask_coverage": 0.11534400284290314,
+      "mask_pixels": 7209,
+      "mask_sha256": "6c1c1baa2e53202b271f685d516bb3f2e7d7aff13500ed2ba2c67365b8132c36",
+      "total_pixels": 62500
+    },
+    "Heizo_Takenaka": {
+      "mask_coverage": 0.14633600413799286,
+      "mask_pixels": 9146,
+      "mask_sha256": "c937f5f7c1f7cc39542e62eb16da72021f7ab99388a887526dd2c501d522dcd0",
+      "total_pixels": 62500
+    },
+    "Howard_Dean": {
+      "mask_coverage": 0.12476799637079239,
+      "mask_pixels": 7798,
+      "mask_sha256": "801a0e433756cac647b77266158380cc0cc28b9a9520d45c11314a94e6c2b978",
+      "total_pixels": 62500
+    },
+    "Jay_Garner": {
+      "mask_coverage": 0.11088000237941742,
+      "mask_pixels": 6930,
+      "mask_sha256": "c59e57afff591dfdafe485df22bfae17ab1d13d3db839b58f1eb19e788170c6d",
+      "total_pixels": 62500
+    },
+    "Jay_Rasulo": {
+      "mask_coverage": 0.12249600142240524,
+      "mask_pixels": 7656,
+      "mask_sha256": "64415889a8e92dd201ff1215f64518c4eec9342e847a54b3fdce7b5837c04ff5",
+      "total_pixels": 62500
+    },
+    "Jennifer_Rodriguez": {
+      "mask_coverage": 0.16281600296497345,
+      "mask_pixels": 10176,
+      "mask_sha256": "e21425cb768522a2affb761f34aac313346572d2f4c90ed823e60dddf6c23458",
+      "total_pixels": 62500
+    },
+    "Jerry_Springer": {
+      "mask_coverage": 0.11372800171375275,
+      "mask_pixels": 7108,
+      "mask_sha256": "434d0b2ff7adef629de0ed4c8c80ab87ab25a24e4f4aa67ff7c178063dcf7130",
+      "total_pixels": 62500
+    },
+    "John_Banko": {
+      "mask_coverage": 0.12166400253772736,
+      "mask_pixels": 7604,
+      "mask_sha256": "5c26715f34e023e0f7d5303f9d97637280ee4f33081bc24e908df8122c6f2e3c",
+      "total_pixels": 62500
+    },
+    "John_Timoney": {
+      "mask_coverage": 0.1367039978504181,
+      "mask_pixels": 8544,
+      "mask_sha256": "9c32cdc01cc24241e38f598b93eecccebc063a986443928b29a44a0cb9536704",
+      "total_pixels": 62500
+    },
+    "Johnny_Unitas": {
+      "mask_coverage": 0.14560000598430634,
+      "mask_pixels": 9100,
+      "mask_sha256": "e2141df7ab5d47de8b1a3390cf6e821f43f04fbeee6b787f8f55128adca512e6",
+      "total_pixels": 62500
+    },
+    "Johnson_Panjaitan": {
+      "mask_coverage": 0.13710400462150574,
+      "mask_pixels": 8569,
+      "mask_sha256": "4e6ba0ff637145de5df4bfa00f2827763f8c9315f72af09d18c3323bf5838092",
+      "total_pixels": 62500
+    },
+    "Jolanta_Kwasniewski": {
+      "mask_coverage": 0.1141280010342598,
+      "mask_pixels": 7133,
+      "mask_sha256": "31436aff359eb00022f5d863bbd3108d170f8debe7bed857324af7d47d9883e1",
+      "total_pixels": 62500
+    },
+    "Jon_Voight": {
+      "mask_coverage": 0.11950399726629257,
+      "mask_pixels": 7469,
+      "mask_sha256": "1acfac979c95c71e6806e2c542b86737004662836fe4168c1aca3d4e866978b1",
+      "total_pixels": 62500
+    },
+    "Jorge_Rodolfo_Canicoba_Corral": {
+      "mask_coverage": 0.11590400338172913,
+      "mask_pixels": 7244,
+      "mask_sha256": "f6f9702a144e497e030a893dcb9780f8aa2ea4a78077703d0c4db1c093b8ae6a",
+      "total_pixels": 62500
+    },
+    "Julianna_Margulies": {
+      "mask_coverage": 0.1515679955482483,
+      "mask_pixels": 9473,
+      "mask_sha256": "df1e5e2a917ae7b6da9b836e09a0266bf8490a7616fa499e5fd9bb4b658de61d",
+      "total_pixels": 62500
+    },
+    "Junichiro_Koizumi": {
+      "mask_coverage": 0.12548799812793732,
+      "mask_pixels": 7843,
+      "mask_sha256": "dd29a5f1189ff13de98c4f26ac4b9bd9271f77661a1c5c883bfdbbf2cdbaa8cb",
+      "total_pixels": 62500
+    },
+    "Justin_Gatlin": {
+      "mask_coverage": 0.11830399930477142,
+      "mask_pixels": 7394,
+      "mask_sha256": "cefe4bc144656da29fc0f88992fe2cfe8e0cb0db954062524c75f381807f4979",
+      "total_pixels": 62500
+    },
+    "Justin_Timberlake": {
+      "mask_coverage": 0.07972799986600876,
+      "mask_pixels": 4983,
+      "mask_sha256": "f32fa0b6f04247b3eca63a1f7234ce719e765138cbcd48552182123ae81c6931",
+      "total_pixels": 62500
+    },
+    "Kim_Jin-sun": {
+      "mask_coverage": 0.12535999715328217,
+      "mask_pixels": 7835,
+      "mask_sha256": "9d23b1c9867a8151c07c31409b321ab185d145e8ac658eb6c5bc89a587183481",
+      "total_pixels": 62500
+    },
+    "Klaus_Zwickel": {
+      "mask_coverage": 0.10153599828481674,
+      "mask_pixels": 6346,
+      "mask_sha256": "6e489aba974c8bb3bb885ba16f0474a0dbb3605a3d866d8efddf6054a048ef18",
+      "total_pixels": 62500
+    },
+    "Larry_Ellison": {
+      "mask_coverage": 0.10972800105810165,
+      "mask_pixels": 6858,
+      "mask_sha256": "8bb06fd1441c0777f9392f2c0d3e334ca5b11b4c847b5d90f8bf70c530faf0b0",
+      "total_pixels": 62500
+    },
+    "Leszek_Miller": {
+      "mask_coverage": 0.1319199949502945,
+      "mask_pixels": 8245,
+      "mask_sha256": "0bf83291d1597fe9f3c5e45eaa0cc718f3b024a98b3889b55860c91b841b7195",
+      "total_pixels": 62500
+    },
+    "Liam_Neeson": {
+      "mask_coverage": 0.11175999790430069,
+      "mask_pixels": 6985,
+      "mask_sha256": "84b298e0b182ef20c879c876133b6e5e7a4edce80c415f9893b5582c30bb7acc",
+      "total_pixels": 62500
+    },
+    "Lyle_Vanclief": {
+      "mask_coverage": 0.12443199753761292,
+      "mask_pixels": 7777,
+      "mask_sha256": "ab308c91345d462c05e54bbb37fe0b59e0bb5e6e9d0635960aa4319473ffef24",
+      "total_pixels": 62500
+    },
+    "Lynn_Redgrave": {
+      "mask_coverage": 0.11243200302124023,
+      "mask_pixels": 7027,
+      "mask_sha256": "f48dc5a1e4a134e37fa81a387dcb7887e0cd22e2d840fa923039f227a8f5d8a2",
+      "total_pixels": 62500
+    },
+    "Maria_Shriver": {
+      "mask_coverage": 0.11894399672746658,
+      "mask_pixels": 7434,
+      "mask_sha256": "bae2537c528851b0d935d38d92fd26eac6c50d91526eb4ca90014867a5a0334c",
+      "total_pixels": 62500
+    },
+    "Mark_Wahlberg": {
+      "mask_coverage": 0.12750400602817535,
+      "mask_pixels": 7969,
+      "mask_sha256": "bfd16eba642157f4e990c121f441e8dda5b3b1bea96bb69cd1d714910889bae5",
+      "total_pixels": 62500
+    },
+    "Martin_Verkerk": {
+      "mask_coverage": 0.11512000113725662,
+      "mask_pixels": 7195,
+      "mask_sha256": "e8e533a8bec86d21b8430afcc470267bba84f4e14f429d89011d4c2c1b80f46b",
+      "total_pixels": 62500
+    },
+    "Megan_Mullally": {
+      "mask_coverage": 0.1690559983253479,
+      "mask_pixels": 10566,
+      "mask_sha256": "1436a3ddccfa64bb4c2c21ae6552831c67799b8fa4848cc5e3279df4206b7289",
+      "total_pixels": 62500
+    },
+    "Meryl_Streep": {
+      "mask_coverage": 0.0809440016746521,
+      "mask_pixels": 5059,
+      "mask_sha256": "0bd5928a4bc618247db994ace6cac762fbfd136484cbb4eb4209ac87fb5a862b",
+      "total_pixels": 62500
+    },
+    "Michel_Temer": {
+      "mask_coverage": 0.10955200344324112,
+      "mask_pixels": 6847,
+      "mask_sha256": "ff97f9f92b6f0542d4c9f6c8171d4fd0bc9ed4567f6fe258d15606ad92356d52",
+      "total_pixels": 62500
+    },
+    "Michelle_Collins": {
+      "mask_coverage": 0.10929600149393082,
+      "mask_pixels": 6831,
+      "mask_sha256": "824226b5126ad79530bdbe1c738e6066a4eadd3bd7f761b9e9976b297a0489be",
+      "total_pixels": 62500
+    },
+    "Mike_Brey": {
+      "mask_coverage": 0.10440000146627426,
+      "mask_pixels": 6525,
+      "mask_sha256": "ea30bd7c6af390664e2ac40cbc3b3ab99000a460da3c9b875b3eeb7350903dd9",
+      "total_pixels": 62500
+    },
+    "Muammar_Gaddafi": {
+      "mask_coverage": 0.09390400350093842,
+      "mask_pixels": 5869,
+      "mask_sha256": "ba4aa3c40ee63127b46a8b67fb30835806b3ffc65ddd353e234514c831ec8316",
+      "total_pixels": 62500
+    },
+    "Nestor_Kirchner": {
+      "mask_coverage": 0.1289760023355484,
+      "mask_pixels": 8061,
+      "mask_sha256": "89fadec58fafd0a4e02ed1a649050f2ab226bd3da870eb203346eaba959dc4cd",
+      "total_pixels": 62500
+    },
+    "Nikki_Reed": {
+      "mask_coverage": 0.125791996717453,
+      "mask_pixels": 7862,
+      "mask_sha256": "7ec68c411730bece15d7e351c94798cef385b076829ada12cb41a24f683efd51",
+      "total_pixels": 62500
+    },
+    "Nora_Bendijo": {
+      "mask_coverage": 0.12999999523162842,
+      "mask_pixels": 8125,
+      "mask_sha256": "82dbf5e5976cc29423bc066df6088182678ec2e2e6dfe056a17a7f7545f840b7",
+      "total_pixels": 62500
+    },
+    "Olivia_Newton-John": {
+      "mask_coverage": 0.13550400733947754,
+      "mask_pixels": 8469,
+      "mask_sha256": "b768dd0b9e54a2e1517635b6e640fd0b4bee24695c686a2e9a1a31a69dcd6aab",
+      "total_pixels": 62500
+    },
+    "Oscar_Elias_Biscet": {
+      "mask_coverage": 0.12055999785661697,
+      "mask_pixels": 7535,
+      "mask_sha256": "85d079cf3c2136fcc6f950ebdfbe8b50c414901805d0d55229b35274fbba7732",
+      "total_pixels": 62500
+    },
+    "Padraig_Harrington": {
+      "mask_coverage": 0.06943999975919724,
+      "mask_pixels": 4340,
+      "mask_sha256": "94234034d208bf5c2d0bc57cd80fc871a8947b5c453079f03ec7d94723b1b7b6",
+      "total_pixels": 62500
+    },
+    "Pascal_Quignard": {
+      "mask_coverage": 0.13681599497795105,
+      "mask_pixels": 8551,
+      "mask_sha256": "bc93056719eac0954b12f594035155b1517803db6fb01d0d548afeb15f315004",
+      "total_pixels": 62500
+    },
+    "Patrick_McEnroe": {
+      "mask_coverage": 0.13199999928474426,
+      "mask_pixels": 8250,
+      "mask_sha256": "08016afe0032938eb9a184e66ac4a9ee51ee4f1f5750ced0c4d66ac03c16bc66",
+      "total_pixels": 62500
+    },
+    "Paul_Bremer": {
+      "mask_coverage": 0.12305600196123123,
+      "mask_pixels": 7691,
+      "mask_sha256": "92b5c9f064ff0b18b04b1059e461791453eaa43d2ec55dc3976dd8f3a97c7efc",
+      "total_pixels": 62500
+    },
+    "Paul_Byrd": {
+      "mask_coverage": 0.10884799808263779,
+      "mask_pixels": 6803,
+      "mask_sha256": "884c1bd424af4d4f45b6bb1bec32ab286c09c749e86933e167b3f488da0f18d8",
+      "total_pixels": 62500
+    },
+    "Paul_Kagame": {
+      "mask_coverage": 0.14351999759674072,
+      "mask_pixels": 8970,
+      "mask_sha256": "fba947421843bd3b8a5bfa7d93ce58a7a80cfdd8ddab18b3b9ce56e040b53881",
+      "total_pixels": 62500
+    },
+    "Paula_Zahn": {
+      "mask_coverage": 0.12987199425697327,
+      "mask_pixels": 8117,
+      "mask_sha256": "ba44428c17f602f6fa5c77596b2ae0114be2189c4a043db60fc333acb60e7fd2",
+      "total_pixels": 62500
+    },
+    "Peter_Costello": {
+      "mask_coverage": 0.1337440013885498,
+      "mask_pixels": 8359,
+      "mask_sha256": "a7d24084d16cc0df7f5ad579d53a394ba424ec1a769924c83f5e5160d08d49ba",
+      "total_pixels": 62500
+    },
+    "Petro_Symonenko": {
+      "mask_coverage": 0.10470400005578995,
+      "mask_pixels": 6544,
+      "mask_sha256": "91eb6c0637a45cff0d9ceb3aba97858ea29be7c9b5a894492102648a733cb2b6",
+      "total_pixels": 62500
+    },
+    "Phan_Van_Khai": {
+      "mask_coverage": 0.16969600319862366,
+      "mask_pixels": 10606,
+      "mask_sha256": "29c5c3abd6cfd5b0740e79722fa75e3a594acea9c6c535637b56ec8e99b97b3e",
+      "total_pixels": 62500
+    },
+    "Phil_Gramm": {
+      "mask_coverage": 0.12940800189971924,
+      "mask_pixels": 8088,
+      "mask_sha256": "2398becfc0533476e2c06666d04f202d67a68845bce5dc6d95f486d44ca43b68",
+      "total_pixels": 62500
+    },
+    "Pierre_Pettigrew": {
+      "mask_coverage": 0.10007999837398529,
+      "mask_pixels": 6255,
+      "mask_sha256": "e600d41503db469b743083fd915726bc1d36db738f6dad509f9be2f058cfe331",
+      "total_pixels": 62500
+    },
+    "Rafael_Ramirez": {
+      "mask_coverage": 0.11803200095891953,
+      "mask_pixels": 7377,
+      "mask_sha256": "5b03484fbbf84662c8b42c23c35ed1322561480ad98dc8c5fbc3bd5e2317dc63",
+      "total_pixels": 62500
+    },
+    "Richard_Myers": {
+      "mask_coverage": 0.13872000575065613,
+      "mask_pixels": 8670,
+      "mask_sha256": "e7f5a7f542d665e7b095ecc1890ce7aa99fc98a8a0bef81800c78bfd9a479812",
+      "total_pixels": 62500
+    },
+    "Rick_Carlisle": {
+      "mask_coverage": 0.12863999605178833,
+      "mask_pixels": 8040,
+      "mask_sha256": "e413e364691a5ee09e1bdd132b76ebf97159c00141cb70172d4b3b9404da4e24",
+      "total_pixels": 62500
+    },
+    "Ricky_Barnes": {
+      "mask_coverage": 0.12912000715732574,
+      "mask_pixels": 8070,
+      "mask_sha256": "ca89d3b74a6024ae1978c017c71ae02a904b0712628e44e480962774cba6bc26",
+      "total_pixels": 62500
+    },
+    "Robert_Blake": {
+      "mask_coverage": 0.10232000052928925,
+      "mask_pixels": 6395,
+      "mask_sha256": "1eaaea77409718561d7b06828023aa03ecc3744eb25b84c8fb83062a66224b4a",
+      "total_pixels": 62500
+    },
+    "Roberto_Marinho": {
+      "mask_coverage": 0.1669120043516159,
+      "mask_pixels": 10432,
+      "mask_sha256": "c325a1571699e3deea12df3c8c731987bb5ad17c34842cc5a87e8dcebd0fa03e",
+      "total_pixels": 62500
+    },
+    "Sally_Field": {
+      "mask_coverage": 0.16177600622177124,
+      "mask_pixels": 10111,
+      "mask_sha256": "2f6adce84028c7551587a1890bc5cf12d763b8501112c1cbfe5adf40aa67bf55",
+      "total_pixels": 62500
+    },
+    "Sally_Kirkland": {
+      "mask_coverage": 0.09441599994897842,
+      "mask_pixels": 5901,
+      "mask_sha256": "e8052f97ba9503bfada86b122fd4c6e270ec2e92194ab9489fb2b64daf799215",
+      "total_pixels": 62500
+    },
+    "Scott_Ritter": {
+      "mask_coverage": 0.12745599448680878,
+      "mask_pixels": 7966,
+      "mask_sha256": "0bb6837a80927af41ebc9d4ca0a082867f304301d5cd52373726c92937654860",
+      "total_pixels": 62500
+    },
+    "Sophia_Loren": {
+      "mask_coverage": 0.18223999440670013,
+      "mask_pixels": 11390,
+      "mask_sha256": "5d523c1592427c4d7a8eef2f5b0b68accda682ccaa6e19c061873a930ffea165",
+      "total_pixels": 62500
+    },
+    "Sourav_Ganguly": {
+      "mask_coverage": 0.12167999893426895,
+      "mask_pixels": 7605,
+      "mask_sha256": "8073f3ea43eb2d857b6936cf7686fb387d63033a593b1c766404de5596c959ab",
+      "total_pixels": 62500
+    },
+    "Tariq_Aziz": {
+      "mask_coverage": 0.13526399433612823,
+      "mask_pixels": 8454,
+      "mask_sha256": "8a6fa8491fe8325aac8fe33329e9ba7a5dfd40cfae46f0ea98b67bb193702614",
+      "total_pixels": 62500
+    },
+    "Thabo_Mbeki": {
+      "mask_coverage": 0.1743839979171753,
+      "mask_pixels": 10899,
+      "mask_sha256": "810391c0ed5e890267cd3ec7dba55a852d54b23f8938c54cee757247093d134e",
+      "total_pixels": 62500
+    },
+    "Tom_Jones": {
+      "mask_coverage": 0.15027199685573578,
+      "mask_pixels": 9392,
+      "mask_sha256": "54929f4c1fba2d8515bba6127368eaae19dd01445e4692f66ab1db27d59bcabb",
+      "total_pixels": 62500
+    },
+    "Tony_Parker": {
+      "mask_coverage": 0.11833599954843521,
+      "mask_pixels": 7396,
+      "mask_sha256": "1f3907baac72f4953b53b7f1c19fa5b598b62dcf3db385dde61d3499bd76dc08",
+      "total_pixels": 62500
+    },
+    "Tony_Stewart": {
+      "mask_coverage": 0.10326399654150009,
+      "mask_pixels": 6454,
+      "mask_sha256": "1ab40cc02f313c63025e66787ffe752572fd5f9fcc22d6a641dd2544941795e7",
+      "total_pixels": 62500
+    },
+    "Woody_Allen": {
+      "mask_coverage": 0.14246399700641632,
+      "mask_pixels": 8904,
+      "mask_sha256": "cc4aa70268a22c2c2cf9a34f559dea932e6e2fb6faafabbe3cf9b4896a06cbe6",
+      "total_pixels": 62500
+    }
+  }
+}

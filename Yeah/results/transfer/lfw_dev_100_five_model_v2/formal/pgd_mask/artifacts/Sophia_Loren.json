@@ -1,0 +1,29 @@
+{
+  "arcface_checkpoint_sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43",
+  "attack_config_sha256": "60ee6aaa2862554de96c2a498298e2b93834b887e41efa2b0c16005e23f31a1c",
+  "dependency_versions": {
+    "cv2": "4.10.0",
+    "numpy": "1.26.4"
+  },
+  "git_commit": "cd3475c698d0bf34bef9c7211336d5daa5a71000",
+  "identity_id": "Sophia_Loren",
+  "init_eps": 0.001,
+  "init_seed": 77104588258163256,
+  "mask": "landmark_superpixel_mask",
+  "mask_sha256": "5d523c1592427c4d7a8eef2f5b0b68accda682ccaa6e19c061873a930ffea165",
+  "method": "PGD+Mask",
+  "output_png_sha256": "f4147704b4a74caa83375b7554d764c6f0c22431fd964bb5dbfc1f0eb4537892",
+  "padding_mode": "zeros",
+  "preprocessing_version": "lfw_v2_arcface_full_image_zeros_pad",
+  "probe_sha256": "88d81396ed5fa45052ef484f7c0c9ad7c5facfd083b50ff5b3f00fe6cf870b0a",
+  "python_version": "3.12.15",
+  "quantization": "round",
+  "random_start": true,
+  "reference_sha256": "5cb81d19ab02f09b4c71b3bcc9721edf72ee6fdbc2d962c298b2d7ce4f5d7195",
+  "runtime_seconds": 50.7338340829956,
+  "schema": 1,
+  "serialized_linf": 0.0392156862745098,
+  "status": "complete",
+  "tensor_linf": 0.04000000299191942,
+  "torch_version": "2.2.2"
+}
