@@ -56,7 +56,7 @@ V2 的研究契約、等面積控制組及離線運算入口見 [Baseline V2 規
 
 | 正式項目 | 唯一權威來源 | 用途 / 邊界 |
 | --- | --- | --- |
-| Development 100 五模型四方法 | [run.json](../results/transfer/lfw_dev_100_five_model_v1/formal/run.json) 與同目錄正式 JSON/PNG | Frozen Development 100 與 Calibration v2。原始 PNG 需獨立備份。 |
+| Development 100 五模型四方法 | [run.json](../results/transfer/lfw_dev_100_five_model_v1/formal/run.json) 與同目錄正式 JSON/PNG | Frozen Development 100 與 Calibration v2。原始 PNG 已通過 manifest 校驗，共享授權待確認。見 [V1 成果交付稽核](V1_ARTIFACT_HANDOFF.md)。 |
 | Development 100 驗證與補充分析 | [正式報告](../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md) 與同目錄 CSV、audit、SHA-256 清單 | 分母、逐筆分數、成對比較、感知品質及遮罩面積。 |
 | ArcFace calibration | `results/calibration/arcface_lfw_v1/{thresholds.json,summary.json}` | ArcFace threshold 與 calibration protocol。 |
 | FaceNet calibration | `results/calibration/facenet_lfw_v1/{thresholds.json,summary.json}` | FaceNet threshold 與 calibration protocol。 |
