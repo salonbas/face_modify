@@ -45,36 +45,6 @@ class AttackSpec:
     aliases: tuple[str, ...] = ()
 
 
-def _apply_fgsm(img_bgr, *, app, config: AttackConfig, device=None) -> AttackOutput:
-    from advface.attacks.fgsm import run_fgsm
-
-    results = run_fgsm(img_bgr, [float(config.eps)], app, device=device)
-    r = results[0]
-    return AttackOutput(
-        adversarial_bgr=r.attacked_bgr,
-        name="fgsm",
-        parameters={"eps": float(config.eps), "steps": 1, "eps_255": float(r.eps_255)},
-    )
-
-
-def _apply_pgd(img_bgr, *, app, config: AttackConfig, device=None) -> AttackOutput:
-    from advface.attacks.pgd import run_pgd
-
-    steps = int(config.steps if config.steps is not None else 20)
-    results = run_pgd(img_bgr, [float(config.eps)], app, steps=steps, device=device)
-    r = results[0]
-    return AttackOutput(
-        adversarial_bgr=r.attacked_bgr,
-        name="pgd",
-        parameters={
-            "eps": float(config.eps),
-            "steps": steps,
-            "eps_255": float(r.eps_255),
-            "alpha_px": (float(config.eps) * PIXEL_MAX) / max(steps, 1),
-        },
-    )
-
-
 def _apply_pgd_full(img_bgr, *, app, config: AttackConfig, device=None) -> AttackOutput:
     from advface.attacks.pgd import run_pgd_full
     from advface.constraints import build_constraint
@@ -190,22 +160,6 @@ def _apply_mi_fgsm(img_bgr, *, app, config: AttackConfig, device=None) -> Attack
 
 
 ATTACKS: dict[str, AttackSpec] = {
-    "fgsm": AttackSpec(
-        name="fgsm",
-        apply=_apply_fgsm,
-        requires_steps=False,
-        default_steps=1,
-        linf_constraint_domain="aligned_crop_paste",
-        aliases=("fgsm",),
-    ),
-    "pgd": AttackSpec(
-        name="pgd",
-        apply=_apply_pgd,
-        requires_steps=True,
-        default_steps=20,
-        linf_constraint_domain="aligned_crop_paste",
-        aliases=("pgd", "pgd_crop"),
-    ),
     "pgd_full": AttackSpec(
         name="pgd_full",
         apply=_apply_pgd_full,

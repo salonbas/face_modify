@@ -7,6 +7,7 @@ never downloads assets and is safe to run in a fresh clone.
 
 from __future__ import annotations
 
+import csv
 import sys
 from pathlib import Path
 import hashlib
@@ -15,7 +16,6 @@ import json
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 LFS_POINTER_HEADER = b"version https://git-lfs.github.com/spec/v1"
-LFW_IMAGE_COUNT = 13_233
 MANIFEST = json.loads((PROJECT_ROOT / "models/checkpoint_manifest.json").read_text())
 
 
@@ -67,26 +67,33 @@ def source_state(relative_path: str, model: str) -> tuple[bool, str]:
     return digest == expected, f"{path} SHA-256 {digest}" + ("" if digest == expected else f" != {expected}")
 
 
-def lfw_images_state() -> tuple[bool, str]:
-    images = PROJECT_ROOT / "data/datasets/lfw/images"
-    if not images.is_dir():
-        return False, f"missing: {images} (expected {LFW_IMAGE_COUNT} JPEGs)"
-    count = sum(1 for path in images.rglob("*") if path.suffix.lower() in {".jpg", ".jpeg"})
-    if count != LFW_IMAGE_COUNT:
-        return False, f"incomplete: {images} ({count}/{LFW_IMAGE_COUNT} JPEGs)"
-    hashes = PROJECT_ROOT / "data/datasets/lfw/images_sha256.txt"
-    if not hashes.is_file():
-        return False, f"missing LFW checksum manifest: {hashes}"
-    expected = dict(line.split("  ", 1) for line in hashes.read_text(encoding="utf-8").splitlines())
-    files = {p.relative_to(images).as_posix(): p for p in images.rglob("*.jpg")}
-    if len(expected) != LFW_IMAGE_COUNT or set(files) != set(expected.values()):
-        return False, "LFW file list differs from frozen checksum manifest"
-    for digest, relative in expected.items():
-        with files[relative].open("rb") as handle:
-            actual = hashlib.file_digest(handle, "sha256").hexdigest()
-        if actual != digest:
-            return False, f"LFW checksum mismatch: {relative}"
-    return True, f"{images} ({count} JPEGs, SHA-256 manifest verified)"
+def development_images_state() -> tuple[bool, str]:
+    lfw = PROJECT_ROOT / "data/datasets/lfw"
+    images = lfw / "images"
+    try:
+        expected = {
+            relative: digest
+            for digest, relative in (
+                line.split("  ", 1) for line in (lfw / "images_sha256.txt").read_text().splitlines()
+            )
+        }
+        with (lfw / "evaluation_splits/v2/development.csv").open(newline="") as handle:
+            paths = {
+                PROJECT_ROOT / row[column]
+                for row in csv.DictReader(handle)
+                for column in ("reference_image", "probe_image")
+            }
+        if len(paths) != 200:
+            return False, f"expected 200 Development JPEGs, found {len(paths)} in the split"
+        for path in sorted(paths):
+            digest = expected[path.relative_to(images).as_posix()]
+            with path.open("rb") as handle:
+                actual = hashlib.file_digest(handle, "sha256").hexdigest()
+            if actual != digest:
+                return False, f"LFW checksum mismatch: {path}"
+    except (OSError, KeyError, ValueError) as exc:
+        return False, f"cannot verify Development JPEGs: {exc}"
+    return True, f"{images} (200 Development JPEGs, SHA-256 verified)"
 
 
 def report(label: str, state: tuple[bool, str]) -> bool:
@@ -98,9 +105,8 @@ def report(label: str, state: tuple[bool, str]) -> bool:
 def main() -> int:
     insightface = PROJECT_ROOT / "models/insightface/buffalo_l"
     required = (
-        ("frozen split", repository_file("data/datasets/lfw/evaluation_splits/attack_dev.csv")),
         ("manifest", repository_file("data/datasets/lfw/manifest.csv")),
-        ("LFW raw images", lfw_images_state()),
+        ("LFW Development images", development_images_state()),
         ("ArcFace / buffalo_l recognition model", checkpoint_state("models/insightface/buffalo_l/w600k_r50.onnx", "arcface")),
         ("detector", asset_state(insightface / "det_10g.onnx")),
         ("68-point landmark model", asset_state(insightface / "1k3d68.onnx")),
@@ -116,9 +122,8 @@ def main() -> int:
         *((f"{name} v2 calibration", repository_file(f"results/calibration/{name}_lfw_v2/thresholds.json")) for name in MANIFEST),
         ("Development 100 split", repository_file("data/datasets/lfw/evaluation_splits/v2/development.csv")),
         ("OOS 228 split", repository_file("data/datasets/lfw/evaluation_splits/v2/oos.csv")),
-        ("formal four-method result", repository_file("results/transfer/lfw_attack_dev_20_four_method_v3/summary.json")),
-        ("formal per-identity result", repository_file("results/transfer/lfw_attack_dev_20_four_method_v3/per_identity_results.csv")),
-        ("mechanism analysis", repository_file("docs/reports/meeting_2026_09_30/assets/analysis/mechanism_analysis.json")),
+        ("Baseline V1 manifest", repository_file("results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/formal_sha256.txt")),
+        ("Baseline V2 manifest", repository_file("results/transfer/lfw_dev_100_five_model_v2/analysis/manifest_sha256.txt")),
     )
 
     # Do not short-circuit: a clean-clone diagnosis must display every missing

@@ -5,8 +5,7 @@ across 5,749 identities. Its canonical runtime directory is `images/` here.
 
 The images are not committed because their upstream redistribution rights are
 not recorded for this repository. After reviewing the original UMass LFW terms,
-install them from the upstream scikit-learn fetcher without using any global
-cache:
+install them from the upstream archive with the following command from `Yeah/`:
 
 ```bash
 python3 scripts/setup_research_assets.py --accept-upstream-research-terms

@@ -10,8 +10,8 @@ cython==3.2.4
 # Core runtime
 numpy==1.26.4
 opencv-python==4.10.0.84
-matplotlib==3.10.9
-scikit-learn==1.8.0
+scikit-image==0.26.0
+scipy==1.17.1
 pillow==10.2.0
 onnxruntime==1.26.0
 
@@ -24,8 +24,7 @@ onnx2torch==1.5.15
 
 facenet-pytorch==2.6.0
 
-# Perceptual Evaluation v1 (evaluates serialized RGB image pairs; see
-# scripts/evaluate_perceptual_v1.py for the fixed preprocessing protocol).
+# Perceptual metrics on serialized RGB image pairs.
 lpips==0.1.4
 DISTS-pytorch==0.1
 
