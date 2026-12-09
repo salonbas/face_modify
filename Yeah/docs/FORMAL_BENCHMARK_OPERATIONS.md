@@ -55,8 +55,8 @@ A safe future run must use the artifact contract in
 then skip generation on restart. Evaluate the fixed PNGs separately with current
 model checkpoints and calibration thresholds. Keep evaluation records keyed by
 victim checkpoint and threshold hashes; never reuse an old ASR summary after
-threshold changes. Transfer large PNGs through private backed-up storage and
-verify hashes after copying. Never infer completion from file existence.
+threshold changes. Record redistribution authorization before copying PNGs to team storage. Follow
+the [artifact handoff procedure](V1_ARTIFACT_HANDOFF.md) and verify hashes after copying. Never infer completion from file existence.
 
 Historical four-method v3 results remain under
 `results/transfer/lfw_attack_dev_20_four_method_v3/` and must not be overwritten.

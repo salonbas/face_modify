@@ -22,8 +22,9 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 NO_ALBUMENTATIONS_UPDATE=1 .venv/bin/pyt
 
 Automatic public assets: `python scripts/setup_research_assets.py --accept-upstream-research-terms --models-only` and `bash scripts/setup_five_model_sources.sh`. The AdaFace and MagFace author weights require manual acquisition from the links in `models/checkpoint_manifest.json`, at its documented model paths. Run `python scripts/setup_research_assets.py --verify-only --models-only` to check their recorded SHA-256 values. Generate missing clean eligibility with `python scripts/check_lfw_five_model_clean_eligibility.py` after all assets are present. The author-hosted weight hashes identify the previously frozen local files; they are not independent upstream attestations.
 
-After each run, copy `formal/` with its relative paths to durable storage and
-record the backup location and date. From
+For V1 recovery use the [artifact handoff guide](V1_ARTIFACT_HANDOFF.md) and its
+original checksum list. For a new formal version, preserve relative paths in
+durable storage after confirming rights, and record the backup location and date. From
 `results/transfer/lfw_dev_100_five_model_v1/`, run
 `find formal -type f -print0 | sort -z | xargs -0 shasum -a 256 > formal_sha256.txt`
 and commit that list with the small JSON/CSV results. Restore the whole directory
