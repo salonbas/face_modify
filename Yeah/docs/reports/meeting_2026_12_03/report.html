@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yeah 研究進度報告｜2026-12-03</title>
+<title>Yeah 研究進度報告｜2026-12-10</title>
 <style>
 :root{
   --ink:#172e37;--muted:#45616a;--line:#d3dfdb;--paper:#fff;--bg:#eef3f1;
@@ -171,7 +171,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 </style></head>
 <body>
 <div class="shell">
-<aside><strong>教授 Meeting</strong><span class="note">2026.12.03 · 約 10 分鐘</span>
+<aside><strong>教授 Meeting</strong><span class="note">2026.12.10 · 約 10 分鐘</span>
 <nav aria-label="章節導覽">
 <a href="#benchmark">1. Development 100 五模型正式實驗</a>
 <a href="#mask">2. 空間遮罩與感知品質</a>
@@ -185,20 +185,20 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 </aside>
 <main>
 <header class="report-intro">
-<p class="kicker">階段性研究進度 · 10/29 → 12/02</p>
+<p class="kicker">階段性研究進度 · 10/29 → 12/09</p>
 <h1>人臉辨識對抗研究進度</h1>
 <p>從五模型正式實驗到基線複核，這次回報跨模型轉移、遮罩與影像處理的結果，以及如何用等有效面積檢驗選區效果。</p>
 </header>
 
 <section class="chapter" id="benchmark" aria-labelledby="benchmark-title">
-<p class="kicker">01 / 06　11/14 · Baseline V1 正式實驗</p>
+<p class="kicker">01 / 06　12/09 · Baseline V2 正式實驗</p>
 <h2 id="benchmark-title">Development 100 五模型正式實驗</h2>
-<p class="lede">10/29 已完成五模型校準與實驗規劃。本階段以 ArcFace 為白箱來源完成四方法實驗，使用四個黑箱評估同一批 PNG。100 人共 400 筆身份 × 方法紀錄，產出 372 張 PNG。</p>
+<p class="lede">10/29 已完成五模型校準與實驗規劃。本階段以 ArcFace 為白箱來源完成四方法實驗，使用四個黑箱評估同一批 PNG。100 人共 400 筆身份 × 方法紀錄，產出 372 張 PNG，28 筆為 ArcFace 乾淨偵測跳過。</p>
 <div class="evidence-figure">
 <h3>MI-FGSM 在四個黑箱均高於 PGD</h3>
 <div class="visual split">
         <div class="plot-wrap" id="asr-chart" tabindex="0" role="region" aria-label="五模型 ASR 圖"></div>
-        <div class="side-note"><small>四黑箱等權平均 ASR</small><strong>32.8% → 47.9%</strong><p>PGD → MI-FGSM<br><b class="figure-key">+15.1 pp</b></p></div>
+        <div class="side-note"><small>四黑箱等權平均 ASR</small><strong>31.3% → 42.5%</strong><p>PGD → MI-FGSM<br><b class="figure-key">+11.1 pp</b></p></div>
       </div>
 <p class="caption">標註為各模型的最高 ASR。共同 83 人適用於每個模型與方法。同身份獨立照片 A/B 的乾淨分數達固定門檻，且 A/B<sub>adv</sub> 跌破門檻，才計為成功。</p>
 </div>
@@ -206,56 +206,64 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <h3>PGD 在 ArcFace 的分數位移最大</h3>
 <div class="visual split">
         <div class="plot-wrap" id="cosine-chart" tabindex="0" role="region" aria-label="PGD Cosine Similarity 門檻圖"></div>
-        <div class="side-note"><small>ArcFace 平均 Cosine Similarity</small><strong>0.685 → −0.264</strong><p>固定門檻 τ = 0.141<br>ASR 依逐人跨門檻計算。</p></div>
+        <div class="side-note"><small>ArcFace 平均 Cosine Similarity</small><strong>0.685 → −0.274</strong><p>固定門檻 τ = 0.141<br>ASR 依逐人跨門檻計算。</p></div>
       </div>
 <p class="caption">Clean 與 Adversarial 均取共同 83 人的平均。門檻沿用 Calibration v2 名義 FAR 1% 操作點。樣本平均用來描述分數位移。</p>
 </div>
 <details class="evidence"><summary>正式數據、三種分母、門檻與資料來源</summary>
 <div class="evidence-content">
-<p class="takeaway">共同 83 人中，PGD 在白箱 ArcFace 為 100%，在四個黑箱平均為 32.8%。無遮罩 MI-FGSM 在四個黑箱均較高，平均為 47.9%（+15.1 pp）。</p>
+<p class="takeaway">共同 83 人中，PGD 在白箱 ArcFace 為 100%，在四個黑箱平均為 31.3%。無遮罩 MI-FGSM 在四個黑箱均較高，平均為 42.5%（+11.1 pp）。</p>
 <p>以 ArcFace 為生成來源，四個黑箱模型評估同一批 PNG。A 與 B 為同身份的兩張獨立照片。成功是乾淨 A/B 達到模型門檻 τ，且 A/B<sub>adv</sub> 跌破 τ。</p>
 <div class="stats"><div><b>100</b>Development 身份</div><div><b>400</b>身份 × 方法紀錄</div><div><b>372</b>PNG，每方法 93 張</div><div><b>83</b>共同合格身份</div></div>
 <p class="note">ArcFace 乾淨偵測失敗使每方法跳過 7 筆（共 28 筆）。共同 83 人須在五模型乾淨驗證皆通過，且每模型四方法均有對抗分數。各模型在這張圖的分母均為 83。</p>
-<h3>四方法 ASR，以同模型 PGD 為基準</h3><p class="note">橫條為 ASR；右側 pp 為與 PGD 的百分點差。黑箱平均為四模型等權，並非四個獨立樣本群。</p><div class="chart-grid"><div class="chart"><h4>ArcFace <span>白箱來源</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:100.0000000%"></i></div><strong>100.0%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:97.5903614%"></i></div><strong>97.6%<small>−2.4 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:84.3373494%"></i></div><strong>84.3%<small>−15.7 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:50.6024096%"></i></div><strong>50.6%<small>−49.4 pp</small></strong></div></div><div class="chart"><h4>FaceNet <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:16.8674699%"></i></div><strong>16.9%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:36.1445783%"></i></div><strong>36.1%<small>+19.3 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:20.4819277%"></i></div><strong>20.5%<small>+3.6 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:27.7108434%"></i></div><strong>27.7%<small>+10.8 pp</small></strong></div></div><div class="chart"><h4>AdaFace <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:49.3975904%"></i></div><strong>49.4%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:65.0602410%"></i></div><strong>65.1%<small>+15.7 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:22.8915663%"></i></div><strong>22.9%<small>−26.5 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:19.2771084%"></i></div><strong>19.3%<small>−30.1 pp</small></strong></div></div><div class="chart"><h4>MobileFaceNet <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:24.0963855%"></i></div><strong>24.1%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:37.3493976%"></i></div><strong>37.3%<small>+13.3 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:12.0481928%"></i></div><strong>12.0%<small>−12.0 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:10.8433735%"></i></div><strong>10.8%<small>−13.3 pp</small></strong></div></div><div class="chart"><h4>MagFace <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:40.9638554%"></i></div><strong>41.0%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:53.0120482%"></i></div><strong>53.0%<small>+12.0 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:19.2771084%"></i></div><strong>19.3%<small>−21.7 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:18.0722892%"></i></div><strong>18.1%<small>−22.9 pp</small></strong></div></div></div><h3>PGD 的驗證分數移動了多少？</h3>
+<h3>四方法 ASR，以同模型 PGD 為基準</h3><p class="note">橫條為 ASR；右側 pp 為與 PGD 的百分點差。黑箱平均為四模型等權，並非四個獨立樣本群。</p><div class="chart-grid"><div class="chart"><h4>ArcFace <span>白箱來源</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:100.0000000%"></i></div><strong>100.0%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:98.7951807%"></i></div><strong>98.8%<small>−1.2 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:86.7469880%"></i></div><strong>86.7%<small>−13.3 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:37.3493976%"></i></div><strong>37.3%<small>−62.7 pp</small></strong></div></div>
+<div class="chart"><h4>FaceNet <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:15.6626506%"></i></div><strong>15.7%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:27.7108434%"></i></div><strong>27.7%<small>+12.0 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:10.8433735%"></i></div><strong>10.8%<small>−4.8 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:16.8674699%"></i></div><strong>16.9%<small>+1.2 pp</small></strong></div></div>
+<div class="chart"><h4>AdaFace <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:42.1686747%"></i></div><strong>42.2%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:51.8072289%"></i></div><strong>51.8%<small>+9.6 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:20.4819277%"></i></div><strong>20.5%<small>−21.7 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:15.6626506%"></i></div><strong>15.7%<small>−26.5 pp</small></strong></div></div>
+<div class="chart"><h4>MobileFaceNet <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:24.0963855%"></i></div><strong>24.1%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:32.5301205%"></i></div><strong>32.5%<small>+8.4 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:12.0481928%"></i></div><strong>12.0%<small>−12.0 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:7.2289157%"></i></div><strong>7.2%<small>−16.9 pp</small></strong></div></div>
+<div class="chart"><h4>MagFace <span>黑箱轉移</span></h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>PGD</span><div class="track" aria-hidden="true"><i class="blue" style="width:43.3734940%"></i></div><strong>43.4%<small>基準</small></strong></div><div class="measure"><span>MI-FGSM</span><div class="track" aria-hidden="true"><i class="teal" style="width:57.8313253%"></i></div><strong>57.8%<small>+14.5 pp</small></strong></div><div class="measure"><span>PGD+Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:18.0722892%"></i></div><strong>18.1%<small>−25.3 pp</small></strong></div><div class="measure"><span>MI-FGSM+Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:15.6626506%"></i></div><strong>15.7%<small>−27.7 pp</small></strong></div></div></div><h3>PGD 的驗證分數移動了多少？</h3>
 <p class="note">圖用各模型有成對分數的 PNG（AdaFace 92，其餘 93）。左點為對抗平均、右點為乾淨平均；右欄數值依乾淨 → 對抗列出，Drop＝乾淨 − 對抗。ASR 由逐人跨門檻計算，平均分數只用來說明移動幅度。</p>
-<div class="chart cosine"><p class="legend"><span class="key dot-key orange"></span>Adversarial A/B<sub>adv</sub> <span class="key dot-key blue"></span>Clean A/B <span class="key dash-key"></span>固定 τ</p><div class="axis"><span></span><div><span>−1</span><span>−0.5</span><span>0</span><span>0.5</span><span>1</span></div><span></span></div><div class="measure"><span>ArcFace</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:37.12784046087084%;width:47.245094344297854%"></i><i class="dot adv" style="left:37.12784046087084%"></i><i class="dot clean" style="left:84.3729348051687%"></i><i class="threshold" style="left:57.0360466837883%"></i></div><strong>0.687 → -0.257<small>τ 0.141 · Drop 0.945</small></strong></div><div class="measure"><span>FaceNet</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:76.33197705735483%;width:10.184613834095188%"></i><i class="dot adv" style="left:76.33197705735483%"></i><i class="dot clean" style="left:86.51659089145002%"></i><i class="threshold" style="left:70.44293284416199%"></i></div><strong>0.730 → 0.527<small>τ 0.409 · Drop 0.204</small></strong></div><div class="measure"><span>AdaFace</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:57.962587280103925%;width:23.860636097798924%"></i><i class="dot adv" style="left:57.962587280103925%"></i><i class="dot clean" style="left:81.82322337790285%"></i><i class="threshold" style="left:57.34879970550537%"></i></div><strong>0.636 → 0.159<small>τ 0.147 · Drop 0.477</small></strong></div><div class="measure"><span>MobileFaceNet</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:61.92677514034188%;width:19.32351760161%"></i><i class="dot adv" style="left:61.92677514034188%"></i><i class="dot clean" style="left:81.25029274195188%"></i><i class="threshold" style="left:58.16569700837135%"></i></div><strong>0.625 → 0.239<small>τ 0.163 · Drop 0.386</small></strong></div><div class="measure"><span>MagFace</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:61.156720777977746%;width:25.77520205748892%"></i><i class="dot adv" style="left:61.156720777977746%"></i><i class="dot clean" style="left:86.93192283546666%"></i><i class="threshold" style="left:59.22495648264885%"></i></div><strong>0.739 → 0.223<small>τ 0.184 · Drop 0.516</small></strong></div></div><details><summary>正式數值｜三種 ASR 分母、四方法 cosine 與門檻</summary><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型</th><th scope="col">方法</th><th scope="col">可評估 ASR</th><th scope="col">Conditional ASR</th><th scope="col">共同 ASR</th><th scope="col">Clean → Adv</th><th scope="col">Drop</th><th scope="col">τ</th></tr></thead><tbody>
-<tr><th scope="row">ArcFace</th><td>PGD</td><td>93/93 (100.0%)</td><td>93/93 (100.0%)</td><td>83/83 (100.0%)</td><td>0.687 → -0.257</td><td>0.945</td><td>0.140721</td></tr>
-<tr><th scope="row">ArcFace</th><td>MI-FGSM</td><td>91/93 (97.8%)</td><td>91/93 (97.8%)</td><td>81/83 (97.6%)</td><td>0.687 → -0.052</td><td>0.740</td><td>0.140721</td></tr>
-<tr><th scope="row">ArcFace</th><td>PGD+Mask</td><td>76/93 (81.7%)</td><td>76/93 (81.7%)</td><td>70/83 (84.3%)</td><td>0.687 → 0.017</td><td>0.671</td><td>0.140721</td></tr>
-<tr><th scope="row">ArcFace</th><td>MI-FGSM+Mask</td><td>45/93 (48.4%)</td><td>45/93 (48.4%)</td><td>42/83 (50.6%)</td><td>0.687 → 0.152</td><td>0.536</td><td>0.140721</td></tr>
-<tr><th scope="row">FaceNet</th><td>PGD</td><td>15/93 (16.1%)</td><td>15/89 (16.9%)</td><td>14/83 (16.9%)</td><td>0.730 → 0.527</td><td>0.204</td><td>0.408859</td></tr>
-<tr><th scope="row">FaceNet</th><td>MI-FGSM</td><td>31/93 (33.3%)</td><td>31/89 (34.8%)</td><td>30/83 (36.1%)</td><td>0.730 → 0.443</td><td>0.287</td><td>0.408859</td></tr>
-<tr><th scope="row">FaceNet</th><td>PGD+Mask</td><td>18/93 (19.4%)</td><td>18/89 (20.2%)</td><td>17/83 (20.5%)</td><td>0.730 → 0.520</td><td>0.210</td><td>0.408859</td></tr>
-<tr><th scope="row">FaceNet</th><td>MI-FGSM+Mask</td><td>24/93 (25.8%)</td><td>24/89 (27.0%)</td><td>23/83 (27.7%)</td><td>0.730 → 0.493</td><td>0.237</td><td>0.408859</td></tr>
-<tr><th scope="row">AdaFace</th><td>PGD</td><td>41/92 (44.6%)</td><td>41/86 (47.7%)</td><td>41/83 (49.4%)</td><td>0.636 → 0.159</td><td>0.477</td><td>0.146976</td></tr>
-<tr><th scope="row">AdaFace</th><td>MI-FGSM</td><td>56/92 (60.9%)</td><td>56/86 (65.1%)</td><td>54/83 (65.1%)</td><td>0.636 → 0.115</td><td>0.522</td><td>0.146976</td></tr>
-<tr><th scope="row">AdaFace</th><td>PGD+Mask</td><td>19/92 (20.7%)</td><td>19/86 (22.1%)</td><td>19/83 (22.9%)</td><td>0.636 → 0.235</td><td>0.402</td><td>0.146976</td></tr>
-<tr><th scope="row">AdaFace</th><td>MI-FGSM+Mask</td><td>16/92 (17.4%)</td><td>16/86 (18.6%)</td><td>16/83 (19.3%)</td><td>0.636 → 0.243</td><td>0.394</td><td>0.146976</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>PGD</td><td>22/93 (23.7%)</td><td>22/93 (23.7%)</td><td>20/83 (24.1%)</td><td>0.625 → 0.239</td><td>0.386</td><td>0.163314</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM</td><td>33/93 (35.5%)</td><td>33/93 (35.5%)</td><td>31/83 (37.3%)</td><td>0.625 → 0.199</td><td>0.426</td><td>0.163314</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>PGD+Mask</td><td>11/93 (11.8%)</td><td>11/93 (11.8%)</td><td>10/83 (12.0%)</td><td>0.625 → 0.336</td><td>0.289</td><td>0.163314</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM+Mask</td><td>10/93 (10.8%)</td><td>10/93 (10.8%)</td><td>9/83 (10.8%)</td><td>0.625 → 0.336</td><td>0.289</td><td>0.163314</td></tr>
-<tr><th scope="row">MagFace</th><td>PGD</td><td>36/93 (38.7%)</td><td>36/93 (38.7%)</td><td>34/83 (41.0%)</td><td>0.739 → 0.223</td><td>0.516</td><td>0.184499</td></tr>
-<tr><th scope="row">MagFace</th><td>MI-FGSM</td><td>48/93 (51.6%)</td><td>48/93 (51.6%)</td><td>44/83 (53.0%)</td><td>0.739 → 0.160</td><td>0.579</td><td>0.184499</td></tr>
-<tr><th scope="row">MagFace</th><td>PGD+Mask</td><td>18/93 (19.4%)</td><td>18/93 (19.4%)</td><td>16/83 (19.3%)</td><td>0.739 → 0.298</td><td>0.441</td><td>0.184499</td></tr>
-<tr><th scope="row">MagFace</th><td>MI-FGSM+Mask</td><td>17/93 (18.3%)</td><td>17/93 (18.3%)</td><td>15/83 (18.1%)</td><td>0.739 → 0.306</td><td>0.433</td><td>0.184499</td></tr>
-</tbody></table></div><p>可評估分母要求存在 PNG 且乾淨與對抗分數均有效；Conditional 再要求該模型乾淨通過。固定門檻取自 Calibration v2 名義 FAR 1% 操作點。Held-out FAR 依 ArcFace、FaceNet、AdaFace、MobileFaceNet、MagFace 分別為 7/497、8/500、5/497、12/497、11/497。</p></details><details><summary>AdaFace 紀錄核對｜分母一致，缺分原因欄位不同</summary><p>11/14 摘要將每方法一筆缺分歸為 adversarial detection error。原始四方法 evaluation 皆記載 Eric_Hinske 的錯誤來自 A（<code>AdaFace alignment failed: Eric_Hinske:A</code>）。12/02 Original 逐筆記錄亦列 A 對齊失敗、B 無錯誤、X 無獨立錯誤欄。由於缺少配對分數，資料無法確認該筆 X 的偵測結果。每方法可評估分母均為 92、乾淨合格且可評估為 86，共同 83 人和成功數均維持同一口徑。</p><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v1/formal/pgd/evaluations/Eric_Hinske.json">V1 PGD 原始 evaluation</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/adaface.json">12/02 原始條件逐筆紀錄</a></p></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/REPORT.md">11/14 正式報告</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/per_identity_scores.csv">逐身份分數</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md">12/02 交叉複核</a></p>
+<div class="chart cosine"><p class="legend"><span class="key dot-key orange"></span>Adversarial A/B<sub>adv</sub> <span class="key dot-key blue"></span>Clean A/B <span class="key dash-key"></span>固定 τ</p><div class="axis"><span></span><div><span>−1</span><span>−0.5</span><span>0</span><span>0.5</span><span>1</span></div><span></span></div><div class="measure"><span>ArcFace</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:36.5807658%;width:47.7921675%"></i><i class="dot adv" style="left:36.5807658%"></i><i class="dot clean" style="left:84.3729334%"></i><i class="threshold" style="left:57.0360467%"></i></div><strong>0.687 → −0.268<small>τ 0.141 · Drop 0.956</small></strong></div>
+<div class="measure"><span>FaceNet</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:76.1285193%;width:10.3880696%"></i><i class="dot adv" style="left:76.1285193%"></i><i class="dot clean" style="left:86.5165889%"></i><i class="threshold" style="left:70.4429328%"></i></div><strong>0.730 → 0.523<small>τ 0.409 · Drop 0.208</small></strong></div>
+<div class="measure"><span>AdaFace</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:57.7525967%;width:24.0706257%"></i><i class="dot adv" style="left:57.7525967%"></i><i class="dot clean" style="left:81.8232224%"></i><i class="threshold" style="left:57.3487997%"></i></div><strong>0.636 → 0.155<small>τ 0.147 · Drop 0.481</small></strong></div>
+<div class="measure"><span>MobileFaceNet</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:61.8088216%;width:19.4414702%"></i><i class="dot adv" style="left:61.8088216%"></i><i class="dot clean" style="left:81.2502918%"></i><i class="threshold" style="left:58.1656970%"></i></div><strong>0.625 → 0.236<small>τ 0.163 · Drop 0.389</small></strong></div>
+<div class="measure"><span>MagFace</span><div class="cos-track" aria-hidden="true"><i class="connector" style="left:60.6513898%;width:26.2805330%"></i><i class="dot adv" style="left:60.6513898%"></i><i class="dot clean" style="left:86.9319227%"></i><i class="threshold" style="left:59.2249565%"></i></div><strong>0.739 → 0.213<small>τ 0.184 · Drop 0.526</small></strong></div></div><details><summary>正式數值｜三種 ASR 分母、四方法 cosine 與門檻</summary><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型</th><th scope="col">方法</th><th scope="col">可評估 ASR</th><th scope="col">Conditional ASR</th><th scope="col">共同 ASR</th><th scope="col">Clean → Adv</th><th scope="col">Drop</th><th scope="col">τ</th><th scope="col">A／B／B<sub>adv</sub> 失敗</th></tr></thead><tbody>
+<tr><th scope="row">ArcFace</th><td>PGD</td><td>93/93 (100.0%)</td><td>93/93 (100.0%)</td><td>83/83 (100.0%)</td><td>0.687 → −0.268</td><td>0.956</td><td>0.140721</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">ArcFace</th><td>MI-FGSM</td><td>92/93 (98.9%)</td><td>92/93 (98.9%)</td><td>82/83 (98.8%)</td><td>0.687 → −0.044</td><td>0.732</td><td>0.140721</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">ArcFace</th><td>PGD+Mask</td><td>79/93 (84.9%)</td><td>79/93 (84.9%)</td><td>72/83 (86.7%)</td><td>0.687 → 0.020</td><td>0.668</td><td>0.140721</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">ArcFace</th><td>MI-FGSM+Mask</td><td>35/93 (37.6%)</td><td>35/93 (37.6%)</td><td>31/83 (37.3%)</td><td>0.687 → 0.166</td><td>0.521</td><td>0.140721</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">FaceNet</th><td>PGD</td><td>14/93 (15.1%)</td><td>14/89 (15.7%)</td><td>13/83 (15.7%)</td><td>0.730 → 0.523</td><td>0.208</td><td>0.408859</td><td>0 / 0 / 0</td></tr>
+<tr><th scope="row">FaceNet</th><td>MI-FGSM</td><td>24/93 (25.8%)</td><td>24/89 (27.0%)</td><td>23/83 (27.7%)</td><td>0.730 → 0.463</td><td>0.267</td><td>0.408859</td><td>0 / 0 / 0</td></tr>
+<tr><th scope="row">FaceNet</th><td>PGD+Mask</td><td>10/93 (10.8%)</td><td>10/89 (11.2%)</td><td>9/83 (10.8%)</td><td>0.730 → 0.535</td><td>0.195</td><td>0.408859</td><td>0 / 0 / 0</td></tr>
+<tr><th scope="row">FaceNet</th><td>MI-FGSM+Mask</td><td>15/93 (16.1%)</td><td>15/89 (16.9%)</td><td>14/83 (16.9%)</td><td>0.730 → 0.513</td><td>0.217</td><td>0.408859</td><td>0 / 0 / 0</td></tr>
+<tr><th scope="row">AdaFace</th><td>PGD</td><td>37/92 (40.2%)</td><td>37/86 (43.0%)</td><td>35/83 (42.2%)</td><td>0.636 → 0.155</td><td>0.481</td><td>0.146976</td><td>1 / 0 / 0</td></tr>
+<tr><th scope="row">AdaFace</th><td>MI-FGSM</td><td>45/92 (48.9%)</td><td>45/86 (52.3%)</td><td>43/83 (51.8%)</td><td>0.636 → 0.131</td><td>0.505</td><td>0.146976</td><td>1 / 0 / 0</td></tr>
+<tr><th scope="row">AdaFace</th><td>PGD+Mask</td><td>17/92 (18.5%)</td><td>17/86 (19.8%)</td><td>17/83 (20.5%)</td><td>0.636 → 0.248</td><td>0.389</td><td>0.146976</td><td>1 / 0 / 0</td></tr>
+<tr><th scope="row">AdaFace</th><td>MI-FGSM+Mask</td><td>13/92 (14.1%)</td><td>13/86 (15.1%)</td><td>13/83 (15.7%)</td><td>0.636 → 0.269</td><td>0.368</td><td>0.146976</td><td>1 / 0 / 0</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>PGD</td><td>22/93 (23.7%)</td><td>22/93 (23.7%)</td><td>20/83 (24.1%)</td><td>0.625 → 0.236</td><td>0.389</td><td>0.163314</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM</td><td>31/93 (33.3%)</td><td>31/93 (33.3%)</td><td>27/83 (32.5%)</td><td>0.625 → 0.211</td><td>0.414</td><td>0.163314</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>PGD+Mask</td><td>10/93 (10.8%)</td><td>10/93 (10.8%)</td><td>10/83 (12.0%)</td><td>0.625 → 0.342</td><td>0.283</td><td>0.163314</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM+Mask</td><td>6/93 (6.5%)</td><td>6/93 (6.5%)</td><td>6/83 (7.2%)</td><td>0.625 → 0.352</td><td>0.273</td><td>0.163314</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MagFace</th><td>PGD</td><td>40/93 (43.0%)</td><td>40/93 (43.0%)</td><td>36/83 (43.4%)</td><td>0.739 → 0.213</td><td>0.526</td><td>0.184499</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MagFace</th><td>MI-FGSM</td><td>53/93 (57.0%)</td><td>53/93 (57.0%)</td><td>48/83 (57.8%)</td><td>0.739 → 0.164</td><td>0.574</td><td>0.184499</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MagFace</th><td>PGD+Mask</td><td>16/93 (17.2%)</td><td>16/93 (17.2%)</td><td>15/83 (18.1%)</td><td>0.739 → 0.307</td><td>0.432</td><td>0.184499</td><td>5 / 2 / 0</td></tr>
+<tr><th scope="row">MagFace</th><td>MI-FGSM+Mask</td><td>14/93 (15.1%)</td><td>14/93 (15.1%)</td><td>13/83 (15.7%)</td><td>0.739 → 0.320</td><td>0.419</td><td>0.184499</td><td>5 / 2 / 0</td></tr>
+</tbody></table></div><p>可評估分母要求存在 PNG 且乾淨與對抗分數均有效；Conditional 再要求該模型乾淨通過。固定門檻取自 Calibration v2 名義 FAR 1% 操作點。Held-out FAR 依 ArcFace、FaceNet、AdaFace、MobileFaceNet、MagFace 分別為 7/497、8/500、5/497、12/497、11/497。</p></details><details><summary>失敗紀錄｜ArcFace 乾淨跳過與 AdaFace 缺分</summary><p>ArcFace 每方法有 5 筆 A 與 2 筆 B 偵測失敗，均跳過生成。AdaFace 在已產生的 PNG 中，Eric_Hinske 的 A 對齊失敗，故每方法 92 筆可評估、86 筆乾淨合格且可評估。正式表的 A／B 欄含乾淨紀錄，B<sub>adv</sub> 偵測錯誤獨立計數，Original 五模型均為 0。</p><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v2/formal/pgd/evaluations/Eric_Hinske.json">V2 PGD 原始 evaluation</a></p></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/REPORT.md">V2 正式報告</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/model_method_metrics.csv">五模型統計</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/per_identity_scores.csv">逐身份分數</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/common_cohort.json">共同身份名單</a></p>
 </div>
 </details>
 </section>
 
 <section class="chapter" id="mask" aria-labelledby="mask-title">
-<p class="kicker">02 / 06　12/02 · Baseline V1 成對分析</p>
+<p class="kicker">02 / 06　12/09 · Baseline V2 成對分析</p>
 <h2 id="mask-title">空間遮罩與感知品質</h2>
-<p class="lede">在同一批既有 Baseline V1 PNG 上，分別以無遮罩 PGD、MI-FGSM 為基準，檢查 Landmark-SLIC 帶來的品質與轉移取捨。</p>
+<p class="lede">在同一批 Baseline V2 正式 PNG 上，分別以無遮罩 PGD、MI-FGSM 為基準，檢查 Landmark-SLIC 帶來的品質與轉移取捨。</p>
 <div class="evidence-figure">
 <h3>遮罩使影像更接近原圖，平均轉移率也下降</h3>
 <div class="visual plot-wrap" id="quality-chart" tabindex="0" role="region" aria-label="感知品質與黑箱 ASR 圖"></div>
-<p class="caption"><strong class="figure-key">PGD+Mask 的三項品質指標最接近理想值</strong>，相對無遮罩 PGD，SSIM +0.0176、LPIPS −0.0270、DISTS −0.0304。品質比較每方法 93 張 PNG，ASR 為四黑箱等權、共同 83 人。肉眼可察覺性仍待人因驗證。</p>
-<p class="caption">兩方法實際修改像素比例皆約由 <strong class="figure-key">30.2% 降至 12.2%</strong>（相對減少約 60%）。<strong class="figure-key">186 張</strong>加遮罩的 PNG 均無遮罩外修改。</p>
+<p class="caption"><strong class="figure-key">PGD+Mask 的三項品質指標最接近理想值</strong>，相對無遮罩 PGD，SSIM +0.0178、LPIPS −0.0272、DISTS −0.0311。品質比較每方法 93 張 PNG，ASR 為四黑箱等權、共同 83 人。肉眼可察覺性仍待人因驗證。</p>
+<p class="caption">兩方法實際修改像素比例分別由 30.2% 與 30.3% 降至約 <strong class="figure-key">12.2%</strong>（相對減少約 60%）。<strong class="figure-key">186 張</strong>加遮罩的 PNG 均無遮罩外修改。</p>
 </div>
 <div class="evidence-figure">
-<h3>09/30 封存示例｜遮罩與擾動位置</h3>
+<h3>09/30 歷史示例（正式基準前）｜遮罩與擾動位置</h3>
 <div class="visual image-strip">
         <figure><img src="../meeting_2026_09_30/assets/original.png" alt="歷史樣本原圖"><figcaption>原圖 B</figcaption></figure>
         <figure><img src="../meeting_2026_09_30/assets/final_mask.png" alt="白色為允許修改的區域"><figcaption>二值遮罩</figcaption></figure>
@@ -267,219 +275,220 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <details class="evidence"><summary>品質與像素統計、成對檢定與資料來源</summary>
 <div class="evidence-content">
 <p class="takeaway">加入 Landmark-SLIC 後，兩種方法的 SSIM 都更接近 1，LPIPS 與 DISTS 都更接近 0。四黑箱平均 Transfer ASR 同時下降，MI-FGSM 的降幅較大。</p>
-<h3>Transfer ASR｜各自無遮罩方法為基準</h3><p class="note">四黑箱等權平均，同一 83 人；差值為加入 Mask 減無遮罩。品質指標以原始分數差表示，面積以全圖像素占比及百分點差表示。</p><div class="chart-grid"><div class="chart"><h4>PGD → PGD+Mask</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>無遮罩基準</span><div class="track" aria-hidden="true"><i class="blue" style="width:32.8313253%"></i></div><strong>32.8%</strong></div><div class="measure"><span>加入 Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:18.6746988%"></i></div><strong>18.7%</strong></div><p class="chart-note">黑箱平均差 <b>−14.2 pp</b></p></div><div class="chart"><h4>MI-FGSM → MI-FGSM+Mask</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>無遮罩基準</span><div class="track" aria-hidden="true"><i class="teal" style="width:47.8915663%"></i></div><strong>47.9%</strong></div><div class="measure"><span>加入 Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:18.9759036%"></i></div><strong>19.0%</strong></div><p class="chart-note">黑箱平均差 <b>−28.9 pp</b></p></div></div><h3>感知品質與面積｜同一批 B，每方法 93 張 PNG</h3><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">方法</th><th scope="col">指標</th><th scope="col">理想值／用途</th><th scope="col">無遮罩</th><th scope="col">加 Mask</th><th scope="col">變化</th></tr></thead><tbody>
-<tr><th scope="row">PGD</th><td>SSIM</td><td>↑ 1</td><td>0.9683</td><td>0.9859</td><td>+0.0176</td></tr>
-<tr><th scope="row">PGD</th><td>LPIPS</td><td>↓ 0</td><td>0.0412</td><td>0.0143</td><td>-0.0270</td></tr>
-<tr><th scope="row">PGD</th><td>DISTS</td><td>↓ 0</td><td>0.0494</td><td>0.0190</td><td>-0.0304</td></tr>
+<h3>Transfer ASR｜各自無遮罩方法為基準</h3><p class="note">四黑箱等權平均，同一 83 人；差值為加入 Mask 減無遮罩。品質指標以原始分數差表示，面積以全圖像素占比及百分點差表示。</p><div class="chart-grid"><div class="chart"><h4>PGD → PGD+Mask</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>無遮罩基準</span><div class="track" aria-hidden="true"><i class="blue" style="width:31.3253012%"></i></div><strong>31.3%</strong></div><div class="measure"><span>加入 Mask</span><div class="track" aria-hidden="true"><i class="violet" style="width:15.3614458%"></i></div><strong>15.4%</strong></div><p class="chart-note">黑箱平均差 <b>−16.0 pp</b></p></div>
+<div class="chart"><h4>MI-FGSM → MI-FGSM+Mask</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><div class="measure"><span>無遮罩基準</span><div class="track" aria-hidden="true"><i class="teal" style="width:42.4698795%"></i></div><strong>42.5%</strong></div><div class="measure"><span>加入 Mask</span><div class="track" aria-hidden="true"><i class="orange" style="width:13.8554217%"></i></div><strong>13.9%</strong></div><p class="chart-note">黑箱平均差 <b>−28.6 pp</b></p></div></div><h3>感知品質與面積｜同一批 B，每方法 93 張 PNG</h3><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">方法</th><th scope="col">指標</th><th scope="col">理想值／用途</th><th scope="col">無遮罩</th><th scope="col">加 Mask</th><th scope="col">變化</th></tr></thead><tbody>
+<tr><th scope="row">PGD</th><td>SSIM</td><td>↑ 1</td><td>0.9682</td><td>0.9860</td><td>+0.0178</td></tr>
+<tr><th scope="row">PGD</th><td>LPIPS</td><td>↓ 0</td><td>0.0415</td><td>0.0143</td><td>−0.0272</td></tr>
+<tr><th scope="row">PGD</th><td>DISTS</td><td>↓ 0</td><td>0.0501</td><td>0.0190</td><td>−0.0310</td></tr>
 <tr><th scope="row">PGD</th><td>允許修改面積</td><td>空間預算</td><td>100.00%</td><td>12.64%</td><td>−87.4 pp</td></tr>
-<tr><th scope="row">PGD</th><td>實際修改面積</td><td>像素統計</td><td>30.23%</td><td>12.18%</td><td>−18.0 pp</td></tr>
-<tr><th scope="row">MI-FGSM</th><td>SSIM</td><td>↑ 1</td><td>0.9356</td><td>0.9767</td><td>+0.0412</td></tr>
-<tr><th scope="row">MI-FGSM</th><td>LPIPS</td><td>↓ 0</td><td>0.0839</td><td>0.0249</td><td>-0.0590</td></tr>
-<tr><th scope="row">MI-FGSM</th><td>DISTS</td><td>↓ 0</td><td>0.0698</td><td>0.0257</td><td>-0.0441</td></tr>
+<tr><th scope="row">PGD</th><td>實際修改面積</td><td>像素統計</td><td>30.23%</td><td>12.18%</td><td>−18.1 pp</td></tr>
+<tr><th scope="row">MI-FGSM</th><td>SSIM</td><td>↑ 1</td><td>0.9373</td><td>0.9776</td><td>+0.0402</td></tr>
+<tr><th scope="row">MI-FGSM</th><td>LPIPS</td><td>↓ 0</td><td>0.0820</td><td>0.0236</td><td>−0.0585</td></tr>
+<tr><th scope="row">MI-FGSM</th><td>DISTS</td><td>↓ 0</td><td>0.0676</td><td>0.0249</td><td>−0.0427</td></tr>
 <tr><th scope="row">MI-FGSM</th><td>允許修改面積</td><td>空間預算</td><td>100.00%</td><td>12.64%</td><td>−87.4 pp</td></tr>
 <tr><th scope="row">MI-FGSM</th><td>實際修改面積</td><td>像素統計</td><td>30.25%</td><td>12.19%</td><td>−18.1 pp</td></tr>
 </tbody></table></div><p class="note">品質比較為乾淨 B 與 B<sub>adv</sub>。任一 RGB 通道不同即計為修改像素。遮罩外改動為 0。感知指標支持影像更接近原圖，肉眼可察覺性仍需人因驗證。</p>
-<div class="callout"><b>FaceNet 的兩個邊界案例</b><p>PGD 加 Mask 淨增 3 人（+3.6 pp，95% CI −3.6 至 +12.0）；MI-FGSM 加 Mask 淨減 7 人（−8.4 pp，95% CI −15.7 至 −1.2）。後者的區間未跨零，但雙尾 exact McNemar p＝0.0654。離散配對資料的兩種方法可有邊界差異。依原分析規範以 exact p 判讀，兩個案例在 0.05 門檻下均未達顯著。</p></div><details><summary>完整成對證據｜20 個比較、95% CI 與 exact McNemar</summary><p>成對 bootstrap 按身份重抽 20,000 次。成功數為前法／後法，得失為由後法換到前法的成功增加／減少。所有 p 值屬探索性，未作多重比較校正。</p><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型</th><th scope="col">前法 − 後法</th><th scope="col">n</th><th scope="col">成功數</th><th scope="col">得／失</th><th scope="col">差（pp）</th><th scope="col">95% CI（pp）</th><th scope="col">雙尾 p</th></tr></thead><tbody>
-<tr><th scope="row">ArcFace</th><td>MI-FGSM - PGD</td><td>83</td><td>81 / 83</td><td>0 / 2</td><td>−2.4</td><td>[−6.0, +0.0]</td><td>0.5</td></tr>
-<tr><th scope="row">ArcFace</th><td>PGD+Mask - PGD</td><td>83</td><td>70 / 83</td><td>0 / 13</td><td>−15.7</td><td>[−24.1, −8.4]</td><td>0.0002441</td></tr>
-<tr><th scope="row">ArcFace</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>42 / 81</td><td>0 / 39</td><td>−47.0</td><td>[−57.8, −36.1]</td><td>3.638e-12</td></tr>
-<tr><th scope="row">ArcFace</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>42 / 70</td><td>0 / 28</td><td>−33.7</td><td>[−44.6, −24.1]</td><td>7.451e-09</td></tr>
-<tr><th scope="row">FaceNet</th><td>MI-FGSM - PGD</td><td>83</td><td>30 / 14</td><td>19 / 3</td><td>+19.3</td><td>[+9.6, +30.1]</td><td>0.0008554</td></tr>
-<tr><th scope="row">FaceNet</th><td>PGD+Mask - PGD</td><td>83</td><td>17 / 14</td><td>7 / 4</td><td>+3.6</td><td>[−3.6, +12.0]</td><td>0.5488</td></tr>
-<tr><th scope="row">FaceNet</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>23 / 30</td><td>2 / 9</td><td>−8.4</td><td>[−15.7, −1.2]</td><td>0.06543</td></tr>
-<tr><th scope="row">FaceNet</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>23 / 17</td><td>9 / 3</td><td>+7.2</td><td>[−1.2, +15.7]</td><td>0.146</td></tr>
-<tr><th scope="row">AdaFace</th><td>MI-FGSM - PGD</td><td>83</td><td>54 / 41</td><td>16 / 3</td><td>+15.7</td><td>[+6.0, +25.3]</td><td>0.004425</td></tr>
-<tr><th scope="row">AdaFace</th><td>PGD+Mask - PGD</td><td>83</td><td>19 / 41</td><td>1 / 23</td><td>−26.5</td><td>[−36.1, −16.9]</td><td>2.98e-06</td></tr>
-<tr><th scope="row">AdaFace</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>16 / 54</td><td>1 / 39</td><td>−45.8</td><td>[−56.6, −34.9]</td><td>7.458e-11</td></tr>
-<tr><th scope="row">AdaFace</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>16 / 19</td><td>0 / 3</td><td>−3.6</td><td>[−8.4, +0.0]</td><td>0.25</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM - PGD</td><td>83</td><td>31 / 20</td><td>11 / 0</td><td>+13.3</td><td>[+6.0, +20.5]</td><td>0.0009766</td></tr>
+<div class="callout"><b>FaceNet 的 PGD 遮罩效果方向翻轉</b><p>同一五模型共同口徑下，V1 的 PGD 加 Mask 為 +3.6 pp（14/83 → 17/83），V2 為 −4.8 pp（13/83 → 9/83，95% CI −12.0 至 +1.2，雙尾 exact McNemar p＝0.2891）。方向因版本而異，兩版 PGD 的區間均跨零。MI-FGSM 遮罩效果兩版皆下降（V1 −8.4 pp，V2 −10.8 pp，23/83 → 14/83，95% CI −18.1 至 −4.8，p＝0.00391）。這些是未校正的探索性比較。</p></div><details><summary>完整成對證據｜20 個比較、95% CI 與 exact McNemar</summary><p>成對 bootstrap 按身份重抽 20,000 次。成功數為前法／後法，得失為由後法換到前法的成功增加／減少。所有 p 值屬探索性，未作多重比較校正。</p><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型</th><th scope="col">前法 − 後法</th><th scope="col">n</th><th scope="col">成功數</th><th scope="col">得／失</th><th scope="col">差（pp）</th><th scope="col">95% CI（pp）</th><th scope="col">雙尾 p</th></tr></thead><tbody>
+<tr><th scope="row">ArcFace</th><td>MI-FGSM - PGD</td><td>83</td><td>82 / 83</td><td>0 / 1</td><td>−1.2</td><td>[−3.6, +0.0]</td><td>1</td></tr>
+<tr><th scope="row">ArcFace</th><td>PGD+Mask - PGD</td><td>83</td><td>72 / 83</td><td>0 / 11</td><td>−13.3</td><td>[−20.5, −6.0]</td><td>0.0009766</td></tr>
+<tr><th scope="row">ArcFace</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>31 / 82</td><td>0 / 51</td><td>−61.4</td><td>[−72.3, −50.6]</td><td>8.882e-16</td></tr>
+<tr><th scope="row">ArcFace</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>31 / 72</td><td>0 / 41</td><td>−49.4</td><td>[−60.2, −38.6]</td><td>9.095e-13</td></tr>
+<tr><th scope="row">FaceNet</th><td>MI-FGSM - PGD</td><td>83</td><td>23 / 13</td><td>11 / 1</td><td>+12.0</td><td>[+4.8, +20.5]</td><td>0.006348</td></tr>
+<tr><th scope="row">FaceNet</th><td>PGD+Mask - PGD</td><td>83</td><td>9 / 13</td><td>2 / 6</td><td>−4.8</td><td>[−12.0, +1.2]</td><td>0.2891</td></tr>
+<tr><th scope="row">FaceNet</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>14 / 23</td><td>0 / 9</td><td>−10.8</td><td>[−18.1, −4.8]</td><td>0.003906</td></tr>
+<tr><th scope="row">FaceNet</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>14 / 9</td><td>8 / 3</td><td>+6.0</td><td>[−1.2, +14.5]</td><td>0.2266</td></tr>
+<tr><th scope="row">AdaFace</th><td>MI-FGSM - PGD</td><td>83</td><td>43 / 35</td><td>10 / 2</td><td>+9.6</td><td>[+2.4, +18.1]</td><td>0.03857</td></tr>
+<tr><th scope="row">AdaFace</th><td>PGD+Mask - PGD</td><td>83</td><td>17 / 35</td><td>2 / 20</td><td>−21.7</td><td>[−31.3, −12.0]</td><td>0.0001211</td></tr>
+<tr><th scope="row">AdaFace</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>13 / 43</td><td>0 / 30</td><td>−36.1</td><td>[−47.0, −26.5]</td><td>1.863e-09</td></tr>
+<tr><th scope="row">AdaFace</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>13 / 17</td><td>0 / 4</td><td>−4.8</td><td>[−9.6, −1.2]</td><td>0.125</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM - PGD</td><td>83</td><td>27 / 20</td><td>7 / 0</td><td>+8.4</td><td>[+2.4, +14.5]</td><td>0.01562</td></tr>
 <tr><th scope="row">MobileFaceNet</th><td>PGD+Mask - PGD</td><td>83</td><td>10 / 20</td><td>1 / 11</td><td>−12.0</td><td>[−20.5, −4.8]</td><td>0.006348</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>9 / 31</td><td>0 / 22</td><td>−26.5</td><td>[−36.1, −16.9]</td><td>4.768e-07</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>9 / 10</td><td>1 / 2</td><td>−1.2</td><td>[−6.0, +2.4]</td><td>1</td></tr>
-<tr><th scope="row">MagFace</th><td>MI-FGSM - PGD</td><td>83</td><td>44 / 34</td><td>14 / 4</td><td>+12.0</td><td>[+2.4, +21.7]</td><td>0.03088</td></tr>
-<tr><th scope="row">MagFace</th><td>PGD+Mask - PGD</td><td>83</td><td>16 / 34</td><td>4 / 22</td><td>−21.7</td><td>[−32.5, −10.8]</td><td>0.0005335</td></tr>
-<tr><th scope="row">MagFace</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>15 / 44</td><td>0 / 29</td><td>−34.9</td><td>[−45.8, −25.3]</td><td>3.725e-09</td></tr>
-<tr><th scope="row">MagFace</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>15 / 16</td><td>2 / 3</td><td>−1.2</td><td>[−6.0, +3.6]</td><td>1</td></tr>
-</tbody></table></div></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/pixel_summary.csv">正式像素稽核</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/quality_summary.csv">品質摘要</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/paired_comparisons.csv">成對比較 CSV</a></p>
+<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>6 / 27</td><td>0 / 21</td><td>−25.3</td><td>[−34.9, −15.7]</td><td>9.537e-07</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>6 / 10</td><td>1 / 5</td><td>−4.8</td><td>[−10.8, +0.0]</td><td>0.2188</td></tr>
+<tr><th scope="row">MagFace</th><td>MI-FGSM - PGD</td><td>83</td><td>48 / 36</td><td>13 / 1</td><td>+14.5</td><td>[+6.0, +22.9]</td><td>0.001831</td></tr>
+<tr><th scope="row">MagFace</th><td>PGD+Mask - PGD</td><td>83</td><td>15 / 36</td><td>1 / 22</td><td>−25.3</td><td>[−34.9, −15.7]</td><td>5.722e-06</td></tr>
+<tr><th scope="row">MagFace</th><td>MI-FGSM+Mask - MI-FGSM</td><td>83</td><td>13 / 48</td><td>0 / 35</td><td>−42.2</td><td>[−53.0, −31.3]</td><td>5.821e-11</td></tr>
+<tr><th scope="row">MagFace</th><td>MI-FGSM+Mask - PGD+Mask</td><td>83</td><td>13 / 15</td><td>2 / 4</td><td>−2.4</td><td>[−8.4, +3.6]</td><td>0.6875</td></tr>
+</tbody></table></div></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/pixel_summary.csv">V2 品質與像素摘要</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/pixel_validation.csv">逐圖像素稽核</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/paired_comparisons.csv">V2 成對比較</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/paired_comparisons.csv">V1 歷史成對比較</a></p>
 </div>
 </details>
 </section>
 
 <section class="chapter" id="robustness" aria-labelledby="robustness-title">
-<p class="kicker">03 / 06　12/02 · Baseline V1 既有 PNG 重評</p>
+<p class="kicker">03 / 06　12/09 · Baseline V2 正式 PNG 評估</p>
 <h2 id="robustness-title">影像處理穩健性</h2>
 <p class="lede">為確認 Original 的轉移結果能否延續到常見影像處理，本階段將 JPEG Q75、縮放 50% 與 Gaussian Blur 分別套用到 A、B 與 B<sub>adv</sub>，沿用各模型固定門檻重評。</p>
 <p class="caption">重用 <strong class="figure-key">372 張 PNG</strong>，五模型 × 四方法 × 四條件共 <strong class="figure-key">80 格結果</strong>。</p>
 <div class="evidence-figure">
-<h3>48 格黑箱配對比較中，47 格 ASR 下降</h3>
+<h3>縮放與模糊下，16 格黑箱配對 ASR 各自全數下降</h3>
 <div class="visual split">
         <div class="plot-wrap" id="processing-chart" tabindex="0" role="region" aria-label="整體配對 ASR 圖"></div>
-        <div class="side-note"><small>四黑箱 × 四方法 · 等權平均</small><strong>−15.4 pp</strong><p>縮放的平均降幅最大<br>其後為模糊與 JPEG</p></div>
+        <div class="side-note"><small>四黑箱 × 四方法 · 等權平均</small><strong>−14.8 pp</strong><p>模糊的平均降幅<br>縮放 −14.6 pp、JPEG −4.6 pp</p></div>
       </div>
-<p class="caption">每個處理各自使用同身份、同分母的 Original 端點。跨處理的配對 cohort 可不同。47 格為觀察到的下降方向，顯著性須逐格判讀。正常驗證亦會改變，處理後 FAR 尚待估計。</p>
+<p class="caption">每個處理各自使用同身份、同分母的 Original 端點。跨處理的配對 cohort 可不同。48 格中有 44 格下降，顯著性須逐格判讀。正常驗證亦會改變，處理後 FAR 尚待估計。</p>
 </div>
 <div class="evidence-figure">
-<h3>代表案例｜MagFace 的 PGD 在縮放後下降 34.4 pp</h3>
+<h3>代表案例｜MagFace 的 PGD 在縮放後下降 37.6 pp</h3>
 <div class="visual example-layout">
         <div class="image-strip">
-          <figure><img src="assets/processing-original.png" alt="Michelle Collins 的 V1 PGD 原始 PNG"><figcaption>Original</figcaption></figure>
-          <figure><img src="assets/processing-jpeg75.png" alt="同一 PGD PNG 經 JPEG Q75 處理"><figcaption>JPEG Q75</figcaption></figure>
-          <figure><img src="assets/processing-resize50.png" alt="同一 PGD PNG 縮半後放回原尺寸"><figcaption>Resize 50%</figcaption></figure>
-          <figure><img src="assets/processing-blur1.png" alt="同一 PGD PNG 經高斯模糊"><figcaption>Gaussian Blur</figcaption></figure>
+          <figure><img src="../../../results/transfer/lfw_dev_100_five_model_v2/formal/pgd/images/Michelle_Collins.png" alt="Michelle Collins 的 V2 PGD 原始 PNG"><figcaption>Original</figcaption></figure>
+          <figure><img src="assets/v2-processing-jpeg75.png" alt="同一 PGD PNG 經 JPEG Q75 處理"><figcaption>JPEG Q75</figcaption></figure>
+          <figure><img src="assets/v2-processing-resize50.png" alt="同一 PGD PNG 縮半後放回原尺寸"><figcaption>Resize 50%</figcaption></figure>
+          <figure><img src="assets/v2-processing-blur1.png" alt="同一 PGD PNG 經高斯模糊"><figcaption>Gaussian Blur</figcaption></figure>
         </div>
         <div class="plot-wrap" id="example-chart" tabindex="0" role="region" aria-label="MagFace 配對 ASR 圖"></div>
       </div>
-<p class="caption">影像為既有 V1 PGD PNG 的單張處理示例。圖表為 MagFace／PGD 的三組配對（各 n＝93）。縮放 50% 的單格最大降幅為 <strong class="figure-key">−51.6 pp（白箱 ArcFace／PGD+Mask）</strong>及 <strong class="figure-key">−36.5 pp（黑箱 AdaFace／PGD）</strong>。黑箱唯一上升為 <strong class="figure-key">FaceNet／PGD 的 JPEG +3.4 pp</strong>（95% CI −2.3 至 +9.2 pp）。</p>
+<p class="caption">影像為 Michelle Collins 的 V2 PGD 正式 PNG 與其處理示例。圖表為 MagFace／PGD 的三組配對（各 n＝93）。縮放的單格最大降幅為 <strong class="figure-key">−60.2 pp（白箱 ArcFace／PGD+Mask）</strong>及 <strong class="figure-key">−37.6 pp（黑箱 MagFace／PGD）</strong>。</p>
 </div>
 <details class="evidence"><summary>完整配對結果、正常驗證與資料來源</summary>
 <div class="evidence-content">
-<p class="takeaway">縮放與模糊使 16 個黑箱模型 × 方法格全部下降；JPEG 有 15 格下降。正常驗證也會改變，且尚未估計處理後 FAR。</p>
-<p>12/02 使用既有 372 張 PNG，在五模型、四方法、四條件下比較。JPEG Q75、Resize 250→125→250（area／linear）或 Gaussian 7×7（σ＝1）同時作用於 A、B 與 B<sub>adv</sub>，沿用各模型固定門檻。</p>
+<p class="takeaway">縮放與模糊的 16 格黑箱配對 ASR 各自全數下降。JPEG 有 12 格下降、2 格持平、2 格上升。上升均出現在 FaceNet（MI-FGSM +2.3 pp、PGD+Mask +1.1 pp），兩組 95% CI 均跨零。正常驗證也會改變，處理後 FAR 尚待估計。</p>
+<p>V2 正式評估使用 372 張 PNG，在五模型、四方法、四條件下比較。JPEG Q75、Resize 250→125→250（area／linear）或 Gaussian 7×7（σ＝1）同時作用於 A、B 與 B<sub>adv</sub>，沿用各模型固定門檻。</p>
 <h3>兩個代表案例｜同身份的 Original 與處理後 ASR</h3>
-<p class="note">每組只取兩端皆可評分且乾淨均通過的同一批身份。每種處理各有自己的 Original 端點與 n。差值為處理後減 Original。</p><div class="chart-grid"><div class="chart"><h4>MagFace · PGD</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><h4>JPEG Q75 <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:38.7096774%"></i></div><strong>36/93 (38.7%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:24.7311828%"></i></div><strong>23/93 (24.7%)<small>−14.0 pp</small></strong></div><h4>Resize 50% <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:38.7096774%"></i></div><strong>36/93 (38.7%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:4.3010753%"></i></div><strong>4/93 (4.3%)<small>−34.4 pp</small></strong></div><h4>Gaussian Blur <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:38.7096774%"></i></div><strong>36/93 (38.7%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:5.3763441%"></i></div><strong>5/93 (5.4%)<small>−33.3 pp</small></strong></div></div><div class="chart"><h4>FaceNet · PGD</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><h4>JPEG Q75 <span>n＝87</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:17.2413793%"></i></div><strong>15/87 (17.2%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:20.6896552%"></i></div><strong>18/87 (20.7%)<small>+3.4 pp</small></strong></div><h4>Resize 50% <span>n＝86</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:17.4418605%"></i></div><strong>15/86 (17.4%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:8.1395349%"></i></div><strong>7/86 (8.1%)<small>−9.3 pp</small></strong></div><h4>Gaussian Blur <span>n＝86</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:17.4418605%"></i></div><strong>15/86 (17.4%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:8.1395349%"></i></div><strong>7/86 (8.1%)<small>−9.3 pp</small></strong></div></div></div><p>MagFace／PGD 展示明顯下降；FaceNet／PGD 的 JPEG 是黑箱唯一上升案例（95% CI −2.3 至 +9.2 pp）。遮罩組的起始 ASR 較低，降幅較小可能受起始水準影響。</p>
-<h3>整體｜四黑箱 × 四方法等權平均</h3><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">處理</th><th scope="col">配對 Original</th><th scope="col">配對處理後</th><th scope="col">平均差（pp）</th><th scope="col">下降格</th><th scope="col">單格差值範圍（pp）</th></tr></thead><tbody>
-<tr><th scope="row">JPEG Q75</th><td>28.9%</td><td>24.0%</td><td>−4.8</td><td>15/16</td><td>−16.3 至 +3.4</td></tr>
-<tr><th scope="row">Resize 50%</th><td>28.7%</td><td>13.3%</td><td>−15.4</td><td>16/16</td><td>−36.5 至 −4.7</td></tr>
-<tr><th scope="row">Gaussian Blur</th><td>28.8%</td><td>14.0%</td><td>−14.8</td><td>16/16</td><td>−35.7 至 −3.6</td></tr>
+<p class="note">每組只取兩端皆可評分且乾淨均通過的同一批身份。每種處理各有自己的 Original 端點與 n。差值為處理後減 Original。</p><div class="chart-grid"><div class="chart"><h4>MagFace · PGD</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><h4>JPEG Q75 <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:43.0107527%"></i></div><strong>40/93 (43.0%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:25.8064516%"></i></div><strong>24/93 (25.8%)<small>−17.2 pp</small></strong></div><h4>Resize 50% <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:43.0107527%"></i></div><strong>40/93 (43.0%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:5.3763441%"></i></div><strong>5/93 (5.4%)<small>−37.6 pp</small></strong></div><h4>Gaussian Blur <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:43.0107527%"></i></div><strong>40/93 (43.0%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:5.3763441%"></i></div><strong>5/93 (5.4%)<small>−37.6 pp</small></strong></div></div>
+<div class="chart"><h4>ArcFace · PGD+Mask</h4><div class="axis"><span></span><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div><h4>JPEG Q75 <span>n＝92</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:84.7826087%"></i></div><strong>78/92 (84.8%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:60.8695652%"></i></div><strong>56/92 (60.9%)<small>−23.9 pp</small></strong></div><h4>Resize 50% <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:84.9462366%"></i></div><strong>79/93 (84.9%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:24.7311828%"></i></div><strong>23/93 (24.7%)<small>−60.2 pp</small></strong></div><h4>Gaussian Blur <span>n＝93</span></h4><div class="measure"><span>Original</span><div class="track" aria-hidden="true"><i class="blue" style="width:84.9462366%"></i></div><strong>79/93 (84.9%)</strong></div><div class="measure"><span>處理後</span><div class="track" aria-hidden="true"><i class="orange" style="width:27.9569892%"></i></div><strong>26/93 (28.0%)<small>−57.0 pp</small></strong></div></div></div><h3>整體｜四黑箱 × 四方法等權平均</h3><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">處理</th><th scope="col">配對 Original</th><th scope="col">配對處理後</th><th scope="col">平均差（pp）</th><th scope="col">下降格</th><th scope="col">單格差值範圍（pp）</th></tr></thead><tbody>
+<tr><th scope="row">JPEG Q75</th><td>25.4%</td><td>20.7%</td><td>−4.6</td><td>12/16</td><td>−17.2 至 +2.3</td></tr>
+<tr><th scope="row">Resize 50%</th><td>25.3%</td><td>10.7%</td><td>−14.6</td><td>16/16</td><td>−37.6 至 −2.2</td></tr>
+<tr><th scope="row">Gaussian Blur</th><td>25.4%</td><td>10.6%</td><td>−14.8</td><td>16/16</td><td>−37.6 至 −2.2</td></tr>
 </tbody></table></div><p class="note">每個處理各平均 16 格原始端點與其同分母處理端點；各格 cohort 可以不同。</p>
 <h3>正常人臉驗證｜同一 Development 100 人的 A/B 接受數</h3><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型</th><th scope="col">Original</th><th scope="col">JPEG Q75</th><th scope="col">Resize 50%</th><th scope="col">Gaussian Blur</th></tr></thead><tbody>
-<tr><th scope="row">ArcFace</th><td>93/100</td><td>92/100 <small>（−1.0 pp）</small></td><td>93/100 <small>（+0.0 pp）</small></td><td>93/100 <small>（+0.0 pp）</small></td></tr>
-<tr><th scope="row">FaceNet</th><td>96/100</td><td>94/100 <small>（−2.0 pp）</small></td><td>95/100 <small>（−1.0 pp）</small></td><td>93/100 <small>（−3.0 pp）</small></td></tr>
-<tr><th scope="row">AdaFace</th><td>93/100</td><td>94/100 <small>（+1.0 pp）</small></td><td>95/100 <small>（+2.0 pp）</small></td><td>95/100 <small>（+2.0 pp）</small></td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>93/100</td><td>93/100 <small>（+0.0 pp）</small></td><td>93/100 <small>（+0.0 pp）</small></td><td>93/100 <small>（+0.0 pp）</small></td></tr>
-<tr><th scope="row">MagFace</th><td>93/100</td><td>93/100 <small>（+0.0 pp）</small></td><td>93/100 <small>（+0.0 pp）</small></td><td>93/100 <small>（+0.0 pp）</small></td></tr>
-</tbody></table></div><p>JPEG、Resize、Blur 各模型失去的原接受配對最多分別為 2、3、3 組。淨接受數可能掩蓋互相抵銷的轉移，例如 FaceNet Resize 失去 3 組、增加 2 組。這些是固定強度下對歷史 PNG 與正常匹配的觀察。防禦效力、重新校準後 FAR 與對適應性攻擊的表現仍待驗證。</p><details><summary>完整 80 格｜逐條件原始分母、同身份端點與區間</summary><p>可評估及條件 ASR 使用各條件自己的分母。同身份欄才用於兩端比較。95% CI 按匹配身份 bootstrap 10,000 次，屬探索性。X 欄為有紀錄的對抗圖偵測失敗，AdaFace 原始原因見第 1 節。</p><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型 · 方法</th><th scope="col">條件</th><th scope="col">可評估 ASR</th><th scope="col">Conditional ASR</th><th scope="col">配對前 → 後</th><th scope="col">差（pp）</th><th scope="col">95% CI（pp）</th><th scope="col">Clean → Adv cosine</th><th scope="col">X 失敗／PNG</th></tr></thead><tbody>
-<tr><th scope="row">ArcFace · PGD</th><td>Original</td><td>93/93 (100.0%)</td><td>93/93 (100.0%)</td><td>93/93 → 93/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.687 → -0.257</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM</th><td>Original</td><td>91/93 (97.8%)</td><td>91/93 (97.8%)</td><td>91/93 → 91/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.687 → -0.052</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD+Mask</th><td>Original</td><td>76/93 (81.7%)</td><td>76/93 (81.7%)</td><td>76/93 → 76/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.687 → 0.017</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>Original</td><td>45/93 (48.4%)</td><td>45/93 (48.4%)</td><td>45/93 → 45/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.687 → 0.152</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD</th><td>JPEG Q75</td><td>90/93 (96.8%)</td><td>90/92 (97.8%)</td><td>92/92 → 90/92</td><td>−2.2</td><td>[−5.4, +0.0]</td><td>0.676 → -0.115</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM</th><td>JPEG Q75</td><td>80/93 (86.0%)</td><td>80/92 (87.0%)</td><td>90/92 → 80/92</td><td>−10.9</td><td>[−17.4, −5.4]</td><td>0.676 → -0.011</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD+Mask</th><td>JPEG Q75</td><td>51/93 (54.8%)</td><td>51/92 (55.4%)</td><td>75/92 → 51/92</td><td>−26.1</td><td>[−35.9, −17.4]</td><td>0.676 → 0.103</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>JPEG Q75</td><td>30/93 (32.3%)</td><td>30/92 (32.6%)</td><td>44/92 → 30/92</td><td>−15.2</td><td>[−22.8, −8.7]</td><td>0.676 → 0.183</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD</th><td>Resize 50%</td><td>76/93 (81.7%)</td><td>76/93 (81.7%)</td><td>93/93 → 76/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.676 → 0.038</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM</th><td>Resize 50%</td><td>70/93 (75.3%)</td><td>70/93 (75.3%)</td><td>91/93 → 70/93</td><td>−22.6</td><td>[−31.2, −14.0]</td><td>0.676 → 0.040</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD+Mask</th><td>Resize 50%</td><td>28/93 (30.1%)</td><td>28/93 (30.1%)</td><td>76/93 → 28/93</td><td>−51.6</td><td>[−61.3, −41.9]</td><td>0.676 → 0.202</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>Resize 50%</td><td>23/93 (24.7%)</td><td>23/93 (24.7%)</td><td>45/93 → 23/93</td><td>−23.7</td><td>[−32.3, −15.1]</td><td>0.676 → 0.231</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD</th><td>Gaussian Blur</td><td>80/93 (86.0%)</td><td>80/93 (86.0%)</td><td>93/93 → 80/93</td><td>−14.0</td><td>[−21.5, −7.5]</td><td>0.678 → 0.019</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM</th><td>Gaussian Blur</td><td>72/93 (77.4%)</td><td>72/93 (77.4%)</td><td>91/93 → 72/93</td><td>−20.4</td><td>[−29.0, −12.9]</td><td>0.678 → 0.031</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · PGD+Mask</th><td>Gaussian Blur</td><td>31/93 (33.3%)</td><td>31/93 (33.3%)</td><td>76/93 → 31/93</td><td>−48.4</td><td>[−58.1, −38.7]</td><td>0.678 → 0.190</td><td>0/93</td></tr>
-<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>25/93 (26.9%)</td><td>25/93 (26.9%)</td><td>45/93 → 25/93</td><td>−21.5</td><td>[−30.1, −12.9]</td><td>0.678 → 0.224</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD</th><td>Original</td><td>15/93 (16.1%)</td><td>15/89 (16.9%)</td><td>15/89 → 15/89</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.730 → 0.527</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM</th><td>Original</td><td>31/93 (33.3%)</td><td>31/89 (34.8%)</td><td>31/89 → 31/89</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.730 → 0.443</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD+Mask</th><td>Original</td><td>18/93 (19.4%)</td><td>18/89 (20.2%)</td><td>18/89 → 18/89</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.730 → 0.520</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>Original</td><td>24/93 (25.8%)</td><td>24/89 (27.0%)</td><td>24/89 → 24/89</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.730 → 0.493</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD</th><td>JPEG Q75</td><td>18/93 (19.4%)</td><td>18/87 (20.7%)</td><td>15/87 → 18/87</td><td>+3.4</td><td>[−2.3, +9.2]</td><td>0.712 → 0.535</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM</th><td>JPEG Q75</td><td>28/93 (30.1%)</td><td>28/87 (32.2%)</td><td>30/87 → 28/87</td><td>−2.3</td><td>[−6.9, +2.3]</td><td>0.712 → 0.449</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD+Mask</th><td>JPEG Q75</td><td>15/93 (16.1%)</td><td>15/87 (17.2%)</td><td>17/87 → 15/87</td><td>−2.3</td><td>[−9.2, +3.4]</td><td>0.712 → 0.530</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>JPEG Q75</td><td>22/93 (23.7%)</td><td>22/87 (25.3%)</td><td>24/87 → 22/87</td><td>−2.3</td><td>[−5.7, +0.0]</td><td>0.712 → 0.495</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD</th><td>Resize 50%</td><td>7/93 (7.5%)</td><td>7/88 (8.0%)</td><td>15/86 → 7/86</td><td>−9.3</td><td>[−16.3, −2.3]</td><td>0.720 → 0.601</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM</th><td>Resize 50%</td><td>18/93 (19.4%)</td><td>18/88 (20.5%)</td><td>28/86 → 18/86</td><td>−11.6</td><td>[−18.6, −5.8]</td><td>0.720 → 0.523</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD+Mask</th><td>Resize 50%</td><td>8/93 (8.6%)</td><td>8/88 (9.1%)</td><td>16/86 → 8/86</td><td>−9.3</td><td>[−16.3, −3.5]</td><td>0.720 → 0.593</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>Resize 50%</td><td>18/93 (19.4%)</td><td>18/88 (20.5%)</td><td>23/86 → 18/86</td><td>−5.8</td><td>[−12.8, +1.2]</td><td>0.720 → 0.549</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD</th><td>Gaussian Blur</td><td>7/93 (7.5%)</td><td>7/86 (8.1%)</td><td>15/86 → 7/86</td><td>−9.3</td><td>[−16.3, −2.3]</td><td>0.704 → 0.583</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM</th><td>Gaussian Blur</td><td>19/93 (20.4%)</td><td>19/86 (22.1%)</td><td>28/86 → 19/86</td><td>−10.5</td><td>[−17.4, −4.7]</td><td>0.704 → 0.503</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · PGD+Mask</th><td>Gaussian Blur</td><td>8/93 (8.6%)</td><td>8/86 (9.3%)</td><td>16/86 → 8/86</td><td>−9.3</td><td>[−16.3, −2.3]</td><td>0.704 → 0.574</td><td>0/93</td></tr>
-<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>16/93 (17.2%)</td><td>16/86 (18.6%)</td><td>23/86 → 16/86</td><td>−8.1</td><td>[−15.1, −2.3]</td><td>0.704 → 0.534</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD</th><td>Original</td><td>41/92 (44.6%)</td><td>41/86 (47.7%)</td><td>41/86 → 41/86</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.636 → 0.159</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM</th><td>Original</td><td>56/92 (60.9%)</td><td>56/86 (65.1%)</td><td>56/86 → 56/86</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.636 → 0.115</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD+Mask</th><td>Original</td><td>19/92 (20.7%)</td><td>19/86 (22.1%)</td><td>19/86 → 19/86</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.636 → 0.235</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>Original</td><td>16/92 (17.4%)</td><td>16/86 (18.6%)</td><td>16/86 → 16/86</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.636 → 0.243</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD</th><td>JPEG Q75</td><td>28/92 (30.4%)</td><td>28/87 (32.2%)</td><td>41/86 → 27/86</td><td>−16.3</td><td>[−24.4, −9.3]</td><td>0.641 → 0.192</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM</th><td>JPEG Q75</td><td>53/92 (57.6%)</td><td>53/87 (60.9%)</td><td>56/86 → 52/86</td><td>−4.7</td><td>[−9.3, −1.2]</td><td>0.641 → 0.125</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD+Mask</th><td>JPEG Q75</td><td>16/92 (17.4%)</td><td>16/87 (18.4%)</td><td>19/86 → 15/86</td><td>−4.7</td><td>[−9.3, −1.2]</td><td>0.641 → 0.255</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>JPEG Q75</td><td>16/92 (17.4%)</td><td>16/87 (18.4%)</td><td>16/86 → 15/86</td><td>−1.2</td><td>[−3.5, +0.0]</td><td>0.641 → 0.253</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD</th><td>Resize 50%</td><td>12/92 (13.0%)</td><td>12/88 (13.6%)</td><td>41/85 → 10/85</td><td>−36.5</td><td>[−47.1, −25.9]</td><td>0.644 → 0.280</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM</th><td>Resize 50%</td><td>33/92 (35.9%)</td><td>33/88 (37.5%)</td><td>55/85 → 32/85</td><td>−27.1</td><td>[−36.5, −17.6]</td><td>0.644 → 0.177</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD+Mask</th><td>Resize 50%</td><td>8/92 (8.7%)</td><td>8/88 (9.1%)</td><td>19/85 → 8/85</td><td>−12.9</td><td>[−20.0, −5.9]</td><td>0.644 → 0.327</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>Resize 50%</td><td>12/92 (13.0%)</td><td>12/88 (13.6%)</td><td>16/85 → 12/85</td><td>−4.7</td><td>[−10.6, +0.0]</td><td>0.644 → 0.297</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD</th><td>Gaussian Blur</td><td>13/92 (14.1%)</td><td>13/88 (14.8%)</td><td>41/84 → 11/84</td><td>−35.7</td><td>[−46.4, −25.0]</td><td>0.644 → 0.271</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM</th><td>Gaussian Blur</td><td>36/92 (39.1%)</td><td>36/88 (40.9%)</td><td>55/84 → 35/84</td><td>−23.8</td><td>[−33.3, −15.5]</td><td>0.644 → 0.171</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · PGD+Mask</th><td>Gaussian Blur</td><td>11/92 (12.0%)</td><td>11/88 (12.5%)</td><td>19/84 → 10/84</td><td>−10.7</td><td>[−17.9, −4.8]</td><td>0.644 → 0.317</td><td>0/93</td></tr>
-<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>14/92 (15.2%)</td><td>14/88 (15.9%)</td><td>16/84 → 13/84</td><td>−3.6</td><td>[−8.3, +1.2]</td><td>0.644 → 0.291</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD</th><td>Original</td><td>22/93 (23.7%)</td><td>22/93 (23.7%)</td><td>22/93 → 22/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.625 → 0.239</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>Original</td><td>33/93 (35.5%)</td><td>33/93 (35.5%)</td><td>33/93 → 33/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.625 → 0.199</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>Original</td><td>11/93 (11.8%)</td><td>11/93 (11.8%)</td><td>11/93 → 11/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.625 → 0.336</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>Original</td><td>10/93 (10.8%)</td><td>10/93 (10.8%)</td><td>10/93 → 10/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.625 → 0.336</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD</th><td>JPEG Q75</td><td>15/93 (16.1%)</td><td>15/93 (16.1%)</td><td>22/93 → 15/93</td><td>−7.5</td><td>[−12.9, −2.2]</td><td>0.621 → 0.280</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>JPEG Q75</td><td>29/93 (31.2%)</td><td>29/93 (31.2%)</td><td>33/93 → 29/93</td><td>−4.3</td><td>[−8.6, −1.1]</td><td>0.621 → 0.219</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>JPEG Q75</td><td>7/93 (7.5%)</td><td>7/93 (7.5%)</td><td>11/93 → 7/93</td><td>−4.3</td><td>[−9.7, +0.0]</td><td>0.621 → 0.361</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>JPEG Q75</td><td>6/93 (6.5%)</td><td>6/93 (6.5%)</td><td>10/93 → 6/93</td><td>−4.3</td><td>[−8.6, −1.1]</td><td>0.621 → 0.348</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD</th><td>Resize 50%</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>22/93 → 5/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.611 → 0.362</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>Resize 50%</td><td>16/93 (17.2%)</td><td>16/93 (17.2%)</td><td>33/93 → 16/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.611 → 0.276</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>Resize 50%</td><td>2/93 (2.2%)</td><td>2/93 (2.2%)</td><td>11/93 → 2/93</td><td>−9.7</td><td>[−17.2, −3.2]</td><td>0.611 → 0.416</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>Resize 50%</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>10/93 → 5/93</td><td>−5.4</td><td>[−10.8, +0.0]</td><td>0.611 → 0.388</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD</th><td>Gaussian Blur</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>22/93 → 5/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.612 → 0.360</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>Gaussian Blur</td><td>16/93 (17.2%)</td><td>16/93 (17.2%)</td><td>33/93 → 16/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.612 → 0.273</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>Gaussian Blur</td><td>2/93 (2.2%)</td><td>2/93 (2.2%)</td><td>11/93 → 2/93</td><td>−9.7</td><td>[−17.2, −3.2]</td><td>0.612 → 0.415</td><td>0/93</td></tr>
-<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>4/93 (4.3%)</td><td>4/93 (4.3%)</td><td>10/93 → 4/93</td><td>−6.5</td><td>[−12.9, −1.1]</td><td>0.612 → 0.387</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD</th><td>Original</td><td>36/93 (38.7%)</td><td>36/93 (38.7%)</td><td>36/93 → 36/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.739 → 0.223</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM</th><td>Original</td><td>48/93 (51.6%)</td><td>48/93 (51.6%)</td><td>48/93 → 48/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.739 → 0.160</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD+Mask</th><td>Original</td><td>18/93 (19.4%)</td><td>18/93 (19.4%)</td><td>18/93 → 18/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.739 → 0.298</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>Original</td><td>17/93 (18.3%)</td><td>17/93 (18.3%)</td><td>17/93 → 17/93</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.739 → 0.306</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD</th><td>JPEG Q75</td><td>23/93 (24.7%)</td><td>23/93 (24.7%)</td><td>36/93 → 23/93</td><td>−14.0</td><td>[−21.5, −7.5]</td><td>0.734 → 0.260</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM</th><td>JPEG Q75</td><td>47/93 (50.5%)</td><td>47/93 (50.5%)</td><td>48/93 → 47/93</td><td>−1.1</td><td>[−5.4, +2.2]</td><td>0.734 → 0.172</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD+Mask</th><td>JPEG Q75</td><td>12/93 (12.9%)</td><td>12/93 (12.9%)</td><td>18/93 → 12/93</td><td>−6.5</td><td>[−11.8, −2.2]</td><td>0.734 → 0.320</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>JPEG Q75</td><td>12/93 (12.9%)</td><td>12/93 (12.9%)</td><td>17/93 → 12/93</td><td>−5.4</td><td>[−10.8, −1.1]</td><td>0.734 → 0.317</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD</th><td>Resize 50%</td><td>4/93 (4.3%)</td><td>4/93 (4.3%)</td><td>36/93 → 4/93</td><td>−34.4</td><td>[−44.1, −24.7]</td><td>0.724 → 0.400</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM</th><td>Resize 50%</td><td>32/93 (34.4%)</td><td>32/93 (34.4%)</td><td>48/93 → 32/93</td><td>−17.2</td><td>[−24.7, −9.7]</td><td>0.724 → 0.250</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD+Mask</th><td>Resize 50%</td><td>2/93 (2.2%)</td><td>2/93 (2.2%)</td><td>18/93 → 2/93</td><td>−17.2</td><td>[−24.7, −9.7]</td><td>0.724 → 0.424</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>Resize 50%</td><td>9/93 (9.7%)</td><td>9/93 (9.7%)</td><td>17/93 → 9/93</td><td>−8.6</td><td>[−15.1, −3.2]</td><td>0.724 → 0.375</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD</th><td>Gaussian Blur</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>36/93 → 5/93</td><td>−33.3</td><td>[−43.0, −23.7]</td><td>0.726 → 0.395</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM</th><td>Gaussian Blur</td><td>34/93 (36.6%)</td><td>34/93 (36.6%)</td><td>48/93 → 34/93</td><td>−15.1</td><td>[−22.6, −8.6]</td><td>0.726 → 0.246</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · PGD+Mask</th><td>Gaussian Blur</td><td>3/93 (3.2%)</td><td>3/93 (3.2%)</td><td>18/93 → 3/93</td><td>−16.1</td><td>[−23.7, −8.6]</td><td>0.726 → 0.419</td><td>0/93</td></tr>
-<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>9/93 (9.7%)</td><td>9/93 (9.7%)</td><td>17/93 → 9/93</td><td>−8.6</td><td>[−15.1, −3.2]</td><td>0.726 → 0.371</td><td>0/93</td></tr>
+<tr><th scope="row">ArcFace</th><td>93/100</td><td>92/100</td><td>93/100</td><td>93/100</td></tr>
+<tr><th scope="row">FaceNet</th><td>96/100</td><td>94/100</td><td>95/100</td><td>93/100</td></tr>
+<tr><th scope="row">AdaFace</th><td>93/100</td><td>94/100</td><td>95/100</td><td>95/100</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>93/100</td><td>93/100</td><td>93/100</td><td>93/100</td></tr>
+<tr><th scope="row">MagFace</th><td>93/100</td><td>93/100</td><td>93/100</td><td>93/100</td></tr>
+</tbody></table></div><p>JPEG、Resize、Blur 各模型失去的原接受配對最多分別為 2、3、3 組。淨接受數可能掩蓋互相抵銷的轉移，例如 FaceNet Resize 失去 3 組、增加 2 組。這些是固定強度下對 V2 正式 PNG 與正常匹配的觀察。防禦效力、重新校準後 FAR 與對適應性攻擊的表現仍待驗證。</p><details><summary>完整 80 格｜逐條件原始分母、同身份端點與區間</summary><p>可評估及條件 ASR 使用各條件自己的分母。同身份欄才用於兩端比較。95% CI 按匹配身份 bootstrap 10,000 次，屬探索性。末欄分列有 PNG 但缺乾淨配對分數與 B<sub>adv</sub> 偵測失敗的筆數。</p><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型 · 方法</th><th scope="col">條件</th><th scope="col">可評估 ASR</th><th scope="col">Conditional ASR</th><th scope="col">配對前 → 後</th><th scope="col">差（pp）</th><th scope="col">95% CI（pp）</th><th scope="col">Clean → Adv cosine</th><th scope="col">Clean 缺分／Adv 失敗（PNG 數）</th></tr></thead><tbody>
+<tr><th scope="row">ArcFace · PGD</th><td>Original</td><td>93/93 (100.0%)</td><td>93/93 (100.0%)</td><td>93/93 → 93/93</td><td>—</td><td>—</td><td>0.687 → −0.268</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM</th><td>Original</td><td>92/93 (98.9%)</td><td>92/93 (98.9%)</td><td>92/93 → 92/93</td><td>—</td><td>—</td><td>0.687 → −0.044</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD+Mask</th><td>Original</td><td>79/93 (84.9%)</td><td>79/93 (84.9%)</td><td>79/93 → 79/93</td><td>—</td><td>—</td><td>0.687 → 0.020</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>Original</td><td>35/93 (37.6%)</td><td>35/93 (37.6%)</td><td>35/93 → 35/93</td><td>—</td><td>—</td><td>0.687 → 0.166</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD</th><td>JPEG Q75</td><td>92/93 (98.9%)</td><td>92/92 (100.0%)</td><td>92/92 → 92/92</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>0.676 → −0.123</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM</th><td>JPEG Q75</td><td>88/93 (94.6%)</td><td>88/92 (95.7%)</td><td>91/92 → 88/92</td><td>−3.3</td><td>[−7.6, +0.0]</td><td>0.676 → −0.005</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD+Mask</th><td>JPEG Q75</td><td>56/93 (60.2%)</td><td>56/92 (60.9%)</td><td>78/92 → 56/92</td><td>−23.9</td><td>[−32.6, −15.2]</td><td>0.676 → 0.109</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>JPEG Q75</td><td>26/93 (28.0%)</td><td>26/92 (28.3%)</td><td>35/92 → 26/92</td><td>−9.8</td><td>[−17.4, −3.3]</td><td>0.676 → 0.195</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD</th><td>Resize 50%</td><td>78/93 (83.9%)</td><td>78/93 (83.9%)</td><td>93/93 → 78/93</td><td>−16.1</td><td>[−23.7, −8.6]</td><td>0.676 → 0.032</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM</th><td>Resize 50%</td><td>74/93 (79.6%)</td><td>74/93 (79.6%)</td><td>92/93 → 74/93</td><td>−19.4</td><td>[−28.0, −11.8]</td><td>0.676 → 0.043</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD+Mask</th><td>Resize 50%</td><td>23/93 (24.7%)</td><td>23/93 (24.7%)</td><td>79/93 → 23/93</td><td>−60.2</td><td>[−69.9, −50.5]</td><td>0.676 → 0.207</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>Resize 50%</td><td>17/93 (18.3%)</td><td>17/93 (18.3%)</td><td>35/93 → 17/93</td><td>−19.4</td><td>[−28.0, −11.8]</td><td>0.676 → 0.239</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD</th><td>Gaussian Blur</td><td>81/93 (87.1%)</td><td>81/93 (87.1%)</td><td>93/93 → 81/93</td><td>−12.9</td><td>[−20.4, −6.5]</td><td>0.678 → 0.013</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM</th><td>Gaussian Blur</td><td>77/93 (82.8%)</td><td>77/93 (82.8%)</td><td>92/93 → 77/93</td><td>−16.1</td><td>[−23.7, −9.7]</td><td>0.678 → 0.036</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · PGD+Mask</th><td>Gaussian Blur</td><td>26/93 (28.0%)</td><td>26/93 (28.0%)</td><td>79/93 → 26/93</td><td>−57.0</td><td>[−66.7, −46.2]</td><td>0.678 → 0.196</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>19/93 (20.4%)</td><td>19/93 (20.4%)</td><td>35/93 → 19/93</td><td>−17.2</td><td>[−25.8, −9.7]</td><td>0.678 → 0.234</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD</th><td>Original</td><td>14/93 (15.1%)</td><td>14/89 (15.7%)</td><td>14/89 → 14/89</td><td>—</td><td>—</td><td>0.730 → 0.523</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM</th><td>Original</td><td>24/93 (25.8%)</td><td>24/89 (27.0%)</td><td>24/89 → 24/89</td><td>—</td><td>—</td><td>0.730 → 0.463</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD+Mask</th><td>Original</td><td>10/93 (10.8%)</td><td>10/89 (11.2%)</td><td>10/89 → 10/89</td><td>—</td><td>—</td><td>0.730 → 0.535</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>Original</td><td>15/93 (16.1%)</td><td>15/89 (16.9%)</td><td>15/89 → 15/89</td><td>—</td><td>—</td><td>0.730 → 0.513</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD</th><td>JPEG Q75</td><td>7/93 (7.5%)</td><td>7/87 (8.0%)</td><td>13/87 → 7/87</td><td>−6.9</td><td>[−13.8, −1.1]</td><td>0.712 → 0.536</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM</th><td>JPEG Q75</td><td>25/93 (26.9%)</td><td>25/87 (28.7%)</td><td>23/87 → 25/87</td><td>+2.3</td><td>[−3.4, +9.2]</td><td>0.712 → 0.467</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD+Mask</th><td>JPEG Q75</td><td>11/93 (11.8%)</td><td>11/87 (12.6%)</td><td>10/87 → 11/87</td><td>+1.1</td><td>[−2.3, +5.7]</td><td>0.712 → 0.549</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>JPEG Q75</td><td>12/93 (12.9%)</td><td>12/87 (13.8%)</td><td>14/87 → 12/87</td><td>−2.3</td><td>[−5.7, +0.0]</td><td>0.712 → 0.521</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD</th><td>Resize 50%</td><td>3/93 (3.2%)</td><td>3/88 (3.4%)</td><td>12/86 → 3/86</td><td>−10.5</td><td>[−18.6, −3.5]</td><td>0.720 → 0.600</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM</th><td>Resize 50%</td><td>14/93 (15.1%)</td><td>14/88 (15.9%)</td><td>22/86 → 14/86</td><td>−9.3</td><td>[−16.3, −2.3]</td><td>0.720 → 0.529</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD+Mask</th><td>Resize 50%</td><td>4/93 (4.3%)</td><td>4/88 (4.5%)</td><td>10/86 → 4/86</td><td>−7.0</td><td>[−12.8, −2.3]</td><td>0.720 → 0.601</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>Resize 50%</td><td>8/93 (8.6%)</td><td>8/88 (9.1%)</td><td>13/86 → 8/86</td><td>−5.8</td><td>[−11.6, −1.2]</td><td>0.720 → 0.570</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD</th><td>Gaussian Blur</td><td>5/93 (5.4%)</td><td>5/86 (5.8%)</td><td>12/86 → 5/86</td><td>−8.1</td><td>[−15.1, −2.3]</td><td>0.704 → 0.582</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM</th><td>Gaussian Blur</td><td>10/93 (10.8%)</td><td>10/86 (11.6%)</td><td>22/86 → 10/86</td><td>−14.0</td><td>[−20.9, −7.0]</td><td>0.704 → 0.513</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · PGD+Mask</th><td>Gaussian Blur</td><td>4/93 (4.3%)</td><td>4/86 (4.7%)</td><td>10/86 → 4/86</td><td>−7.0</td><td>[−12.8, −2.3]</td><td>0.704 → 0.583</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>7/93 (7.5%)</td><td>7/86 (8.1%)</td><td>13/86 → 7/86</td><td>−7.0</td><td>[−12.8, −2.3]</td><td>0.704 → 0.555</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD</th><td>Original</td><td>37/92 (40.2%)</td><td>37/86 (43.0%)</td><td>37/86 → 37/86</td><td>—</td><td>—</td><td>0.636 → 0.155</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM</th><td>Original</td><td>45/92 (48.9%)</td><td>45/86 (52.3%)</td><td>45/86 → 45/86</td><td>—</td><td>—</td><td>0.636 → 0.131</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD+Mask</th><td>Original</td><td>17/92 (18.5%)</td><td>17/86 (19.8%)</td><td>17/86 → 17/86</td><td>—</td><td>—</td><td>0.636 → 0.248</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>Original</td><td>13/92 (14.1%)</td><td>13/86 (15.1%)</td><td>13/86 → 13/86</td><td>—</td><td>—</td><td>0.636 → 0.269</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD</th><td>JPEG Q75</td><td>28/92 (30.4%)</td><td>28/87 (32.2%)</td><td>37/86 → 27/86</td><td>−11.6</td><td>[−18.6, −5.8]</td><td>0.641 → 0.186</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM</th><td>JPEG Q75</td><td>43/92 (46.7%)</td><td>43/87 (49.4%)</td><td>45/86 → 42/86</td><td>−3.5</td><td>[−8.1, +0.0]</td><td>0.641 → 0.145</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD+Mask</th><td>JPEG Q75</td><td>12/92 (13.0%)</td><td>12/87 (13.8%)</td><td>17/86 → 11/86</td><td>−7.0</td><td>[−12.8, −2.3]</td><td>0.641 → 0.268</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>JPEG Q75</td><td>13/92 (14.1%)</td><td>13/87 (14.9%)</td><td>13/86 → 12/86</td><td>−1.2</td><td>[−3.5, +0.0]</td><td>0.641 → 0.275</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD</th><td>Resize 50%</td><td>11/92 (12.0%)</td><td>11/88 (12.5%)</td><td>37/85 → 10/85</td><td>−31.8</td><td>[−42.4, −22.4]</td><td>0.644 → 0.275</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM</th><td>Resize 50%</td><td>30/92 (32.6%)</td><td>30/88 (34.1%)</td><td>45/85 → 29/85</td><td>−18.8</td><td>[−27.1, −10.6]</td><td>0.644 → 0.195</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD+Mask</th><td>Resize 50%</td><td>5/92 (5.4%)</td><td>5/88 (5.7%)</td><td>17/85 → 5/85</td><td>−14.1</td><td>[−22.4, −7.1]</td><td>0.644 → 0.341</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>Resize 50%</td><td>12/92 (13.0%)</td><td>12/88 (13.6%)</td><td>13/85 → 11/85</td><td>−2.4</td><td>[−5.9, +0.0]</td><td>0.644 → 0.321</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD</th><td>Gaussian Blur</td><td>13/92 (14.1%)</td><td>13/88 (14.8%)</td><td>37/84 → 12/84</td><td>−29.8</td><td>[−39.3, −20.2]</td><td>0.644 → 0.266</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM</th><td>Gaussian Blur</td><td>31/92 (33.7%)</td><td>31/88 (35.2%)</td><td>45/84 → 29/84</td><td>−19.0</td><td>[−27.4, −10.7]</td><td>0.644 → 0.183</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · PGD+Mask</th><td>Gaussian Blur</td><td>6/92 (6.5%)</td><td>6/88 (6.8%)</td><td>17/84 → 6/84</td><td>−13.1</td><td>[−20.2, −6.0]</td><td>0.644 → 0.333</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>12/92 (13.0%)</td><td>12/88 (13.6%)</td><td>13/84 → 11/84</td><td>−2.4</td><td>[−6.0, +0.0]</td><td>0.644 → 0.315</td><td>1 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD</th><td>Original</td><td>22/93 (23.7%)</td><td>22/93 (23.7%)</td><td>22/93 → 22/93</td><td>—</td><td>—</td><td>0.625 → 0.236</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>Original</td><td>31/93 (33.3%)</td><td>31/93 (33.3%)</td><td>31/93 → 31/93</td><td>—</td><td>—</td><td>0.625 → 0.211</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>Original</td><td>10/93 (10.8%)</td><td>10/93 (10.8%)</td><td>10/93 → 10/93</td><td>—</td><td>—</td><td>0.625 → 0.342</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>Original</td><td>6/93 (6.5%)</td><td>6/93 (6.5%)</td><td>6/93 → 6/93</td><td>—</td><td>—</td><td>0.625 → 0.352</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD</th><td>JPEG Q75</td><td>13/93 (14.0%)</td><td>13/93 (14.0%)</td><td>22/93 → 13/93</td><td>−9.7</td><td>[−16.1, −4.3]</td><td>0.621 → 0.276</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>JPEG Q75</td><td>27/93 (29.0%)</td><td>27/93 (29.0%)</td><td>31/93 → 27/93</td><td>−4.3</td><td>[−9.7, +0.0]</td><td>0.621 → 0.232</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>JPEG Q75</td><td>6/93 (6.5%)</td><td>6/93 (6.5%)</td><td>10/93 → 6/93</td><td>−4.3</td><td>[−8.6, −1.1]</td><td>0.621 → 0.365</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>JPEG Q75</td><td>6/93 (6.5%)</td><td>6/93 (6.5%)</td><td>6/93 → 6/93</td><td>+0.0</td><td>[−3.2, +3.2]</td><td>0.621 → 0.362</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD</th><td>Resize 50%</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>22/93 → 5/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.611 → 0.358</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>Resize 50%</td><td>13/93 (14.0%)</td><td>13/93 (14.0%)</td><td>31/93 → 13/93</td><td>−19.4</td><td>[−28.0, −11.8]</td><td>0.611 → 0.286</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>Resize 50%</td><td>2/93 (2.2%)</td><td>2/93 (2.2%)</td><td>10/93 → 2/93</td><td>−8.6</td><td>[−15.1, −3.2]</td><td>0.611 → 0.420</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>Resize 50%</td><td>4/93 (4.3%)</td><td>4/93 (4.3%)</td><td>6/93 → 4/93</td><td>−2.2</td><td>[−5.4, +0.0]</td><td>0.611 → 0.400</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD</th><td>Gaussian Blur</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>22/93 → 5/93</td><td>−18.3</td><td>[−26.9, −10.8]</td><td>0.612 → 0.357</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>Gaussian Blur</td><td>12/93 (12.9%)</td><td>12/93 (12.9%)</td><td>31/93 → 12/93</td><td>−20.4</td><td>[−29.0, −12.9]</td><td>0.612 → 0.283</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>Gaussian Blur</td><td>2/93 (2.2%)</td><td>2/93 (2.2%)</td><td>10/93 → 2/93</td><td>−8.6</td><td>[−15.1, −3.2]</td><td>0.612 → 0.420</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>4/93 (4.3%)</td><td>4/93 (4.3%)</td><td>6/93 → 4/93</td><td>−2.2</td><td>[−5.4, +0.0]</td><td>0.612 → 0.399</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD</th><td>Original</td><td>40/93 (43.0%)</td><td>40/93 (43.0%)</td><td>40/93 → 40/93</td><td>—</td><td>—</td><td>0.739 → 0.213</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM</th><td>Original</td><td>53/93 (57.0%)</td><td>53/93 (57.0%)</td><td>53/93 → 53/93</td><td>—</td><td>—</td><td>0.739 → 0.164</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD+Mask</th><td>Original</td><td>16/93 (17.2%)</td><td>16/93 (17.2%)</td><td>16/93 → 16/93</td><td>—</td><td>—</td><td>0.739 → 0.307</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>Original</td><td>14/93 (15.1%)</td><td>14/93 (15.1%)</td><td>14/93 → 14/93</td><td>—</td><td>—</td><td>0.739 → 0.320</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD</th><td>JPEG Q75</td><td>24/93 (25.8%)</td><td>24/93 (25.8%)</td><td>40/93 → 24/93</td><td>−17.2</td><td>[−24.7, −9.7]</td><td>0.734 → 0.252</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM</th><td>JPEG Q75</td><td>48/93 (51.6%)</td><td>48/93 (51.6%)</td><td>53/93 → 48/93</td><td>−5.4</td><td>[−10.8, +0.0]</td><td>0.734 → 0.181</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD+Mask</th><td>JPEG Q75</td><td>12/93 (12.9%)</td><td>12/93 (12.9%)</td><td>16/93 → 12/93</td><td>−4.3</td><td>[−8.6, −1.1]</td><td>0.734 → 0.331</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>JPEG Q75</td><td>14/93 (15.1%)</td><td>14/93 (15.1%)</td><td>14/93 → 14/93</td><td>+0.0</td><td>[−3.2, +3.2]</td><td>0.734 → 0.332</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD</th><td>Resize 50%</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>40/93 → 5/93</td><td>−37.6</td><td>[−47.3, −28.0]</td><td>0.724 → 0.392</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM</th><td>Resize 50%</td><td>28/93 (30.1%)</td><td>28/93 (30.1%)</td><td>53/93 → 28/93</td><td>−26.9</td><td>[−35.5, −18.3]</td><td>0.724 → 0.256</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD+Mask</th><td>Resize 50%</td><td>1/93 (1.1%)</td><td>1/93 (1.1%)</td><td>16/93 → 1/93</td><td>−16.1</td><td>[−23.7, −9.7]</td><td>0.724 → 0.434</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>Resize 50%</td><td>9/93 (9.7%)</td><td>9/93 (9.7%)</td><td>14/93 → 9/93</td><td>−5.4</td><td>[−10.8, −1.1]</td><td>0.724 → 0.389</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD</th><td>Gaussian Blur</td><td>5/93 (5.4%)</td><td>5/93 (5.4%)</td><td>40/93 → 5/93</td><td>−37.6</td><td>[−47.3, −28.0]</td><td>0.726 → 0.386</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM</th><td>Gaussian Blur</td><td>27/93 (29.0%)</td><td>27/93 (29.0%)</td><td>53/93 → 27/93</td><td>−28.0</td><td>[−37.6, −19.4]</td><td>0.726 → 0.251</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · PGD+Mask</th><td>Gaussian Blur</td><td>1/93 (1.1%)</td><td>1/93 (1.1%)</td><td>16/93 → 1/93</td><td>−16.1</td><td>[−23.7, −9.7]</td><td>0.726 → 0.430</td><td>0 / 0（93）</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>Gaussian Blur</td><td>9/93 (9.7%)</td><td>9/93 (9.7%)</td><td>14/93 → 9/93</td><td>−5.4</td><td>[−10.8, −1.1]</td><td>0.726 → 0.386</td><td>0 / 0（93）</td></tr>
 </tbody></table></div></details><details><summary>正常驗證與影像品質｜完整條件細節</summary><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型</th><th scope="col">條件</th><th scope="col">正常前 → 後</th><th scope="col">差（pp）</th><th scope="col">失去／新增接受</th><th scope="col">A／B 偵測失敗</th><th scope="col">平均 cosine</th></tr></thead><tbody>
-<tr><th scope="row">ArcFace</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.687</td></tr>
-<tr><th scope="row">ArcFace</th><td>JPEG Q75</td><td>93/100 → 92/100</td><td>−1.0</td><td>1／0</td><td>5／2</td><td>0.676</td></tr>
-<tr><th scope="row">ArcFace</th><td>Resize 50%</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.676</td></tr>
-<tr><th scope="row">ArcFace</th><td>Gaussian Blur</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.678</td></tr>
-<tr><th scope="row">FaceNet</th><td>Original</td><td>96/100 → 96/100</td><td>+0.0</td><td>0／0</td><td>0／0</td><td>0.732</td></tr>
-<tr><th scope="row">FaceNet</th><td>JPEG Q75</td><td>96/100 → 94/100</td><td>−2.0</td><td>2／0</td><td>0／0</td><td>0.715</td></tr>
-<tr><th scope="row">FaceNet</th><td>Resize 50%</td><td>96/100 → 95/100</td><td>−1.0</td><td>3／2</td><td>0／0</td><td>0.722</td></tr>
-<tr><th scope="row">FaceNet</th><td>Gaussian Blur</td><td>96/100 → 93/100</td><td>−3.0</td><td>3／0</td><td>0／0</td><td>0.706</td></tr>
-<tr><th scope="row">AdaFace</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>1／0</td><td>0.636</td></tr>
-<tr><th scope="row">AdaFace</th><td>JPEG Q75</td><td>93/100 → 94/100</td><td>+1.0</td><td>0／1</td><td>1／0</td><td>0.640</td></tr>
-<tr><th scope="row">AdaFace</th><td>Resize 50%</td><td>93/100 → 95/100</td><td>+2.0</td><td>1／3</td><td>1／0</td><td>0.643</td></tr>
-<tr><th scope="row">AdaFace</th><td>Gaussian Blur</td><td>93/100 → 95/100</td><td>+2.0</td><td>2／4</td><td>1／0</td><td>0.643</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.625</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>JPEG Q75</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.621</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>Resize 50%</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.611</td></tr>
-<tr><th scope="row">MobileFaceNet</th><td>Gaussian Blur</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.612</td></tr>
-<tr><th scope="row">MagFace</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.739</td></tr>
-<tr><th scope="row">MagFace</th><td>JPEG Q75</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.734</td></tr>
-<tr><th scope="row">MagFace</th><td>Resize 50%</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.724</td></tr>
-<tr><th scope="row">MagFace</th><td>Gaussian Blur</td><td>93/100 → 93/100</td><td>+0.0</td><td>0／0</td><td>5／2</td><td>0.726</td></tr>
+<tr><th scope="row">ArcFace</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.687</td></tr>
+<tr><th scope="row">ArcFace</th><td>JPEG Q75</td><td>93/100 → 92/100</td><td>−1.0</td><td>1 / 0</td><td>5 / 2</td><td>0.676</td></tr>
+<tr><th scope="row">ArcFace</th><td>Resize 50%</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.676</td></tr>
+<tr><th scope="row">ArcFace</th><td>Gaussian Blur</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.678</td></tr>
+<tr><th scope="row">FaceNet</th><td>Original</td><td>96/100 → 96/100</td><td>+0.0</td><td>0 / 0</td><td>0 / 0</td><td>0.732</td></tr>
+<tr><th scope="row">FaceNet</th><td>JPEG Q75</td><td>96/100 → 94/100</td><td>−2.0</td><td>2 / 0</td><td>0 / 0</td><td>0.715</td></tr>
+<tr><th scope="row">FaceNet</th><td>Resize 50%</td><td>96/100 → 95/100</td><td>−1.0</td><td>3 / 2</td><td>0 / 0</td><td>0.722</td></tr>
+<tr><th scope="row">FaceNet</th><td>Gaussian Blur</td><td>96/100 → 93/100</td><td>−3.0</td><td>3 / 0</td><td>0 / 0</td><td>0.706</td></tr>
+<tr><th scope="row">AdaFace</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>1 / 0</td><td>0.636</td></tr>
+<tr><th scope="row">AdaFace</th><td>JPEG Q75</td><td>93/100 → 94/100</td><td>+1.0</td><td>0 / 1</td><td>1 / 0</td><td>0.640</td></tr>
+<tr><th scope="row">AdaFace</th><td>Resize 50%</td><td>93/100 → 95/100</td><td>+2.0</td><td>1 / 3</td><td>1 / 0</td><td>0.643</td></tr>
+<tr><th scope="row">AdaFace</th><td>Gaussian Blur</td><td>93/100 → 95/100</td><td>+2.0</td><td>2 / 4</td><td>1 / 0</td><td>0.643</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.625</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>JPEG Q75</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.621</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>Resize 50%</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.611</td></tr>
+<tr><th scope="row">MobileFaceNet</th><td>Gaussian Blur</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.612</td></tr>
+<tr><th scope="row">MagFace</th><td>Original</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.739</td></tr>
+<tr><th scope="row">MagFace</th><td>JPEG Q75</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.734</td></tr>
+<tr><th scope="row">MagFace</th><td>Resize 50%</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.724</td></tr>
+<tr><th scope="row">MagFace</th><td>Gaussian Blur</td><td>93/100 → 93/100</td><td>+0.0</td><td>0 / 0</td><td>5 / 2</td><td>0.726</td></tr>
 </tbody></table></div><p>四方法比較 T(B) 與 T(B<sub>adv</sub>)；乾淨變換比較 B 與 T(B)。</p><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">條件</th><th scope="col">比較</th><th scope="col">n</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DISTS ↓</th></tr></thead><tbody>
-<tr><th scope="row">Original</th><td>乾淨變換</td><td>100</td><td>1.0000</td><td>0.0000</td><td>0.0000</td></tr>
-<tr><th scope="row">Original</th><td>PGD</td><td>93</td><td>0.9683</td><td>0.0412</td><td>0.0494</td></tr>
-<tr><th scope="row">Original</th><td>MI-FGSM</td><td>93</td><td>0.9356</td><td>0.0839</td><td>0.0698</td></tr>
-<tr><th scope="row">Original</th><td>PGD+Mask</td><td>93</td><td>0.9859</td><td>0.0143</td><td>0.0190</td></tr>
-<tr><th scope="row">Original</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9767</td><td>0.0249</td><td>0.0257</td></tr>
-<tr><th scope="row">JPEG Q75</th><td>乾淨變換</td><td>100</td><td>0.9748</td><td>0.0094</td><td>0.0279</td></tr>
-<tr><th scope="row">JPEG Q75</th><td>PGD</td><td>93</td><td>0.9659</td><td>0.0350</td><td>0.0383</td></tr>
-<tr><th scope="row">JPEG Q75</th><td>MI-FGSM</td><td>93</td><td>0.9391</td><td>0.0732</td><td>0.0591</td></tr>
-<tr><th scope="row">JPEG Q75</th><td>PGD+Mask</td><td>93</td><td>0.9847</td><td>0.0128</td><td>0.0156</td></tr>
-<tr><th scope="row">JPEG Q75</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9772</td><td>0.0221</td><td>0.0219</td></tr>
-<tr><th scope="row">Resize 50%</th><td>乾淨變換</td><td>100</td><td>0.9691</td><td>0.0686</td><td>0.0687</td></tr>
-<tr><th scope="row">Resize 50%</th><td>PGD</td><td>93</td><td>0.9852</td><td>0.0168</td><td>0.0297</td></tr>
-<tr><th scope="row">Resize 50%</th><td>MI-FGSM</td><td>93</td><td>0.9690</td><td>0.0458</td><td>0.0514</td></tr>
-<tr><th scope="row">Resize 50%</th><td>PGD+Mask</td><td>93</td><td>0.9932</td><td>0.0064</td><td>0.0118</td></tr>
-<tr><th scope="row">Resize 50%</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9886</td><td>0.0131</td><td>0.0186</td></tr>
-<tr><th scope="row">Gaussian Blur</th><td>乾淨變換</td><td>100</td><td>0.9721</td><td>0.0771</td><td>0.0723</td></tr>
-<tr><th scope="row">Gaussian Blur</th><td>PGD</td><td>93</td><td>0.9856</td><td>0.0164</td><td>0.0308</td></tr>
-<tr><th scope="row">Gaussian Blur</th><td>MI-FGSM</td><td>93</td><td>0.9696</td><td>0.0450</td><td>0.0535</td></tr>
-<tr><th scope="row">Gaussian Blur</th><td>PGD+Mask</td><td>93</td><td>0.9933</td><td>0.0062</td><td>0.0122</td></tr>
-<tr><th scope="row">Gaussian Blur</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9888</td><td>0.0127</td><td>0.0193</td></tr>
-</tbody></table></div></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/REPORT.md">12/02 正式複核</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/robustness_summary.csv">80 格 CSV</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/clean_summary.csv">正常驗證 CSV</a></p>
+<tr><th scope="row">Original</th><td>B → T(B)</td><td>100</td><td>1.0000</td><td>0.0000</td><td>0.0000</td></tr>
+<tr><th scope="row">Original</th><td>PGD</td><td>93</td><td>0.9682</td><td>0.0415</td><td>0.0501</td></tr>
+<tr><th scope="row">Original</th><td>MI-FGSM</td><td>93</td><td>0.9373</td><td>0.0820</td><td>0.0676</td></tr>
+<tr><th scope="row">Original</th><td>PGD+Mask</td><td>93</td><td>0.9860</td><td>0.0143</td><td>0.0190</td></tr>
+<tr><th scope="row">Original</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9776</td><td>0.0236</td><td>0.0249</td></tr>
+<tr><th scope="row">JPEG Q75</th><td>B → T(B)</td><td>100</td><td>0.9748</td><td>0.0094</td><td>0.0279</td></tr>
+<tr><th scope="row">JPEG Q75</th><td>PGD</td><td>93</td><td>0.9659</td><td>0.0352</td><td>0.0389</td></tr>
+<tr><th scope="row">JPEG Q75</th><td>MI-FGSM</td><td>93</td><td>0.9406</td><td>0.0720</td><td>0.0582</td></tr>
+<tr><th scope="row">JPEG Q75</th><td>PGD+Mask</td><td>93</td><td>0.9848</td><td>0.0129</td><td>0.0154</td></tr>
+<tr><th scope="row">JPEG Q75</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9781</td><td>0.0209</td><td>0.0212</td></tr>
+<tr><th scope="row">Resize 50%</th><td>B → T(B)</td><td>100</td><td>0.9691</td><td>0.0686</td><td>0.0687</td></tr>
+<tr><th scope="row">Resize 50%</th><td>PGD</td><td>93</td><td>0.9852</td><td>0.0168</td><td>0.0300</td></tr>
+<tr><th scope="row">Resize 50%</th><td>MI-FGSM</td><td>93</td><td>0.9701</td><td>0.0437</td><td>0.0505</td></tr>
+<tr><th scope="row">Resize 50%</th><td>PGD+Mask</td><td>93</td><td>0.9933</td><td>0.0064</td><td>0.0121</td></tr>
+<tr><th scope="row">Resize 50%</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9891</td><td>0.0122</td><td>0.0181</td></tr>
+<tr><th scope="row">Gaussian Blur</th><td>B → T(B)</td><td>100</td><td>0.9721</td><td>0.0771</td><td>0.0723</td></tr>
+<tr><th scope="row">Gaussian Blur</th><td>PGD</td><td>93</td><td>0.9856</td><td>0.0163</td><td>0.0311</td></tr>
+<tr><th scope="row">Gaussian Blur</th><td>MI-FGSM</td><td>93</td><td>0.9708</td><td>0.0429</td><td>0.0526</td></tr>
+<tr><th scope="row">Gaussian Blur</th><td>PGD+Mask</td><td>93</td><td>0.9934</td><td>0.0062</td><td>0.0125</td></tr>
+<tr><th scope="row">Gaussian Blur</th><td>MI-FGSM+Mask</td><td>93</td><td>0.9893</td><td>0.0118</td><td>0.0187</td></tr>
+</tbody></table></div></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/REPORT.md">V2 正式報告</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/robustness_summary.csv">80 格 CSV</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/clean_robustness_summary.csv">正常驗證 CSV</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/robustness_quality_summary.csv">條件品質 CSV</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/robustness/cache/magface_original.partial.json">代表案例逐身份紀錄</a></p>
 </div>
 </details>
 </section>
 
 <section class="chapter" id="red-test" aria-labelledby="red-test-title">
-<p class="kicker">04 / 06　12/02 · 數學複核與工程驗收</p>
+<p class="kicker">04 / 06　12/02–12/09 · 數學複核與正式驗收</p>
 <h2 id="red-test-title">Red Test 與 Baseline V2</h2>
-<p class="lede">為釐清 V1 首步更新的來源，本階段檢查零起點梯度，並完成 Baseline V2 的規格修正與小規模工程驗收。</p>
+<p class="lede">為釐清 V1 首步更新的來源，本階段檢查零起點梯度，並完成 Baseline V2 的規格修正、正式驗收與上傳。</p>
 <div class="evidence-figure">
 <h3>零起點的 self-cosine 解析梯度為零</h3>
 <div class="visual split math-layout">
@@ -500,20 +509,25 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <p class="caption">數值診斷只檢查首步。V1 已保存的 PNG 仍可用來描述歷史驗證、品質與穩健性。</p>
 </div>
 <div class="evidence-figure">
-<h3>V2 改用非零起點，正式基準仍待驗收</h3>
+<h3>V2 非零起點與序列化規格已正式驗收</h3>
 <div class="visual v2-layout">
         <div class="version-flow">
           <div><span>V1 · 歷史基準</span><h4>零起點</h4><p>B 同時作為輸入與目標</p><p>歷史對齊規格與截尾量化</p><p>序列化最大擾動 <b>11/255</b>（歷史實測）</p></div>
           <b aria-hidden="true">→</b>
-          <div><span>V2 · 工程 READY</span><h4>固定 seed 的非零起點</h4><p>同身份四方法共用抽樣</p><p>固定 B 對齊矩陣 · 最近整數量化</p><p>序列化最大擾動 <b class="figure-key">10/255</b>（工程驗收）</p></div>
+          <div><span>V2 · 正式基準</span><h4>固定 seed 的非零起點</h4><p>同身份四方法共用抽樣</p><p>固定 B 對齊矩陣 · 最近整數量化</p><p>序列化最大擾動 <b class="figure-key">10/255</b>（正式實測）</p></div>
         </div>
         <div class="evidence-line"><strong>2.1 萬–69.7 萬倍</strong><span>遮罩內起始梯度 L2／零起點殘差<br>前八位 Development 身份加 Phil Gramm</span></div>
       </div>
-<p class="caption">工程驗收涵蓋 <strong class="figure-key">1,150 個 V1 歷史檔案</strong>的 SHA-256 完整性校驗、<strong class="figure-key">91 項測試通過、1 項跳過</strong>，以及兩人、八張 PNG 的 <strong class="figure-key">160 筆離線評分</strong>。正式 Development 100 尚待完成與驗收。未來 V1/V2 的差異須依整套規格變更解讀。</p>
+<p class="caption">12/09 正式驗收並上傳。400 筆紀錄含 372 張 PNG 與 28 筆乾淨偵測跳過，共同可評估 83 人。372 張 PNG 的最大通道差為 10/255，186 張加遮罩 PNG 的遮罩外修改為零。Git 交付的 V2 manifest 含 1,283 筆 SHA-256 校驗。</p>
 </div>
-<details class="evidence"><summary>首步推導、工程驗收紀錄與資料來源</summary>
+<div class="evidence-figure">
+<h3>V1/V2 同身份比較｜AdaFace 與 FaceNet 各有一格下降</h3>
+<div class="visual plot-wrap" id="version-chart" tabindex="0" role="region" aria-label="V1 與 V2 配對 ASR"></div>
+<p class="caption">顯示兩個未校正雙尾 exact McNemar p＜0.05 的黑箱比較。V2−V1 為 AdaFace／MI-FGSM −12.8 pp（95% CI −23.3 至 −2.3，p＝0.03469）、FaceNet／MI-FGSM+Mask −10.1 pp（−19.1 至 −1.1，p＝0.04904）。ArcFace／PGD 兩版均為 93/93。版本差合併反映起點、對齊與量化變更，單項貢獻仍待檢驗。</p>
+</div>
+<details class="evidence"><summary>首步推導、工程與正式驗收、版本配對</summary>
 <div class="evidence-content">
-<p class="takeaway">V1 零起點的 self-cosine 解析梯度為零，首步方向可由浮點殘差觸發。保存 PNG 仍可用來描述歷史驗證、品質及穩健性，生成機制的比較須等待 V2 正式結果。</p>
+<p class="takeaway">V1 零起點的 self-cosine 解析梯度為零，首步方向可由浮點殘差觸發。保存 PNG 仍可用來描述歷史驗證、品質及穩健性。V2 成對差異反映整套規格變更。</p>
 <ol class="story">
 <li><h3>發現問題</h3><p>V1 同時用乾淨 B 作為目標與初始輸入。雖然當時仍得到對抗 PNG，首步 sign 更新的方向沒有一階解析梯度支持。評估則用獨立照片 A 比對 B 或 B<sub>adv</sub>，並重新偵測對齊。</p></li>
 <li><h3>數學解釋</h3><div class="formula">
@@ -523,9 +537,30 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <div>∇<sub>δ</sub>L(0) = J<sub>f</sub>(B)<sup>⊤</sup> J<sub>normalize</sub>(z)<sup>⊤</sup>u = <b>0</b></div>
 </div><p>把向量歸一化後，局部變動沿單位球的切面；同一向量 u 垂直於切面，所以內積在起點的一階變化為零。</p></li>
 <li><h3>實測證據</h3><p>一位 Development 身份的首步 loss 為 <b>1.00000000</b>，FP32 像素梯度最大絕對值僅 <b>7.25 × 10<sup>−12</sup></b>，卻有 83,859 個非零分量。對同一 logits 檢查歸一化梯度，最大殘差由 FP32 的 4.66 × 10<sup>−10</sup> 降到 FP64 的 3.47 × 10<sup>−18</sup>。sign 仍會對這些非零殘差給出方向。Red Test 只驗首步，未重播完整 V1 路徑。</p></li>
-<li><h3>修正</h3><p>V2 使用依身份固定 seed 的小幅非零起點，四方法共用抽樣，遮罩方法只保留允許區內的起點。V2 同步改用固定 B 五點矩陣的雙線性補零、PNG 最近整數量化，以及分開記錄 A、B、B<sub>adv</sub> 的偵測失敗與逐圖來源。未來 V1/V2 差異反映整組規格變更。</p></li>
-<li><h3>驗收</h3><div class="chart-grid"><div class="card"><h3>起點數值診斷</h3><p>前八位 Development 身份加 Phil Gramm，遮罩內起始梯度 L2 為零起點殘差的約 <b>2.1 萬至 69.7 萬倍</b>。</p></div><div class="card"><h3>對齊規格核對</h3><p>Development 100 的 B 有 98 張可對齊。Torch／OpenCV 補零最大影像平均誤差為 <b>0.277 階</b>，最大單通道差為 <b>2.83 階</b>（0–255 尺度）。</p></div><div class="card"><h3>PNG 像素契約</h3><p>兩人八張驗收 PNG 的最大通道差為 <b>10/255</b>，遮罩外零修改。V1 歷史 PNG 為 11/255，符合當時截尾容差。量化前預算為 0.04。</p></div><div class="card"><h3>離線流程</h3><p>兩人 × 四方法 × 五模型 × 四條件共 <b>160 筆評分</b>，最終產出 72 項 checksum。DISTS 四條件抽驗與原套件一致，相同影像 SSIM／LPIPS／DISTS 為 1／0／0。</p></div></div><p>全測試套件 91 通過、1 個歷史 smoke 因缺 fixture 跳過，V2 定向重測 16 通過。V2 工程判定 READY。正式 Development 100 仍待完成與驗收，兩人驗收只支持工程契約。核對的本機紀錄為 <code>results/smoke/baseline_v2_final_acceptance/analysis/REPORT.md</code> 與同目錄 <code>pixel_summary.csv</code>。</p></li>
-</ol><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/red_test.json">Red Test JSON</a> · <a href="../../BASELINE_V2.md">Baseline V2 規格</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/formal_sha256.txt">V1 歷史 checksum</a></p>
+<li><h3>修正</h3><p>V2 使用依身份固定 seed 的小幅非零起點，四方法共用抽樣，遮罩方法只保留允許區內的起點。V2 同步改用固定 B 五點矩陣的雙線性補零、PNG 最近整數量化，以及分開記錄 A、B、B<sub>adv</sub> 的偵測失敗與逐圖來源。V1/V2 差異反映整組規格變更。</p></li>
+<li><h3>驗收</h3><div class="chart-grid"><div class="card"><h3>起點數值診斷</h3><p>前八位 Development 身份加 Phil Gramm，遮罩內起始梯度 L2 為零起點殘差的約 <b>2.1 萬至 69.7 萬倍</b>。</p></div><div class="card"><h3>對齊規格核對</h3><p>Development 100 的 B 有 98 張可對齊。Torch／OpenCV 補零最大影像平均誤差為 <b>0.277 階</b>，最大單通道差為 <b>2.83 階</b>（0–255 尺度）。</p></div><div class="card"><h3>PNG 像素契約</h3><p>兩人八張驗收 PNG 的最大通道差為 <b>10/255</b>，遮罩外零修改。V1 歷史 PNG 為 11/255，符合當時截尾容差。量化前預算為 0.04。</p></div><div class="card"><h3>離線流程</h3><p>兩人 × 四方法 × 五模型 × 四條件共 <b>160 筆評分</b>，最終產出 72 項 checksum。DISTS 四條件抽驗與原套件一致，相同影像 SSIM／LPIPS／DISTS 為 1／0／0。</p></div></div><p>全測試套件 91 通過、1 個歷史 smoke 因缺 fixture 跳過，V2 定向重測 16 通過。V2 工程判定 READY。這些為前期工程驗收紀錄。12/09 的正式驗收涵蓋全部 Development 100 紀錄。核對的本機紀錄為 <code>results/smoke/baseline_v2_final_acceptance/analysis/REPORT.md</code> 與同目錄 <code>pixel_summary.csv</code>。</p></li>
+</ol><details><summary>完整版本配對｜20 格共用合格身份</summary><p>依每個模型與方法配對雙版本均乾淨合格且分數齊全的身份，分母可異於前兩章的共同 83 人。95% CI 以身份 bootstrap 20,000 次估計，p 值為未校正的探索性比較。</p><div class="table-wrap" tabindex="0" role="region" aria-label="可水平捲動的資料表"><table><thead><tr><th scope="col">模型 · 方法</th><th scope="col">V1 ASR</th><th scope="col">V2 ASR</th><th scope="col">差（pp）</th><th scope="col">95% CI（pp）</th><th scope="col">雙尾 p</th><th scope="col">Cosine drop V1 → V2</th></tr></thead><tbody>
+<tr><th scope="row">ArcFace · PGD</th><td>93/93 (100.0%)</td><td>93/93 (100.0%)</td><td>+0.0</td><td>[+0.0, +0.0]</td><td>1</td><td>0.945 → 0.956</td></tr>
+<tr><th scope="row">FaceNet · PGD</th><td>15/89 (16.9%)</td><td>14/89 (15.7%)</td><td>−1.1</td><td>[−9.0, +6.7]</td><td>1</td><td>0.211 → 0.218</td></tr>
+<tr><th scope="row">AdaFace · PGD</th><td>41/86 (47.7%)</td><td>37/86 (43.0%)</td><td>−4.7</td><td>[−15.1, +5.8]</td><td>0.50344</td><td>0.513 → 0.517</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD</th><td>22/93 (23.7%)</td><td>22/93 (23.7%)</td><td>+0.0</td><td>[−7.5, +7.5]</td><td>1</td><td>0.386 → 0.389</td></tr>
+<tr><th scope="row">MagFace · PGD</th><td>36/93 (38.7%)</td><td>40/93 (43.0%)</td><td>+4.3</td><td>[−5.4, +14.0]</td><td>0.52347</td><td>0.516 → 0.526</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM</th><td>91/93 (97.8%)</td><td>92/93 (98.9%)</td><td>+1.1</td><td>[−2.2, +4.3]</td><td>1</td><td>0.740 → 0.732</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM</th><td>31/89 (34.8%)</td><td>24/89 (27.0%)</td><td>−7.9</td><td>[−18.0, +2.2]</td><td>0.18925</td><td>0.301 → 0.281</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM</th><td>56/86 (65.1%)</td><td>45/86 (52.3%)</td><td>−12.8</td><td>[−23.3, −2.3]</td><td>0.03469</td><td>0.561 → 0.542</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM</th><td>33/93 (35.5%)</td><td>31/93 (33.3%)</td><td>−2.2</td><td>[−11.8, +7.5]</td><td>0.8238</td><td>0.426 → 0.414</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM</th><td>48/93 (51.6%)</td><td>53/93 (57.0%)</td><td>+5.4</td><td>[−4.3, +15.1]</td><td>0.38331</td><td>0.579 → 0.574</td></tr>
+<tr><th scope="row">ArcFace · PGD+Mask</th><td>76/93 (81.7%)</td><td>79/93 (84.9%)</td><td>+3.2</td><td>[−4.3, +10.8]</td><td>0.58105</td><td>0.671 → 0.668</td></tr>
+<tr><th scope="row">FaceNet · PGD+Mask</th><td>18/89 (20.2%)</td><td>10/89 (11.2%)</td><td>−9.0</td><td>[−16.9, −1.1]</td><td>0.057373</td><td>0.220 → 0.204</td></tr>
+<tr><th scope="row">AdaFace · PGD+Mask</th><td>19/86 (22.1%)</td><td>17/86 (19.8%)</td><td>−2.3</td><td>[−9.3, +3.5]</td><td>0.72656</td><td>0.431 → 0.417</td></tr>
+<tr><th scope="row">MobileFaceNet · PGD+Mask</th><td>11/93 (11.8%)</td><td>10/93 (10.8%)</td><td>−1.1</td><td>[−8.6, +5.4]</td><td>1</td><td>0.289 → 0.283</td></tr>
+<tr><th scope="row">MagFace · PGD+Mask</th><td>18/93 (19.4%)</td><td>16/93 (17.2%)</td><td>−2.2</td><td>[−10.8, +6.5]</td><td>0.80362</td><td>0.441 → 0.432</td></tr>
+<tr><th scope="row">ArcFace · MI-FGSM+Mask</th><td>45/93 (48.4%)</td><td>35/93 (37.6%)</td><td>−10.8</td><td>[−21.5, +0.0]</td><td>0.087159</td><td>0.536 → 0.521</td></tr>
+<tr><th scope="row">FaceNet · MI-FGSM+Mask</th><td>24/89 (27.0%)</td><td>15/89 (16.9%)</td><td>−10.1</td><td>[−19.1, −1.1]</td><td>0.049042</td><td>0.249 → 0.228</td></tr>
+<tr><th scope="row">AdaFace · MI-FGSM+Mask</th><td>16/86 (18.6%)</td><td>13/86 (15.1%)</td><td>−3.5</td><td>[−11.6, +4.7]</td><td>0.58105</td><td>0.425 → 0.398</td></tr>
+<tr><th scope="row">MobileFaceNet · MI-FGSM+Mask</th><td>10/93 (10.8%)</td><td>6/93 (6.5%)</td><td>−4.3</td><td>[−11.8, +3.2]</td><td>0.3877</td><td>0.289 → 0.273</td></tr>
+<tr><th scope="row">MagFace · MI-FGSM+Mask</th><td>17/93 (18.3%)</td><td>14/93 (15.1%)</td><td>−3.2</td><td>[−11.8, +5.4]</td><td>0.64761</td><td>0.433 → 0.419</td></tr>
+</tbody></table></div></details><p class="sources">資料來源　<a href="../../../results/transfer/lfw_dev_100_five_model_v1/followup_2026_12_02/red_test.json">Red Test JSON</a> · <a href="../../BASELINE_V2.md">Baseline V2 規格</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v1/analysis_2026_11_14/formal_sha256.txt">V1 歷史 checksum</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/v1_vs_v2_comparison.csv">版本配對 CSV</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/analysis/manifest_sha256.txt">V2 正式 manifest</a> · <a href="../../../results/transfer/lfw_dev_100_five_model_v2/formal/run.json">V2 正式 run</a> · <a href="../../REPRODUCIBILITY.md">正式交付與驗證</a></p>
 </div>
 </details>
 </section>
@@ -563,28 +598,28 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <section class="chapter" id="conclusion" aria-labelledby="conclusion-title">
 <p class="kicker">06 / 06　本階段研究總結</p>
 <h2 id="conclusion-title">下一步｜在等有效面積下檢驗選區效果</h2>
-<p class="lede">本階段完成五模型 V1 正式實驗、品質與影像處理重評，也找出 V1 首步的數值問題並完成 V2 工程驗收。下一步將檢驗這個問題。固定 ArcFace 有效面積與擾動預算後，Landmark 選區是否仍會改變黑箱轉移率與感知品質？</p>
+<p class="lede">Development 100 Baseline V2 已正式完成、驗收並上傳，作為後續 Development 比較基準。下一步將檢驗這個問題。固定 ArcFace 有效面積與擾動預算後，Landmark 選區是否仍會改變黑箱轉移率與感知品質？</p>
 <ol class="roadmap-flow">
-  <li><h3>驗收正式 V2</h3><p>核對產物、像素契約、失敗分類與共同身份，確認 V1 的主要趨勢能否在新版基準重現。</p></li>
-  <li><h3>執行 Dev20 同身份 C2 對照</h3><p>先定義<strong>主要指標、缺值與多重比較規則</strong>。每身份彙整 C2 抽樣，再與 Landmark-SLIC 配對評估 ASR 與品質。</p></li>
+  <li><h3>Baseline V2 已完成</h3><p>正式驗收已核對產物、像素契約、失敗分類與共同身份。V2 重現遮罩的品質與轉移取捨，以及縮放與模糊的平均降幅。</p></li>
+  <li><h3>規劃 Development 同身份 C2 對照</h3><p>先定義<strong>主要指標、缺值與多重比較規則</strong>。每身份彙整 C2 抽樣，再與 Landmark-SLIC 配對評估 ASR 與品質。</p></li>
   <li><h3>評估 CoST 的可行性</h3><p>暫定探索變換間的一致性能否補充 landmark 幾何資訊，先完成文獻與評估規格。</p></li>
 </ol>
 <details class="evidence"><summary>研究設計、分析規格與路線圖</summary>
 <div class="evidence-content">
-<p class="takeaway">先驗收 V2 的正式基準，再確認等有效面積下 Landmark 選區是否仍有差異，最後評估變換一致性是否能改善轉移與品質的取捨。</p>
-<div class="chart-grid"><div class="card"><h3>品質與轉移要一起看</h3><p>Landmark-SLIC 改善三項感知指標，兩方法的四黑箱平均 ASR 同時下降。後續比較須固定空間與擾動預算，並預訂品質容許差。</p></div><div class="card"><h3>Original 以外也要量測</h3><p>歷史 PNG 對縮放與模糊尤其敏感。後續應保留固定門檻下的正常驗證代價，並預先區分設計用變換和評估用變換。</p></div><div class="card"><h3>生成基準先驗收</h3><p>Red Test 找出 V1 的數值起點問題。V2 已通過工程驗收，正式 Development 100 尚待確認樣本、像素契約、失敗類型與效應區間。</p></div><div class="card"><h3>面積控制要對準模型</h3><p>C1 揭露全圖像素配平後仍有有效面積落差。C2 已配平 ArcFace 支撐面積，選區效果仍待同身份對照。</p></div></div>
+<p class="takeaway">以已驗收的 V2 為基準，先檢驗等有效面積下的 Landmark 選區效果，再評估變換一致性是否能改善轉移與品質的取捨。</p>
+<div class="chart-grid"><div class="card"><h3>品質與轉移要一起看</h3><p>Landmark-SLIC 改善三項感知指標，兩方法的四黑箱平均 ASR 同時下降。後續比較須固定空間與擾動預算，並預訂品質容許差。</p></div><div class="card"><h3>Original 以外也要量測</h3><p>V2 的 16 格黑箱配對 ASR 在縮放與模糊下各自全數下降。後續應保留固定門檻下的正常驗證代價，並預先區分設計用變換和評估用變換。</p></div><div class="card"><h3>版本差異仍待釐清</h3><p>Red Test 找出 V1 的數值起點問題。V2 已通過正式驗收。版本比較同時涵蓋初始化、對齊與量化差異，各項影響尚未分離。</p></div><div class="card"><h3>面積控制要對準模型</h3><p>C1 揭露全圖像素配平後仍有有效面積落差。C2 已配平 ArcFace 支撐面積，選區效果仍待同身份對照。</p></div></div>
 <h3>後續研究順序</h3>
 <ol class="story">
-<li><b>驗收正式 V2。</b> 核對產物、失敗分類與共同身份，檢視歷史趨勢是否在新版基線重現。V1/V2 成對差異依整套規格解讀。</li>
-<li><b>評估 Dev20 的 C2 對照。</b> 凍結缺值、多重比較與主要指標後，每身份先平均 K 次抽樣結果，再與同身份 Landmark 配對。以身份重抽樣，另報身份內變異。同步檢視全圖面積、凸包重疊、分散與品質差異。</li>
+<li><b>沿用正式 V2 評估契約。</b> 固定 Development 資料、五模型與校準門檻，記錄品質、穩健性與失敗分母。OOS 228 維持未啟用。</li>
+<li><b>評估 Development 的 C2 對照。</b> 凍結缺值、多重比較與主要指標後，每身份先平均 K 次抽樣結果，再與同身份 Landmark 配對。以身份重抽樣，另報身份內變異。同步檢視全圖面積、凸包重疊、分散與品質差異。</li>
 <li><b>驗證 CoST 的研究假設。</b> 暫以 Consistency-guided Spatial Transfer Mask 為方向，探索影像變換間的一致性是否能提供超出 landmark 幾何的選區資訊。先完成文獻與評估規格，再以 PGD 與 MI-FGSM 分別比較同身份、同預算、品質相近的 Landmark-SLIC；觀察固定門檻下各黑箱模型及保留變換的配對 ASR、cosine drop 與不確定性。</li>
 </ol>
-<p class="callout">CoST 目前是待驗證的研究方向。可重現的選區規則、原創性、跨模型穩健性與效果幅度仍待建立證據。</p><p class="sources">資料來源　<a href="../../RESEARCH_ROADMAP.md">研究路線圖</a> · <a href="../../BASELINE_V2.md">Baseline V2 研究契約</a></p>
+<p class="callout">CoST 目前是待驗證的研究方向。可重現的選區規則、原創性、跨模型穩健性與效果幅度仍待建立證據。</p><p class="sources">資料來源　<a href="../../RESEARCH_ROADMAP.md">研究路線圖</a> · <a href="../../BASELINE_V2.md">Baseline V2 研究契約</a> · <a href="../../RESEARCH_STATUS.md">研究狀態</a></p>
 </div>
 </details>
 </section>
 <section class="chapter" id="research-scope" aria-labelledby="research-scope-title">
-<p class="kicker">07　12/03 · 研究定位討論</p>
+<p class="kicker">07　12/10 · 研究定位討論</p>
 <h2 id="research-scope-title">研究定位、文獻對照與後續方向討論</h2>
 <p class="lede"><strong>研究主軸是人臉辨識影響、影像感知品質與穩健性的多目標實證分析。</strong> 現有文獻已涵蓋局部遮罩、跨模型轉移、感知品質、變換穩健性、公平評估及多目標最佳化。現階段優先建立可比較、可重現的證據，再評估是否發展新方法。</p>
 <div class="evidence-figure">
@@ -603,18 +638,18 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
   <li><strong>人臉驗證模型與資料</strong><span>LFW；ArcFace、FaceNet、AdaFace、MobileFaceNets、MagFace</span><p>已採用</p></li>
   <li><strong>基礎對抗方法</strong><span>Madry 2018；Dong 2018</span><p>已採用 PGD、MI-FGSM</p></li>
   <li><strong>超像素與局部遮罩</strong><span>Achanta 2012；Lin 2023</span><p>已採用 SLIC 與 Landmark-SLIC 概念</p></li>
-  <li><strong>跨模型轉移</strong><span>FaceSec 2021；DPA 2025；ADIT 2026</span><p>已完成五模型評估；後兩者為相關文獻，未實作</p></li>
+  <li><strong>跨模型轉移</strong><span>FaceSec 2021；DPA 2025；ADIT 2026</span><p>V2 五模型評估已正式驗收；後兩者為相關文獻，未實作</p></li>
   <li><strong>感知品質</strong><span>SSIM 2004；LPIPS 2018；DISTS 2022</span><p>已採用三指標；未完成人因驗證</p></li>
-  <li><strong>影像處理穩健性</strong><span>EOT 2018；Lin 2023</span><p>已重評 JPEG、Resize、Blur；未實作 EOT、未做實體測試</p></li>
+  <li><strong>影像處理穩健性</strong><span>EOT 2018；Lin 2023</span><p>V2 已評估 JPEG、Resize、Blur 與 clean TAR；未實作 EOT、未做實體測試</p></li>
   <li><strong>公平控制與評估</strong><span>FaceSec 2021；George 2026</span><p>C1/C2 幾何控制完成；效果比較待驗證</p></li>
-  <li><strong>多目標取捨</strong><span>Adv-Attribute 2022；MOS-Attack 2025</span><p>既有四方法有初步取捨觀察；完整 Pareto 實證待研究</p></li>
+  <li><strong>多目標取捨</strong><span>Adv-Attribute 2022；MOS-Attack 2025</span><p>V2 四方法已有品質與轉移取捨觀察；完整 Pareto 實證待研究</p></li>
 </ul>
 <p class="caption">「已採用」指專題使用了相關技術或概念。完整重現須依個別文獻的實驗設定另行驗證。</p>
 </div>
 <div class="evidence-figure">
-<h3>V1 歷史結果｜品質與轉移的初步取捨</h3>
+<h3>V2 正式結果｜品質與轉移的取捨</h3>
 <p>加入遮罩後，兩組方法的 SSIM、LPIPS、DISTS 均向理想值移動，四個黑箱模型的平均 ASR 則下降。完整數值與圖表見<a href="#quality-chart">第二章感知品質與黑箱 ASR 圖</a>。</p>
-<p class="caption">ASR 採共同 83 人，品質採每方法 93 張 PNG。正式 Pareto Frontier 分析仍須統一樣本範圍。目視可察覺性有待人因驗證，V2 正式結果也尚待確認。</p>
+<p class="caption">ASR 採共同 83 人，品質採每方法 93 張 PNG。正式 Pareto Frontier 分析仍須統一樣本範圍。目視可察覺性有待人因驗證。</p>
 </div>
 <details class="evidence">
 <summary>展開代表文獻｜大綱、主要結果、專題關係與連結</summary>
@@ -730,7 +765,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 <article class="scope-reference">
 <h4>Zhou et al. — Improving the Transferability of Adversarial Attacks on Face Recognition with Diverse Parameters Augmentation（CVPR 2025）</h4>
 <p><b>大綱/結果</b>　透過 surrogate 參數多樣性研究跨模型轉移，作者報告轉移效能改善。</p>
-<p><b>專題關係</b>　相關轉移研究，未實作 DPA；本專題目前以固定 ArcFace 來源比較歷史基準，不直接比較其 ASR。</p>
+<p><b>專題關係</b>　相關轉移研究，未實作 DPA；本專題目前以固定 ArcFace 來源建立 V2 正式基準，不直接比較其 ASR。</p>
 <p><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Zhou_Improving_the_Transferability_of_Adversarial_Attacks_on_Face_Recognition_with_CVPR_2025_paper.html">文獻來源 ↗</a></p>
 </article>
 <article class="scope-reference">
@@ -795,7 +830,7 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 </div>
 </section>
 
-<footer>2026-12-03 · 研究證據截至 12/02</footer>
+<footer>2026-12-10 · 研究證據截至 2026-12-09</footer>
 </main>
 </div>
 <script>
@@ -819,8 +854,8 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 
   const models = ['ArcFace', 'FaceNet', 'AdaFace', 'MobileFaceNet', 'MagFace'];
   // Success counts and averages use the intersection of all 20 eligible model–method pairs.
-  // Source: analysis_2026_11_14/per_identity_scores.csv, 83 unique identities.
-  const counts = [[83,81,70,42],[14,30,17,23],[41,54,19,16],[20,31,10,9],[34,44,16,15]];
+  // Source: Baseline V2 analysis/per_identity_scores.csv and common_cohort.json.
+  const counts = [[83, 82, 72, 31], [13, 23, 9, 14], [35, 43, 17, 13], [20, 27, 10, 6], [36, 48, 15, 13]];
   const methods = [['PGD 基準',navy,119],['MI-FGSM',jade,299],['PGD+Mask',silver,459],['MI-FGSM+Mask',violet,628]];
   const baseline = 353;
   const barY = value => baseline - value * 2.55;
@@ -840,11 +875,14 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
         (peak ? text(x + 11.5, y - 7, (count / 83 * 100).toFixed(1) + '%', 'minor figure-key', 'middle') : '');
     }).join('') + text(center, 385, models[index], 'emphasis', 'middle');
   }).join('');
-  render('asr-chart', 890, 405, '四方法共同 83 人 ASR。各模型最高為 ArcFace PGD 100.0%，FaceNet、AdaFace、MobileFaceNet、MagFace 的 MI-FGSM 分別為 36.1%、65.1%、37.3%、53.0%。各格成功數見附錄。', grouped);
+  render('asr-chart', 890, 405, 'V2 四方法共同 83 人 ASR。各模型最高為 ArcFace PGD 100.0%，FaceNet、AdaFace、MobileFaceNet、MagFace 的 MI-FGSM 分別為 27.7%、51.8%、32.5%、57.8%。各格成功數見附錄。', grouped);
 
   const cosine = [
-    [0.685059,-0.264432,0.140721],[0.760327,0.546360,0.408859],[0.679085,0.163857,0.146976],
-    [0.623380,0.233014,0.163314],[0.735874,0.216357,0.184499]
+    [0.685058793,-0.273616980,0.140720934],
+    [0.760327295,0.540075936,0.408858657],
+    [0.679085178,0.163743588,0.146975994],
+    [0.623379947,0.232837725,0.163313940],
+    [0.735874490,0.209513003,0.184499130]
   ];
   const cosX = v => 198 + (v + 1) * 305;
   const thresholdKey = (x,y) => `<path d="M ${x} ${y-8} l 8 8 -8 8 -8 -8 Z" fill="#f7f6ef" stroke="#172e37" stroke-width="2.7"/>`;
@@ -864,10 +902,10 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
 
   // Pair each masked method with its own unmasked baseline. All trajectories run baseline → Mask.
   const quality = [
-    { name:'SSIM', ideal:'理想 1 →', min:.92, max:1, ticks:[.92,.96,1], values:[[.9683,.9859],[.9356,.9767]], digits:4 },
-    { name:'LPIPS', ideal:'← 理想 0', min:0,max:.10,ticks:[0,.05,.10],values:[[.0412,.0143],[.0839,.0249]],digits:4 },
-    { name:'DISTS', ideal:'← 理想 0', min:0,max:.08,ticks:[0,.04,.08],values:[[.0494,.0190],[.0698,.0257]],digits:4 },
-    { name:'黑箱 ASR', ideal:'轉移率 (%)', min:0,max:50,ticks:[0,25,50],values:[[32.8,18.7],[47.9,19.0]],digits:1 }
+    { name:'SSIM', ideal:'理想 1 →', min:.92, max:1, ticks:[.92,.96,1], values:[[0.968220716, 0.986015899], [0.937336902, 0.977582219]], digits:4 },
+    { name:'LPIPS', ideal:'← 理想 0', min:0,max:.10,ticks:[0,.05,.10],values:[[0.041480229, 0.014309152], [0.082041515, 0.023553205]],digits:4 },
+    { name:'DISTS', ideal:'← 理想 0', min:0,max:.08,ticks:[0,.04,.08],values:[[0.050061302, 0.019015365], [0.067601114, 0.024938271]],digits:4 },
+    { name:'黑箱 ASR', ideal:'轉移率 (%)', min:0,max:50,ticks:[0,25,50],values:[[31.325301205, 15.361445783], [42.469879518, 13.855421687]],digits:1 }
   ];
   const outline = (x,y,color) => `<circle cx="${x}" cy="${y}" r="9" fill="#f7f6ef" stroke="${color}" stroke-width="3"/>`;
   const paired = (from,to,y,color) => line(from,y,to,y,'link-line') + outline(from,y,color) + dot(to,y,color,9);
@@ -889,13 +927,13 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
           text(left,y+35,from.toFixed(m.digits)+suffix+' → '+to.toFixed(m.digits)+suffix,j === 0 && i < 3 ? 'minor figure-key' : 'minor');
       }).join('');
   }).join('');
-  render('quality-chart', 1155, 355, 'PGD 與 MI-FGSM 加遮罩後，三項品質指標均朝理想值移動，四黑箱平均 ASR 分別降為 18.7% 與 19.0%。', qualityGraph);
+  render('quality-chart', 1155, 355, 'PGD 與 MI-FGSM 加遮罩後，三項品質指標均朝理想值移動，四黑箱平均 ASR 分別降為 15.4% 與 13.9%。', qualityGraph);
 
   function processingGraph(rows, detailed) {
     const x = value => 200 + value * (detailed ? 7.3 : 12);
     let graph = outline(202,33,navy) + text(222,40,'Original','minor') +
       dot(354,33,rust,9) + text(373,40,'處理後','minor');
-    graph += horizontalAxis([0,10,20,30,40],x,v=>v+'%',76,338);
+    graph += horizontalAxis(detailed ? [0,10,20,30,40,45] : [0,10,20,30,40],x,v=>v+'%',76,338);
     graph += text(x(20),390,'ASR','minor','middle');
     graph += rows.map(([name,original,processed,note],i) => {
       const y = 110 + i*97;
@@ -906,10 +944,28 @@ footer{color:var(--muted);font-size:.85rem;padding:0 4px}
     }).join('');
     return graph;
   }
-  const overall = [['JPEG Q75',28.9,24.0,'15/16 格下降'],['Resize 50%',28.7,13.3,'16/16 格下降'],['Gaussian Blur',28.8,14.0,'16/16 格下降']];
-  const examples = [['JPEG Q75',38.7,24.7,'36/93 → 23/93'],['Resize 50%',38.7,4.3,'36/93 → 4/93'],['Gaussian Blur',38.7,5.4,'36/93 → 5/93']];
-  render('processing-chart', 705, 399, '四黑箱乘四方法的平均配對 ASR。JPEG 28.9 到 24.0%，縮放 28.7 到 13.3%，模糊 28.8 到 14.0%。', processingGraph(overall,false));
-  render('example-chart', 555, 399, 'MagFace／PGD。每組 Original 均為 36/93，JPEG 23/93、縮放 4/93、模糊 5/93。', processingGraph(examples,true));
+  const overall = [["JPEG Q75", 25.353106, 20.717841, "12/16 格下降"], ["Resize 50%", 25.280962, 10.654364, "16/16 格下降"], ["Gaussian Blur", 25.379001, 10.573291, "16/16 格下降"]];
+  const examples = [["JPEG Q75", 43.01075268817204, 25.806451612903224, "40/93 → 24/93"], ["Resize 50%", 43.01075268817204, 5.376344086021505, "40/93 → 5/93"], ["Gaussian Blur", 43.01075268817204, 5.376344086021505, "40/93 → 5/93"]];
+  render('processing-chart', 705, 399, '四黑箱乘四方法的平均配對 ASR。' + overall.map(([label,from,to]) => label + ' ' + from.toFixed(1) + '% → ' + to.toFixed(1) + '%').join('。'), processingGraph(overall,false));
+  render('example-chart', 555, 399, 'MagFace／PGD。' + examples.map(([label,,,note]) => label + ' ' + note).join('。'), processingGraph(examples,true));
+
+  const versionPairs = [
+    ['AdaFace · MI-FGSM', 56, 45, 86],
+    ['FaceNet · MI-FGSM+Mask', 24, 15, 89]
+  ];
+  const versionX = value => 278 + value * 5.4;
+  let versionGraph = outline(279,27,navy) + text(298,34,'V1 歷史', 'minor') +
+    dot(435,27,rust) + text(454,34,'V2 正式', 'minor');
+  versionGraph += horizontalAxis([0,20,40,60,80,100], versionX, v => v + '%', 57, 235);
+  versionGraph += versionPairs.map(([label,v1,v2,n],i) => {
+    const y = 105 + i * 87;
+    return text(0,y-6,label,'emphasis') + text(0,y+20,v1+'/'+n+' → '+v2+'/'+n,'minor') +
+      line(versionX(v1/n*100),y,versionX(v2/n*100),y,'link-line') +
+      outline(versionX(v1/n*100),y,navy) + dot(versionX(v2/n*100),y,rust) +
+      text(versionX(v1/n*100),y-16,(v1/n*100).toFixed(1)+'%','minor','middle') +
+      text(versionX(v2/n*100),y+31,(v2/n*100).toFixed(1)+'%','minor','middle');
+  }).join('');
+  render('version-chart', 860, 279, 'AdaFace 與 FaceNet 的 V1/V2 同身份配對 ASR，分別為 56/86 到 45/86、24/89 到 15/89。', versionGraph);
 
   const areas = [['Landmark-SLIC','20 × 1',7789.95,7563.90],['C1','20 × 3',7789.95,2285.95],['C2','20 × 5',8463.32,7563.90]];
   const areaX = v => 197 + v*0.065;
