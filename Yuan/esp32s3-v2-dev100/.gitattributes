@@ -1,0 +1,2 @@
+# Keep the raw evidence and its SHA-256 hashes independent of checkout settings.
+data/** -text whitespace=cr-at-eol

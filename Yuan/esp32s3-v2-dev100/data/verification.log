@@ -1,0 +1,79 @@
+{
+  "board_model_sha256": "b4e70c939acc44de64590707d020e5fa88df4ec279a42c4f5000644d4f71d9a6",
+  "git_commit": "9fa593b8097ddd1965f6fa6320efa3ede1ee3d85",
+  "original_scores_sha256": "f8f6c94ad8d3c944f6bab4a27e2d619d4b2a8d931938523983e331ec19463f76",
+  "board_threshold": 0.18536346591811334,
+  "target_far": 0.01,
+  "defined_identities": 100,
+  "clean_completed": 93,
+  "clean_accepted": 93,
+  "original_joint_n": 83,
+  "six_model_common_n": 83,
+  "png_count": {
+    "PGD": 93,
+    "MI-FGSM": 93
+  },
+  "board_attack_results": [
+    {
+      "method": "PGD",
+      "model": "mobilefacenet_esp32s3_int8",
+      "cohort": "all_available",
+      "threshold": 0.18536346591811334,
+      "cohort_n": 100,
+      "evaluable_n": 93,
+      "clean_pass_n": 93,
+      "success_n": 21,
+      "evaluable_asr": 0.22580645161290322,
+      "conditional_asr": 0.22580645161290322,
+      "clean_cosine_mean": 0.5980147800765878,
+      "adv_cosine_mean": 0.2684222963544032,
+      "cosine_drop_mean": 0.3295924837221847
+    },
+    {
+      "method": "PGD",
+      "model": "mobilefacenet_esp32s3_int8",
+      "cohort": "six_model_common",
+      "threshold": 0.18536346591811334,
+      "cohort_n": 83,
+      "evaluable_n": 83,
+      "clean_pass_n": 83,
+      "success_n": 19,
+      "evaluable_asr": 0.2289156626506024,
+      "conditional_asr": 0.2289156626506024,
+      "clean_cosine_mean": 0.5976869405889235,
+      "adv_cosine_mean": 0.26712947888143446,
+      "cosine_drop_mean": 0.3305574617074889
+    },
+    {
+      "method": "MI-FGSM",
+      "model": "mobilefacenet_esp32s3_int8",
+      "cohort": "all_available",
+      "threshold": 0.18536346591811334,
+      "cohort_n": 100,
+      "evaluable_n": 93,
+      "clean_pass_n": 93,
+      "success_n": 25,
+      "evaluable_asr": 0.26881720430107525,
+      "conditional_asr": 0.26881720430107525,
+      "clean_cosine_mean": 0.5980147800765878,
+      "adv_cosine_mean": 0.2398578871329704,
+      "cosine_drop_mean": 0.35815689294361747
+    },
+    {
+      "method": "MI-FGSM",
+      "model": "mobilefacenet_esp32s3_int8",
+      "cohort": "six_model_common",
+      "threshold": 0.18536346591811334,
+      "cohort_n": 83,
+      "evaluable_n": 83,
+      "clean_pass_n": 83,
+      "success_n": 22,
+      "evaluable_asr": 0.26506024096385544,
+      "conditional_asr": 0.26506024096385544,
+      "clean_cosine_mean": 0.5976869405889235,
+      "adv_cosine_mean": 0.23852862169347636,
+      "cosine_drop_mean": 0.3591583188954471
+    }
+  ],
+  "completed_uart_results": 379
+}

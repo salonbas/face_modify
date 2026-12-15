@@ -1,0 +1,6 @@
+/.venv/
+/.recheck/
+/recomputed/
+/rerun/
+/rerun-summary/
+__pycache__/

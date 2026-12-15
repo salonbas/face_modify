@@ -1,0 +1,92 @@
+{
+  "name": "MobileFaceNet-w600k_mbf-INT8-S3",
+  "original_file": "w600k_mbf.onnx",
+  "original_sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f",
+  "original_bytes": 13616099,
+  "deployed_file": "mobilefacenet_s3_int8.espdl",
+  "deployed_sha256": "b4e70c939acc44de64590707d020e5fa88df4ec279a42c4f5000644d4f71d9a6",
+  "deployed_bytes": 3503760,
+  "framework": "ESP-DL 3.3.16",
+  "esp_ppq": "1.3.16",
+  "torch": "2.9.1+cpu",
+  "onnx": "1.19.1",
+  "target": "esp32s3",
+  "quant_type": "w8a8",
+  "calibration_images": 64,
+  "calibration": "PTQ scales only, isolated Development dev_train",
+  "threshold_used": false,
+  "training_performed": false,
+  "original_research_weights_modified": false,
+  "graph_adaptations": [
+    {
+      "node": "Conv_2",
+      "method": "exact channel-pair swap Gather + two depthwise Conv + Add",
+      "original_group": 64,
+      "original_shape": [
+        128,
+        2,
+        3,
+        3
+      ],
+      "coefficients_changed": false
+    }
+  ],
+  "fp32_adaptation_equivalence": [
+    {
+      "sample_id": "CASE01_clean.input.npy",
+      "max_absolute_error": 2.6226043701171875e-06,
+      "embedding_cosine": 0.9999999999996914
+    },
+    {
+      "sample_id": "CASE01_reference.input.npy",
+      "max_absolute_error": 3.11434268951416e-06,
+      "embedding_cosine": 0.9999999999997087
+    },
+    {
+      "sample_id": "CASE02_clean.input.npy",
+      "max_absolute_error": 2.86102294921875e-06,
+      "embedding_cosine": 0.999999999999633
+    },
+    {
+      "sample_id": "CASE02_reference.input.npy",
+      "max_absolute_error": 2.2649765014648438e-06,
+      "embedding_cosine": 0.9999999999996747
+    },
+    {
+      "sample_id": "CASE03_clean.input.npy",
+      "max_absolute_error": 3.2186508178710938e-06,
+      "embedding_cosine": 0.9999999999996696
+    },
+    {
+      "sample_id": "CASE03_reference.input.npy",
+      "max_absolute_error": 2.1457672119140625e-06,
+      "embedding_cosine": 0.9999999999997837
+    }
+  ],
+  "embedding_comparisons": [
+    {
+      "sample_id": "CASE01_reference",
+      "quantized_vs_original_embedding_cosine": 0.9343951711544601
+    },
+    {
+      "sample_id": "CASE01_clean",
+      "quantized_vs_original_embedding_cosine": 0.918442254081942
+    },
+    {
+      "sample_id": "CASE02_reference",
+      "quantized_vs_original_embedding_cosine": 0.9079569758633116
+    },
+    {
+      "sample_id": "CASE02_clean",
+      "quantized_vs_original_embedding_cosine": 0.9116909990045021
+    },
+    {
+      "sample_id": "CASE03_reference",
+      "quantized_vs_original_embedding_cosine": 0.9335011514692424
+    },
+    {
+      "sample_id": "CASE03_clean",
+      "quantized_vs_original_embedding_cosine": 0.9076001356006439
+    }
+  ]
+}
