@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>同一張臉 · 人臉驗證實驗台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="/"><i aria-hidden="true"></i>人臉驗證實驗台</a>
+    <div class="top-tools">
+      <span id="board-state" class="connection" data-state="idle"><i></i><span>啟動中</span></span>
+      <button id="settings" class="text-button" type="button">設備設定 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">同一張臉，<br>兩條驗證路徑<span>。</span></h1>
+      <div class="intro-aside">
+        <p>同一組照片，同時交給四個軟體模型與 <strong>ESP32-S3</strong>。</p>
+        <p>沿著線看它們怎麼處理，再比較各自的相似度。</p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="capture" aria-labelledby="capture-heading">
+        <div class="section-top">
+          <h2 id="capture-heading">照片輸入</h2>
+          <div class="tabs" aria-label="輸入模式">
+            <button id="sample-mode" type="button" aria-pressed="true">測試樣本</button>
+            <button id="live-mode" type="button" aria-pressed="false">現場拍攝</button>
+          </div>
+        </div>
+        <div class="frames" id="frames" data-fixture="true">
+          <figure class="frame" data-photo="0">
+            <div class="image-area">
+              <video id="camera" autoplay muted playsinline hidden></video>
+              <img alt="現場參考照" hidden>
+              <div class="fixture" role="img" aria-label="虛構人物正面參考照"></div>
+              <div class="guide" aria-hidden="true"></div>
+            </div>
+            <figcaption><b>A</b> 參考照</figcaption>
+          </figure>
+          <figure class="frame" data-photo="1">
+            <div class="image-area">
+              <img alt="現場比對照" hidden>
+              <div class="fixture" role="img" aria-label="虛構人物另一張比對照"></div>
+              <div class="guide" aria-hidden="true"></div>
+            </div>
+            <figcaption><b>B</b> 比對照</figcaption>
+          </figure>
+        </div>
+        <div id="sample-actions" class="actions">
+          <button class="primary" id="run-sample" type="button" disabled><span>執行測試樣本</span><b aria-hidden="true">→</b></button>
+        </div>
+        <div id="live-actions" class="actions" hidden>
+          <button class="primary" id="shoot" type="button" disabled><span id="shoot-label">開啟相機</span><b aria-hidden="true">→</b></button>
+          <button class="outline" id="pick" type="button" disabled>選圖</button>
+          <input type="file" id="files" accept="image/*" multiple hidden>
+        </div>
+        <div class="capture-foot">
+          <p id="capture-help" aria-live="polite">兩張虛構人物照片，搭配可重複的假資料。</p>
+          <button class="text-button" id="reset" type="button">清除</button>
+        </div>
+      </section>
+
+      <section class="flow" aria-labelledby="flow-heading">
+        <div class="section-top">
+          <h2 id="flow-heading">驗證路徑</h2>
+          <span id="mode" class="mode" data-mode="sample">樣本模式</span>
+        </div>
+        <div class="trunk">
+          <div class="source-node"><span class="photo-pair" aria-hidden="true"><b>A</b><b>B</b></span><strong>原始照片</strong></div>
+          <div id="input-link" class="connector" aria-hidden="true"></div>
+          <div id="align-node" class="align-node">
+            <strong>人臉偵測</strong><span id="align-state">等待開始</span>
+          </div>
+        </div>
+        <div class="fork" id="fork" aria-hidden="true">
+          <i class="stem"></i><i class="route pc"></i><i class="route device"></i>
+        </div>
+        <div class="branches">
+          <div class="lane pc-lane">
+            <header><div><h3>電腦端</h3><p>各模型的前處理與比對</p></div><span>4 個模型</span></header>
+            <div class="model-list" id="software-models">
+              <div class="model-row" data-model="facenet"><span class="dot"></span><strong>FaceNet</strong><span class="model-status">待命</span><output>—</output></div>
+              <div class="model-row" data-model="adaface"><span class="dot"></span><strong>AdaFace</strong><span class="model-status">待命</span><output>—</output></div>
+              <div class="model-row" data-model="magface"><span class="dot"></span><strong>MagFace</strong><span class="model-status">待命</span><output>—</output></div>
+              <div class="model-row" data-model="mobilefacenet"><span class="dot"></span><strong>MobileFaceNet</strong><span class="model-status">待命</span><output>—</output></div>
+            </div>
+          </div>
+          <div class="lane device-lane" id="board-lane">
+            <header><div><h3>ESP32-S3</h3><p>MobileFaceNet INT8</p></div><span>USB</span></header>
+            <div class="board-rail">
+              <span id="enroll"><i></i>註冊</span><b></b><span id="compare"><i></i>比對</span>
+            </div>
+            <div class="board-result">
+              <output id="board-score">—</output>
+              <div><strong id="board-verdict">待命</strong><span id="threshold">判定門檻</span></div>
+            </div>
+            <div class="board-stats">
+              <div><span>板上推論</span><b id="inference">—</b></div>
+              <div><span>USB 往返</span><b id="roundtrip">—</b></div>
+            </div>
+          </div>
+        </div>
+        <p id="summary" class="summary" aria-live="polite">執行後，分數會隨各個模型完成陸續出現。</p>
+      </section>
+    </div>
+
+    <details class="archive" id="archive">
+      <summary>查看 Development 100 實測紀錄</summary>
+      <div class="archive-body">
+        <div class="section-top">
+          <p id="cohort">固定樣本批次</p>
+          <div id="methods" class="methods" aria-label="選擇已完成的測試方法"></div>
+        </div>
+        <div id="compare-grid" class="compare-grid"></div>
+        <p class="archive-note">跨門檻件數是乾淨照通過、擾動後低於該模型門檻的件數。</p>
+      </div>
+    </details>
+  </main>
+  <dialog id="device-dialog" aria-labelledby="device-heading">
+    <form method="dialog">
+      <div class="section-top"><h2 id="device-heading">設備設定</h2><button class="text-button" value="done">關閉</button></div>
+    </form>
+    <label for="device-port">USB 序列埠</label>
+    <div class="actions">
+      <select id="device-port"></select>
+      <button type="button" class="outline" id="scan">重新掃描</button>
+      <button type="button" class="primary" id="connect"><span>確認板子</span><b aria-hidden="true">→</b></button>
+    </div>
+    <p id="device-note" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>

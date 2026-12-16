@@ -1,0 +1,50 @@
+{
+  "cohort": {
+    "PGD": {
+      "n": 83,
+      "success": {
+        "arcface": 83,
+        "facenet": 13,
+        "adaface": 35,
+        "mobilefacenet": 20,
+        "magface": 36,
+        "mobilefacenet_esp32s3_int8": 19
+      },
+      "platforms": 6
+    },
+    "MI-FGSM": {
+      "n": 83,
+      "success": {
+        "arcface": 82,
+        "facenet": 23,
+        "adaface": 43,
+        "mobilefacenet": 27,
+        "magface": 48,
+        "mobilefacenet_esp32s3_int8": 22
+      },
+      "platforms": 6
+    },
+    "PGD+Mask": {
+      "n": 83,
+      "platforms": 5,
+      "success": {
+        "arcface": 72,
+        "facenet": 9,
+        "adaface": 17,
+        "mobilefacenet": 10,
+        "magface": 15
+      }
+    },
+    "MI-FGSM+Mask": {
+      "n": 83,
+      "platforms": 5,
+      "success": {
+        "arcface": 31,
+        "facenet": 14,
+        "adaface": 13,
+        "mobilefacenet": 6,
+        "magface": 13
+      }
+    }
+  }
+}
