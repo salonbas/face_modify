@@ -1,39 +1,46 @@
 # 人臉驗證實驗台
 
-同一組照片由四個電腦端模型和一塊 ESP32-S3 分別作 1:1 比對。流程圖會依本機服務送出的事件更新，兩路分開回傳結果。軟體端依序執行 FaceNet、AdaFace、MagFace 和 MobileFaceNet，ESP32-S3 同時執行板上註冊與比對。
+相機、選圖、影像處理、實際軟體比對和品質量測在 Mac、Windows 使用同一個網頁與本機服務。ESP32-S3 是可選的第二條路徑。展台的分數來自當次驗證。
 
-## 先跑假資料
+## Mac 開發
 
-從 repo 根目錄執行 `python3 -B Yuan/booth-demo/server.py`，或在 Windows 雙擊 `Start-Booth.cmd` 選 1。使用 Edge 或 Chrome 開啟 [本機展台](http://127.0.0.1:8765/)，按「執行測試樣本」。
+在 repo 根目錄用 Python 3.12 建立展台環境，並啟動服務。
 
-[樣本設定](mock.json) 包含四個軟體分數與一個板上分數。MagFace 的 0.172 低於門檻，其他三個軟體模型和板上分數均通過。這組資料用來驗收動線、狀態和輸出。照片是用內建 ImageGen 生成的 [虛構人物雙照](web/sample-pair.jpg)，沒有用來計算這些假分數。圖片生成採一張左右各半的自然人像試拍照，同一虛構成年女性在左側正面、右側微轉和微笑。
-
-## Windows 現場驗證
-
-本目錄和 `../esp32s3-v2-dev100` 放在原 repo 的 `Yuan` 下。展台使用 Yuan 已驗證的板上協定與前處理，電腦模型則唯讀使用團隊的 `Yeah/advface`、V2 門檻、作者程式及模型資產。模型權重和韌體由既有研究環境提供。
-
-1. 接上已燒錄 V2 實測韌體和 MobileFaceNet INT8 模型的 ESP32-S3 N16R8。關閉占用 COM 埠的終端或監看程式。
-2. 使用已有 `torch`、`facenet-pytorch`、`insightface`、`onnxruntime`、OpenCV、NumPy、Pillow 和 `pyserial` 的研究 Python 環境。板子單獨使用的依賴見 [原實板 requirements](../esp32s3-v2-dev100/requirements.txt)。使用現成的研究環境可避免重新組合四個模型的依賴。
-3. 將下方路徑換成 Windows 機器上的實際路徑，從 `Yuan/booth-demo` 執行。省略 `-ResearchRoot` 時預設使用 repo 的 `Yeah`；若有明確指定研究目錄，啟動器可從該處找板上前處理的偵測模型。
-
-```powershell
-.\Start-Booth.cmd -Mode Live -Python "C:\research-venv\Scripts\python.exe" -ResearchRoot "C:\project\Yeah"
+```sh
+python3.12 -m venv Yuan/booth-demo/.venv
+Yuan/booth-demo/.venv/bin/python -m pip install -r Yuan/booth-demo/requirements-mac.txt
+Yuan/booth-demo/.venv/bin/python -B Yuan/booth-demo/server.py
 ```
 
-如要明確指定偵測器或板子，使用 `-Detector "C:\assets\det_500m.onnx"` 或 `-SerialPort COM4`。頁面也可以用「設備設定」選 COM 埠和確認板子。可直接以既有 Python 執行 `server.py --detector <path> --research-root <path>`。
+在 Chrome 開啟 [本機展台](http://127.0.0.1:8765/)，按「開啟相機」，允許這個 localhost 網址使用相機。若曾拒絕相機權限，可從 Chrome 網站設定及 macOS 的「隱私權與安全性 → 相機」確認。相機和選圖都可獨立於板子使用。
 
-### 上攤驗收
+四個模型使用 [團隊 manifest](../../Yeah/models/checkpoint_manifest.json) 指定的資產。模型可放在 `Yuan/booth-demo/.local-models/`，或用 `--models-root` 指向另一個含有 `models/` 的目錄。沿用研究目錄的模型時，可直接指定 `--models-root` 為該目錄。FaceNet 的 VGGFace2 權重放在 `models/facenet/`，AdaFace 和 MagFace 的作者程式放在 `models/third_party/`，MobileFaceNet 的兩個 ONNX 檔放在 `models/insightface/buffalo_sc/`。獨立模型目錄也需要團隊的 `models/checkpoint_manifest.json`。權重與對應作者程式會核對雜湊，安裝的模型資產留在本機。
 
-- 按「現場拍攝」，以一名同意參與的人拍兩張，或選兩個 JPG／PNG。確認電腦四個結果逐一出分，板上顯示實測分數、門檻和計時。第一次載入電腦模型會花較久，開展前先跑一輪。
-- 板子拔掉時，電腦端仍可驗證，板上單獨顯示未連線或回應失敗。個別軟體模型資產或套件缺失時，對應列會顯示未完成，終端會指出原因。
-- 按「清除」換人。照片和分數在本機記憶體處理，沒有寫入檔案或上傳。既有板上 `CLEAR` 會停用前輪參考特徵，RAM 位元組在下次註冊覆蓋，或隨斷電清除。
+## 現場影像壓力測試
 
-## 更新已有實驗結果
+1. 拍攝或選入同一個人的參考照 A 和比對照 B。在相機導引框中拍完 A，取景會移到 B，拍完 B 會關閉相機串流。
+2. 第二張照片就緒後自動驗證原照。可以用同一組照片分別按「JPEG Q75」及「高斯模糊 σ=1」重跑。B′ 會和 A、B 並排，電腦端與有連線的 ESP32-S3 都使用同一張 A 和畫面上的 B′。
+3. 每個模型節點保留原照分數與判定。B 和 B′ 的 SSIM、LPIPS AlexNet、DISTS 獨立量測。第一次進場請先跑一輪，確認 AlexNet 和 VGG16 權重可載入。資產或套件缺少時，個別指標會顯示「未量測」。
 
-下方的 Development 100 折疊區獨立於現場出分，使用正式批次彙總。PGD、MI-FGSM 有六端共同身份資料，兩個 Mask 方法目前只有五軟體共同身份。若已有團隊驗收的新彙總，從 repo 根目錄重新產生 `evidence.json`。
+這兩個條件沿用 [Yeah V2 指標定義](../../Yeah/docs/METRICS.md) 裡的 OpenCV JPEG 品質 75 和 Gaussian 7×7、σ=1。高斯模糊結果以無損 PNG 傳送。展台固定 A 並只處理 B，方便現場觀察哪張照片變了。正式 [V2 穩健性批次](../../Yeah/results/transfer/lfw_dev_100_five_model_v2/analysis/REPORT.md) 對雙照同步施作，所以現場分數不能直接跟批次統計合併。
+
+## Windows 交接
+
+Windows 用同一套 `server.py` 和 `web/`。先用 `-Mode Local` 確認相機、選圖、兩個處理條件與軟體分數，再用 `-Mode Live` 加入 ESP32-S3。使用已有 PyTorch、facenet-pytorch、insightface、onnxruntime、OpenCV、NumPy、Pillow、pyserial、scikit-image、LPIPS 和 DISTS-pytorch 的研究環境。
+
+```powershell
+.\Start-Booth.cmd -Mode Local -Python "C:\research-venv\Scripts\python.exe" -ResearchRoot "C:\project\Yeah"
+.\Start-Booth.cmd -Mode Live -Python "C:\research-venv\Scripts\python.exe" -ResearchRoot "C:\project\Yeah" -SerialPort COM4
+```
+
+使用已燒錄 V2 展示韌體的 ESP32-S3 N16R8。可用 `-Detector "C:\assets\det_500m.onnx"` 指定板端偵測器，或在網頁「設備設定」選 COM 埠。闔上正在使用該埠的終端或監看程式。板端前處理和 USB 通訊沿用 [V2 實板專案](../esp32s3-v2-dev100/)，硬體缺席或中途斷線時，電腦端仍可出分。
+
+交接驗收包括現場相機拍兩張、JPEG 與高斯模糊各跑一次、確認 Windows 能載入四個模型、USB 拔除後電腦端仍有結果，以及按「清除」可開始下一組。展台不把照片寫入檔案或上傳。板上 `CLEAR` 停用前輪參考特徵，RAM 位元組在下次註冊覆蓋或斷電時清除。
+
+## 更新歷史實測紀錄
+
+頁底的 Development 100 折疊區使用獨立的正式批次彙總。若有團隊驗收的新數據，在 repo 根目錄執行下列命令，重啟服務載入新彙總。
 
 ```powershell
 py -3.13 Yuan/booth-demo/refresh_evidence.py --board-summary "C:\results\model_comparison.csv"
 ```
-
-每種有板上結果的方法需提供同一共同身份集合的六列，沿用 [V2 實板彙總 CSV](../esp32s3-v2-dev100/data/model_comparison.csv) 的 `method,model,cohort,cohort_n,success_n` 與 `six_model_common` 口徑。重新啟動本機服務即可載入新彙總。

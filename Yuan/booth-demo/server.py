@@ -12,18 +12,19 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from photos import decode, transform
+from quality import measure
 from software import MODELS, SoftwareModels, read_json
 
 ROOT = Path(__file__).resolve().parent
 BOARD_PROJECT = ROOT.parent / "esp32s3-v2-dev100"
 DETECTOR_SHA = "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a"
-MAX_REQUEST = 6 * 1024 * 1024
-MAX_IMAGE = 2 * 1024 * 1024
+MAX_REQUEST = 15 * 1024 * 1024
+MAX_IMAGE = 5 * 1024 * 1024
 FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
-    "/sample-pair.jpg": ("sample-pair.jpg", "image/jpeg"),
 }
 
 
@@ -42,7 +43,7 @@ def image_bytes(value):
         data = base64.b64decode(value, validate=True)
     except ValueError as error:
         raise DemoError("照片格式無法讀取。") from error
-    if len(data) > MAX_IMAGE or not data.startswith(b"\xff\xd8\xff"):
+    if len(data) > MAX_IMAGE or not data.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n")):
         raise DemoError("照片格式無法讀取。")
     return data
 
@@ -50,8 +51,6 @@ def image_bytes(value):
 class LiveDevice:
     def __init__(self, detector_path, threshold):
         sys.path.insert(0, str(BOARD_PROJECT / "scripts"))
-        import cv2
-        import numpy as np
         from board_client import Board
         from preprocessing_reference import aligned_crop, session
         from serial.tools.list_ports import comports
@@ -63,7 +62,7 @@ class LiveDevice:
         if hashlib.sha256(detector_path.read_bytes()).hexdigest() != DETECTOR_SHA:
             raise ValueError("det_500m.onnx SHA-256 與實測版本不符。")
         self.detector = session(detector_path)
-        self.cv2, self.np, self.align = cv2, np, aligned_crop
+        self.align = aligned_crop
         self.board_client, self.comports = BoothBoard, comports
         self.threshold = threshold
         self.lock = threading.Lock()
@@ -91,12 +90,8 @@ class LiveDevice:
             finally:
                 board.close()
 
-    def crop(self, data, label):
+    def crop(self, frame, label):
         start = time.perf_counter()
-        raw = self.np.frombuffer(data, dtype=self.np.uint8)
-        frame = self.cv2.imdecode(raw, self.cv2.IMREAD_COLOR)
-        if frame is None or max(frame.shape[:2]) > 1600 or min(frame.shape[:2]) < 32:
-            raise DemoError(f"{label}無法讀取，請重新拍攝。")
         try:
             crop, info = self.align(frame, self.detector)
         except RuntimeError as error:
@@ -105,7 +100,7 @@ class LiveDevice:
             raise
         if info["detected_faces"] != 1:
             raise DemoError(f"{label}有多張臉，請讓一位體驗者入鏡。")
-        return frame, crop.tobytes(), elapsed(start)
+        return crop.tobytes(), elapsed(start)
 
     def clear(self, board):
         board.send("CLEAR")
@@ -201,9 +196,9 @@ class Handler(BaseHTTPRequestHandler):
             self.payload({
                 "ports": self.server.device.ports() if self.server.device else [],
                 "default_port": self.server.default_port,
-                "live": bool(self.server.device),
+                "board_available": bool(self.server.device),
                 "evidence": self.server.evidence,
-                "software": bool(self.server.software),
+                "model_assets": self.server.software.configured(),
             })
         else:
             self.payload({"error": "找不到頁面。"}, 404)
@@ -226,21 +221,21 @@ class Handler(BaseHTTPRequestHandler):
             return self.payload({"error": "請從本機展台網址操作。"}, 403)
         if self.headers.get_content_type() != "application/json":
             return self.payload({"error": "資料格式錯誤。"}, 415)
-        if self.path not in {"/api/board", "/api/verify", "/api/sample"}:
+        if self.path not in {"/api/board", "/api/verify", "/api/transform", "/api/quality"}:
             return self.payload({"error": "找不到功能。"}, 404)
-        if self.path == "/api/sample":
-            return self.stream(self.sample)
+        if self.path == "/api/quality":
+            return self.image_quality()
+        if self.path == "/api/transform":
+            return self.transform_photo()
         device = self.server.device
-        if device is None:
-            return self.payload({"error": "目前是樣本模式。用 Windows 即時模式啟動後可驗證照片。"}, 503)
         try:
             data = self.read_payload()
             port = data.get("port", "")
-            if not isinstance(port, str) or (port and port not in device.ports()):
-                raise DemoError("找不到這個序列埠，請重新掃描。")
+            if not isinstance(port, str) or len(port) > 256:
+                raise DemoError("序列埠資料格式不正確。")
             if self.path == "/api/board":
-                if not port:
-                    raise DemoError("請先選擇序列埠。")
+                if not port or device is None or port not in device.ports():
+                    raise DemoError("找不到這個序列埠，請重新掃描。")
                 return self.payload(device.inspect(port))
             reference = image_bytes(data.get("reference"))
             probe = image_bytes(data.get("probe"))
@@ -256,6 +251,41 @@ class Handler(BaseHTTPRequestHandler):
             self.stream(lambda emit: self.verify(device, port, reference, probe, emit))
         finally:
             self.server.run_lock.release()
+
+    def image_quality(self):
+        try:
+            data = self.read_payload()
+            original = image_bytes(data.get("original"))
+            processed = image_bytes(data.get("processed"))
+        except (DemoError, ValueError, OSError):
+            return self.payload({"error": "無法讀取影像品質量測需要的照片。"}, 400)
+        if not self.server.quality_lock.acquire(blocking=False):
+            return self.payload({"error": "影像品質仍在計算，請稍後重試。"}, 409)
+        try:
+            return self.payload({"metrics": measure(original, processed)})
+        except ValueError as error:
+            return self.payload({"error": str(error)}, 400)
+        except ImportError:
+            return self.payload({"metrics": {}})
+        except Exception as error:
+            print(f"影像品質: {type(error).__name__}: {error}", file=sys.stderr, flush=True)
+            return self.payload({"error": "影像品質量測未完成。"}, 500)
+        finally:
+            self.server.quality_lock.release()
+
+    def transform_photo(self):
+        try:
+            data = self.read_payload()
+            image = image_bytes(data.get("probe"))
+            processed, media_type = transform(image, data.get("condition"))
+            return self.write_file(media_type, processed)
+        except (DemoError, ValueError) as error:
+            return self.payload({"error": str(error)}, 400)
+        except ImportError:
+            return self.payload({"error": "請使用已安裝 OpenCV 的展台 Python 環境。"}, 503)
+        except Exception as error:
+            print(f"影像處理: {type(error).__name__}: {error}", file=sys.stderr, flush=True)
+            return self.payload({"error": "照片處理未完成，請重試。"}, 500)
 
     def stream(self, run):
         self.response_headers(200, "application/x-ndjson; charset=utf-8")
@@ -283,16 +313,26 @@ class Handler(BaseHTTPRequestHandler):
 
     def verify(self, device, port, reference, probe, emit):
         emit("align")
-        ref, ref_crop, ref_ms = device.crop(reference, "參考照")
-        test, test_crop, test_ms = device.crop(probe, "比對照")
-        prepare_ms = round(ref_ms + test_ms, 2)
-        emit("split", prepare_ms=prepare_ms)
+        started = time.perf_counter()
+        try:
+            ref, test = decode(reference), decode(probe)
+        except ValueError as error:
+            raise DemoError(str(error)) from error
+        except ImportError as error:
+            raise DemoError("請使用已安裝 OpenCV 的展台 Python 環境。") from error
+        emit("split", prepare_ms=elapsed(started))
 
         def hardware():
             if not port:
                 emit("board_error", error="實板未連線")
                 return
             try:
+                if device is None or port not in device.ports():
+                    raise DemoError("序列埠已離線")
+                emit("board_align")
+                ref_crop, ref_ms = device.crop(ref, "參考照")
+                test_crop, test_ms = device.crop(test, "比對照")
+                prepare_ms = round(ref_ms + test_ms, 2)
                 result = device.compare(port, ref_crop, test_crop, prepare_ms, emit)
                 emit("board_result", result=result)
             except Exception as error:
@@ -314,52 +354,34 @@ class Handler(BaseHTTPRequestHandler):
             models_job.result()
         emit("done")
 
-    def sample(self, emit):
-        fixture = self.server.mock
-        emit("align")
-        time.sleep(.42)
-        emit("split", prepare_ms=fixture["board"]["host_prepare_ms"])
-
-        def models():
-            for name, output in fixture["models"].items():
-                emit("model_start", model=name)
-                time.sleep(output["ms"] / 1000)
-                emit("model_result", model=name, result={**output, "accepted": output["score"] >= output["threshold"]})
-
-        with ThreadPoolExecutor(max_workers=1) as worker:
-            software_job = worker.submit(models)
-            emit("enroll")
-            time.sleep(.76)
-            emit("compare")
-            time.sleep(.81)
-            board = fixture["board"]
-            emit("board_result", result={**board, "accepted": board["score"] >= board["threshold"]})
-            software_job.result()
-        emit("done")
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--detector", type=Path, help="Existing det_500m.onnx for live mode")
+    parser.add_argument("--detector", type=Path, help="Optional checked det_500m.onnx for the ESP32-S3 path")
     parser.add_argument("--serial-port", default="")
     parser.add_argument("--research-root", type=Path, default=ROOT.parents[1] / "Yeah")
+    local_models = ROOT / ".local-models"
+    parser.add_argument("--models-root", type=Path, default=local_models if local_models.is_dir() else None,
+                        help="Optional separate root containing models/ for model assets")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
-    threshold = read_json(BOARD_PROJECT / "data" / "threshold_far_1pct.json")
     evidence = read_json(ROOT / "evidence.json")
     try:
-        device = LiveDevice(args.detector, threshold) if args.detector else None
-        software = SoftwareModels(args.research_root) if args.detector else None
+        device = None
+        if args.detector:
+            threshold = read_json(BOARD_PROJECT / "data" / "threshold_far_1pct.json")
+            device = LiveDevice(args.detector, threshold)
+        software = SoftwareModels(args.research_root, args.models_root)
     except Exception as error:
         parser.exit(2, f"即時模式啟動失敗：{error}\n")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.device = device
         server.software = software
         server.run_lock = threading.Lock()
-        server.mock = read_json(ROOT / "mock.json")
+        server.quality_lock = threading.Lock()
         server.default_port = args.serial_port
         server.evidence = evidence
-        print(f"http://127.0.0.1:{server.server_port}/  {'即時驗證' if device else '樣本測試'}", flush=True)
+        print(f"http://127.0.0.1:{server.server_port}/  {'本機與 ESP32-S3' if device else '本機驗證'}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

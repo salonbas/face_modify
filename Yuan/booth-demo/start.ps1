@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("Menu", "Sample", "Live")]
+    [ValidateSet("Menu", "Local", "Live")]
     [string]$Mode = "Menu",
     [string]$Detector,
     [string]$SerialPort,
@@ -17,11 +17,11 @@ $VenvPython = Join-Path $BoothRoot ".venv\Scripts\python.exe"
 
 try {
     if ($Mode -eq "Menu") {
-        Write-Host "1  Try the synthetic sample"
-        Write-Host "2  Connect the ESP32-S3 for a live demo"
+        Write-Host "1  Live camera and computer models"
+        Write-Host "2  Live camera, computer models, and ESP32-S3"
         $Choice = Read-Host "Choose 1 or 2"
         switch ($Choice) {
-            "1" { $Mode = "Sample" }
+            "1" { $Mode = "Local" }
             "2" { $Mode = "Live" }
             default { throw "Choose 1 or 2 when starting the booth." }
         }
@@ -59,10 +59,10 @@ try {
     }
 
     $BoothArgs = @((Join-Path $BoothRoot "server.py"), "--port", $HttpPort)
+    if ($ResearchRoot) { $BoothArgs += @("--research-root", $ResearchRoot) }
     if ($Mode -eq "Live") {
         $BoothArgs += @("--detector", $Detector)
         if ($SerialPort) { $BoothArgs += @("--serial-port", $SerialPort) }
-        if ($ResearchRoot) { $BoothArgs += @("--research-root", $ResearchRoot) }
     }
     Write-Host "Open http://127.0.0.1:$HttpPort/ in Edge or Chrome when it is ready."
     Write-Host "Keep this window open. Ctrl+C closes the booth."

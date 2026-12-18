@@ -18,65 +18,79 @@
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="title">
-      <h1 id="title">同一張臉，<br>兩條驗證路徑<span>。</span></h1>
+      <h1 id="title">同一張臉，<br>還能通過驗證嗎<span>？</span></h1>
       <div class="intro-aside">
-        <p>同一組照片，同時交給四個軟體模型與 <strong>ESP32-S3</strong>。</p>
-        <p>沿著線看它們怎麼處理，再比較各自的相似度。</p>
+        <p>拍兩張照片。保留參考照，看看 JPEG 壓縮或高斯模糊如何改變驗證結果。</p>
       </div>
     </section>
 
     <div class="workspace">
-      <section class="capture" aria-labelledby="capture-heading">
+      <section class="capture" id="capture" aria-labelledby="capture-heading">
         <div class="section-top">
           <h2 id="capture-heading">照片輸入</h2>
-          <div class="tabs" aria-label="輸入模式">
-            <button id="sample-mode" type="button" aria-pressed="true">測試樣本</button>
-            <button id="live-mode" type="button" aria-pressed="false">現場拍攝</button>
-          </div>
+          <span id="capture-progress" class="capture-progress">已取 0 / 2 張</span>
         </div>
-        <div class="frames" id="frames" data-fixture="true">
+        <div class="frames" id="frames">
           <figure class="frame" data-photo="0">
             <div class="image-area">
               <video id="camera" autoplay muted playsinline hidden></video>
               <img alt="現場參考照" hidden>
-              <div class="fixture" role="img" aria-label="虛構人物正面參考照"></div>
-              <div class="guide" aria-hidden="true"></div>
+              <div class="guide" aria-hidden="true"><i></i></div>
+              <span class="frame-hint">拍攝參考照</span>
             </div>
             <figcaption><b>A</b> 參考照</figcaption>
           </figure>
           <figure class="frame" data-photo="1">
             <div class="image-area">
               <img alt="現場比對照" hidden>
-              <div class="fixture" role="img" aria-label="虛構人物另一張比對照"></div>
-              <div class="guide" aria-hidden="true"></div>
+              <div class="guide" aria-hidden="true"><i></i></div>
+              <span class="frame-hint">拍攝比對照</span>
             </div>
-            <figcaption><b>B</b> 比對照</figcaption>
+            <figcaption><b>B</b> 原始比對照</figcaption>
+          </figure>
+          <figure class="frame variant" id="variant" hidden>
+            <div class="image-area"><img id="variant-photo" alt="B 經影像處理後的比對照"></div>
+            <figcaption><b>B′</b> <span id="variant-label">處理後</span></figcaption>
           </figure>
         </div>
-        <div id="sample-actions" class="actions">
-          <button class="primary" id="run-sample" type="button" disabled><span>執行測試樣本</span><b aria-hidden="true">→</b></button>
-        </div>
-        <div id="live-actions" class="actions" hidden>
+        <div class="actions">
           <button class="primary" id="shoot" type="button" disabled><span id="shoot-label">開啟相機</span><b aria-hidden="true">→</b></button>
           <button class="outline" id="pick" type="button" disabled>選圖</button>
           <input type="file" id="files" accept="image/*" multiple hidden>
         </div>
         <div class="capture-foot">
-          <p id="capture-help" aria-live="polite">兩張虛構人物照片，搭配可重複的假資料。</p>
-          <button class="text-button" id="reset" type="button">清除</button>
+          <p id="capture-help" aria-live="polite">開啟相機，或選擇同一個人的兩張照片。</p>
+          <div class="capture-links">
+            <button class="text-button" id="reset" type="button">清除</button>
+            <a class="text-button jump-flow" href="#flow">驗證路徑 ↓</a>
+          </div>
         </div>
+        <fieldset id="quality-actions" class="transform-actions" hidden>
+          <legend>處理 B 並重新驗證</legend>
+          <button class="outline" type="button" data-transform="jpeg75">JPEG Q75 <b aria-hidden="true">→</b></button>
+          <button class="outline" type="button" data-transform="blur1">高斯模糊 σ=1 <b aria-hidden="true">→</b></button>
+        </fieldset>
+        <section class="quality-panel" id="quality-panel" aria-labelledby="quality-heading" hidden>
+          <h3 id="quality-heading">B 與 B′ 的影像品質</h3>
+          <dl class="quality-metrics">
+            <div><dt>SSIM ↑</dt><dd><strong id="quality-ssim">—</strong><span>結構相似度</span></dd></div>
+            <div><dt>LPIPS ↓</dt><dd><strong id="quality-lpips">—</strong><span>感知差異</span></dd></div>
+            <div><dt>DISTS ↓</dt><dd><strong id="quality-dists">—</strong><span>結構與紋理差異</span></dd></div>
+          </dl>
+          <p id="quality-note" class="capture-foot" role="status"></p>
+        </section>
       </section>
 
-      <section class="flow" aria-labelledby="flow-heading">
+      <section class="flow" id="flow" aria-labelledby="flow-heading">
         <div class="section-top">
           <h2 id="flow-heading">驗證路徑</h2>
-          <span id="mode" class="mode" data-mode="sample">樣本模式</span>
+          <span id="mode" class="mode">等待照片</span>
         </div>
         <div class="trunk">
-          <div class="source-node"><span class="photo-pair" aria-hidden="true"><b>A</b><b>B</b></span><strong>原始照片</strong></div>
+          <div class="source-node"><span class="photo-pair" aria-hidden="true"><b>A</b><b id="flow-probe">B</b></span><strong id="flow-source">原照驗證</strong></div>
           <div id="input-link" class="connector" aria-hidden="true"></div>
           <div id="align-node" class="align-node">
-            <strong>人臉偵測</strong><span id="align-state">等待開始</span>
+            <strong>讀取照片</strong><span id="align-state">等待開始</span>
           </div>
         </div>
         <div class="fork" id="fork" aria-hidden="true">
@@ -84,7 +98,7 @@
         </div>
         <div class="branches">
           <div class="lane pc-lane">
-            <header><div><h3>電腦端</h3><p>各模型的前處理與比對</p></div><span>4 個模型</span></header>
+            <header><div><h3>電腦端</h3><p>各模型的前處理與比對</p></div><span id="pc-assets">檢查模型權重</span></header>
             <div class="model-list" id="software-models">
               <div class="model-row" data-model="facenet"><span class="dot"></span><strong>FaceNet</strong><span class="model-status">待命</span><output>—</output></div>
               <div class="model-row" data-model="adaface"><span class="dot"></span><strong>AdaFace</strong><span class="model-status">待命</span><output>—</output></div>
@@ -101,6 +115,7 @@
               <output id="board-score">—</output>
               <div><strong id="board-verdict">待命</strong><span id="threshold">判定門檻</span></div>
             </div>
+            <p class="baseline-score" id="board-baseline" hidden></p>
             <div class="board-stats">
               <div><span>板上推論</span><b id="inference">—</b></div>
               <div><span>USB 往返</span><b id="roundtrip">—</b></div>
